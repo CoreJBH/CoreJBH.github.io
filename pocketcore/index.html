@@ -196,7 +196,7 @@
             <li><b>Native app.</b> Kotlin 2.0.21 and Jetpack Compose on Android 8.0+, <span class="mono">arm64-v8a</span> only.</li>
             <li><b>Real child process.</b> The APK ships <span class="mono">libbitcoind.so</span>; it is extracted into <span class="mono">nativeLibraryDir</span> and run by a foreground service, not emulated in-app.</li>
             <li><b>Loopback only.</b> RPC binds to <span class="mono">127.0.0.1</span>; cleartext HTTP is allowed for localhost and nothing else.</li>
-            <li><b>Pruned or full.</b> Default <span class="mono">prune=550</span> MB, switchable to 2048, 5120 or Full — every block kept, roughly 750–800 GB on mainnet. A pruned node still validates every block.</li>
+            <li><b>Pruned or full.</b> Default <span class="mono">prune=550</span> MB, switchable to 2048, 5120 or Full — every block kept, roughly 890–900 GB on mainnet. A pruned node still validates every block.</li>
             <li><b>AssumeUTXO.</b> Load a <span class="mono">dumptxoutset</span> snapshot to reach a recent height in minutes; background validation continues from genesis with both chainstates shown.</li>
             <li><b>Three networks.</b> Mainnet, Signet and Testnet4, each with its own data directory and ports.</li>
             <li><b>Resilient start.</b> Ports are checked before launch, an orphaned node is stopped through its own credentials, and a busy port moves the node to a free one.</li>
