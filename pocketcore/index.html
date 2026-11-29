@@ -25,7 +25,7 @@
 <link rel="icon" href="../assets/img/icon-512.png?v=2026-11-22f" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=2026-11-22f" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest?v=2026-11-22g">
-<link rel="stylesheet" href="../assets/css/site.css?v=2026-11-28a">
+<link rel="stylesheet" href="../assets/css/site.css?v=2026-11-29a">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -278,12 +278,15 @@
       <div class="sec-head">
         <span class="idx">04 / SCREENS</span>
         <h2>Inside the app</h2>
-        <p>The launch screen, the status card Android keeps for a node running in the background, then Node, Sync, Explore and Settings, captured on v1.0.0; the LIVE NODE PULSE card described above is in the NODE tab from v1.0.1 and moves at the frame rate from v1.0.2. Every figure on the app screens is an RPC answer from the phone's own node.</p>
+        <p>The launch screen, the status card Android keeps for a node running in the background, then Node, Sync,
+          Explore and Settings. The Node screen is a device capture from v1.0.3, synced to the tip at block 977,997
+          with the LIVE NODE PULSE card running; the other tabs are unchanged since v1.0.0. Every figure on the app
+          screens is an RPC answer from the phone's own node.</p>
       </div>
       <div class="shots" style="margin-bottom:26px">
         <figure class="shot reveal shot-demo" style="grid-column:1/-1;justify-self:center">
-          <img src="../assets/img/pc-demo.gif?v=2026-11-28b" width="540" height="1170" alt="PocketCore in motion, captured on v1.0.0: on the NODE tab the block height ticks from 977,840 to 977,841 while the traffic graph scrolls and peer pings update, then the SYNC tab runs a scantxoutset watch-only scan whose progress bar, log lines and UTXO counter climb to a 0.04821340 BTC balance" loading="lazy" decoding="async">
-          <figcaption>Node → watch-only scan · block height, traffic and the scan all live · v1.0.0 capture · figures are example values</figcaption>
+          <img src="../assets/img/pc-demo.gif?v=2026-11-29a" width="360" height="781" alt="The NODE tab of PocketCore v1.0.3 in motion: RUNNING and SYNCED at a block height near 977,949 with 8 peers, then the LIVE NODE PULSE card reading IN 17.9 KB/s and OUT 2.8 KB/s against a 21.1 TX/s sparkline that fills with the last minute of traffic while peer counters update and the PEERS list below shows each peer's own down/up rate" loading="lazy" decoding="async">
+          <figcaption>Node · LIVE NODE PULSE · v1.0.3 layout · figures are example values</figcaption>
         </figure>
       </div>
       <div class="shots">
@@ -303,10 +306,10 @@
         </figure>
         <figure class="shot reveal">
           <picture>
-            <source srcset="../assets/img/screen-node.webp?v=2026-11-22h" type="image/webp">
-            <img src="../assets/img/screen-node.png?v=2026-11-22h" width="620" height="1400" alt="NODE tab: block height, headers and peers, start/stop and restart, peers, mempool, chain data and uptime, and the loopback JSON-RPC endpoint" loading="lazy" decoding="async">
+            <source srcset="../assets/img/screen-node.webp?v=2026-11-29a" type="image/webp">
+            <img src="../assets/img/screen-node.png?v=2026-11-29a" width="620" height="1207" alt="The NODE tab on a phone running v1.0.3: RUNNING and SYNCED at block 977,997 with 8 peers and a 604 MB pruned chain, the LIVE NODE PULSE card reading IN 0.7 KB/s · OUT 0.6 KB/s and 2.5 TX/s against a sparkline of the last minute, four debug.log lines with peer addresses and the time each took, and the PEERS list below" loading="lazy" decoding="async">
           </picture>
-          <figcaption>Node</figcaption>
+          <figcaption>Node · v1.0.3, synced at block 977,997</figcaption>
         </figure>
         <figure class="shot reveal">
           <picture>
@@ -450,6 +453,6 @@ c66aa4c8e08cafdeebc846f36d3ad40004a9c9b617eb04758e15cb5b9c25c199</pre>
   </div>
 </footer>
 
-<script src="../assets/js/site.js?v=2026-11-22f" defer></script>
+<script src="../assets/js/site.js?v=2026-11-29a" defer></script>
 </body>
 </html>
