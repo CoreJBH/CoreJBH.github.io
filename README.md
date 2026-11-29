@@ -40,7 +40,7 @@ When a release goes out, change the version on its card here and in the list bel
 | Hashes | v1.0.0 | <https://github.com/CoreJBH/hashes/releases/latest> |
 | ZeroWallet | v1.2.3 | <https://github.com/CoreJBH/zerowallet/releases/latest> |
 | CleanSwap | v0.6.13 | <https://github.com/CoreJBH/cleanswap/releases/latest> |
-| NodePulse | v1.2.0 | <https://github.com/CoreJBH/nodepulse/releases/tag/v1.2.0> |
+| NodePulse | v1.2.1 | <https://github.com/CoreJBH/nodepulse/releases/tag/v1.2.1> |
 
 PocketCore's card downloads the APK straight from
 `releases/latest/download/pocketcore-1.0.0-release-vc22.apk`; the Hashes page uses
