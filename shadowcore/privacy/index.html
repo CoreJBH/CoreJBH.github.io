@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShadowCore Privacy Policy — no account, no analytics, keys on the phone</title>
+<meta name="description" content="ShadowCore keeps the session, the wallet and its keys on the phone: no account, no analytics, no crash reporting, no server of the developer's. The only traffic is the node, the pool and the price source you chose.">
+<meta name="author" content="CoreJBH">
+<meta name="theme-color" content="#030B27">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ShadowCore Privacy Policy">
+<meta property="og:description" content="No account, no analytics, no server of the developer's. The connections are the node, the pool and the price source you chose.">
+<meta property="og:url" content="https://corejbh.github.io/shadowcore/privacy/">
+<link rel="canonical" href="https://corejbh.github.io/shadowcore/privacy/">
+<link rel="icon" href="../../assets/img/favicon-32.png?v=2026-11-22f" sizes="32x32" type="image/png">
+<link rel="icon" href="../../assets/img/icon-192.png?v=2026-11-22f" sizes="192x192" type="image/png">
+<link rel="icon" href="../../assets/img/icon-512.png?v=2026-11-22f" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png?v=2026-11-22f" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest?v=2026-11-22g">
+<link rel="stylesheet" href="../../assets/css/site.css?v=2026-11-29b">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="CoreJBH home">
+      <img class="brand-mark" src="../../assets/img/tesseract-mark.png?v=2026-11-22f" width="30" height="30" alt="" decoding="async">
+      <span class="word">CORE<span class="dot">JBH</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../../shadowcore/"><span class="nm">ShadowCore</span></a>
+      <a href="../">App page</a>
+      <a class="gh" href="https://github.com/CoreJBH/shadowcore/blob/main/docs/security.md" rel="noopener">Security doc &#8599;</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap doc">
+    <p class="eyebrow">Legal · <span class="nm">ShadowCore</span></p>
+    <h1>Privacy Policy</h1>
+    <p class="updated">App: <span class="nm">ShadowCore</span> — Monero workbench for Android · Package <code>com.corejbh.shadowcore</code> · Developer CoreJBH · Effective 29 November 2026 · covers v1.0.0</p>
+
+    <h2>The short version</h2>
+    <p>ShadowCore keeps the mining session, the wallet and its keys on the phone. It has <strong>no account, no
+      analytics, no crash reporter and no server of the developer's own</strong>. The connections it opens are the
+      ones you configured — a Monero node, a mining pool, and an optional price request — and each one can be
+      pointed at a machine you control.</p>
+
+    <h2>What leaves the phone</h2>
+    <table>
+      <tr><th>Traffic</th><th>Destination</th><th>Control</th></tr>
+      <tr><td>Chain reads</td><td>The node configured in NODE, or <code>xmrchain.net</code> as a labelled fallback</td><td>Transport: Direct or Orbot SOCKS5; the fallback is announced on screen</td></tr>
+      <tr><td>Wallet sync</td><td>The same node as NODE, or a wallet-only node you set</td><td>Direct or Orbot SOCKS5; a <code>.onion</code> node forces Tor</td></tr>
+      <tr><td>Mining</td><td>The pool set in SETTINGS</td><td>Plaintext only if you enable <code>ALLOW INSECURE STRATUM</code>; the engine connects directly</td></tr>
+      <tr><td>Market price</td><td><code>api.coingecko.com</code>, for XMR/USD</td><td>PRIVACY → MARKET PRICE; off means no request at all</td></tr>
+    </table>
+    <p>There is no analytics SDK, no crash reporter, no advertising identifier, no update check and no request to a
+      server the developer runs. The app has no account system to log in to.</p>
+
+    <h2>What stays on the phone</h2>
+    <ul>
+      <li><strong>The wallet seed.</strong> It is written only by the wallet engine, into its password-encrypted keys
+        file under the app's private storage. The app never stores, prints or logs it, and reads it back only while
+        the backup sheet is open.</li>
+      <li><strong>The wallet password, public metadata and send journal</strong> — name, network, address, restore
+        height, subaddress labels and what this device sent — in the encrypted vault.</li>
+      <li><strong>Settings and secrets</strong> — pool password, worker id, node TLS pin, the chosen endpoints — in the
+        same vault.</li>
+      <li><strong>A local diagnostics log</strong>, a fixed-size buffer in memory. Addresses, txids and long
+        base64-looking tokens are elided as they are written; export is a share action you trigger, and nothing is
+        uploaded.</li>
+    </ul>
+
+    <h2>How it is protected</h2>
+    <p>The vault is <code>DataStore</code> with AES-256-GCM ciphertext whose key is sealed by an Android Keystore
+      key, so the file cannot be decrypted off the device. <code>allowBackup=false</code> and the app's data
+      extraction rules keep the whole folder — keys file included — out of cloud backup and device transfer.</p>
+    <p>If the Keystore invalidates its key (a lock-screen change can), old values become unreadable. The app reports
+      them as not set rather than inventing a value, and you re-enter them.</p>
+
+    <h2>Wallet keys and the price of convenience</h2>
+    <p>The wallet file's password is kept so the WALLET tab opens without a prompt. That means an unlocked phone is
+      enough provenance to spend: treat the wallet like the phone and lock the screen. Because the encrypted wallet
+      file is excluded from backup, the 25-word seed is the only way to recover the wallet after a reinstall —
+      write it down.</p>
+
+    <h2>Cleartext and Tor</h2>
+    <p>Cleartext HTTP is permitted only for <code>localhost</code>, <code>127.0.0.1</code> and
+      <code>*.onion</code>. A LAN node is reached over TLS on 18089 and never falls back to plaintext; the same
+      allowlist is enforced a second time in code. A <code>.onion</code> node goes through Orbot's SOCKS5 proxy with
+      remote DNS, so the host name reaches Tor and not the network around you.</p>
+    <p>Pool TLS is encryption without authentication: the engine cannot take a certificate fingerprint, so a pool
+      session is private on the wire but not impersonation-proof. What the engine never does is send the wallet's
+      seed or signing material to a pool, in any mode.</p>
+
+    <h2>Permissions</h2>
+    <table>
+      <tr><th>Permission</th><th>Why</th></tr>
+      <tr><td><code>INTERNET</code></td><td>The node, the pool and the optional price request you configured.</td></tr>
+      <tr><td><code>ACCESS_NETWORK_STATE</code></td><td>To tell a dropped connection from a refused one and say which it was.</td></tr>
+      <tr><td><code>FOREGROUND_SERVICE</code> · <code>FOREGROUND_SERVICE_SPECIAL_USE</code></td><td>A mining session that keeps running while the app is not on screen; Android only allows that as a foreground service.</td></tr>
+      <tr><td><code>POST_NOTIFICATIONS</code></td><td>The status-bar entry that service must show, with the live rate and a STOP action (Android 13+, asked at the first start).</td></tr>
+      <tr><td><code>WAKE_LOCK</code></td><td>Held only while mining, so the CPU keeps hashing with the screen off; released on stop.</td></tr>
+    </table>
+    <p>The app does not ask for the camera, the contacts, the location or the storage. A wallet address arrives by
+      typing, pasting or a <code>monero:</code> link from the clipboard, and QR codes are drawn, not scanned.</p>
+
+    <h2>Removing your data</h2>
+    <p>Uninstalling the app, or clearing its storage in Android settings, deletes the wallet file, the vault and the
+      settings. Nothing is kept anywhere else, because there is nowhere else — but a wallet restored from a seed
+      still exists on the chain, so keep the seed if you may want the funds again.</p>
+
+    <h2>Contact</h2>
+    <p>The source, the issue tracker and the security notes live at
+      <a href="https://github.com/CoreJBH/shadowcore" rel="noopener">github.com/CoreJBH/shadowcore</a>; the
+      technical version of this page is
+      <a href="https://github.com/CoreJBH/shadowcore/blob/main/docs/security.md" rel="noopener">docs/security.md</a>.</p>
+
+    <p class="back"><a href="../">← ShadowCore</a></p>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img class="brand-mark" src="../../assets/img/tesseract-mark.png?v=2026-11-22f" width="30" height="30" alt="" decoding="async">
+        <div>
+          <div class="word">CORE<span class="dot" style="color:var(--cyan)">JBH</span></div>
+          <p class="tagline">ShadowCore · verify, don't trust.</p>
+        </div>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="../../">CoreJBH</a>
+        <a href="../">ShadowCore</a>
+        <a href="https://github.com/CoreJBH/shadowcore" rel="noopener">Source</a>
+      </nav>
+    </div>
+    <div class="foot-note">
+      <span>ShadowCore v1.0.0 · privacy policy</span>
+      <span>this page loads nothing from another host · no cookies · no analytics</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../assets/js/site.js?v=2026-11-22f" defer></script>
+</body>
+</html>
