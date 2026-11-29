@@ -1340,3 +1340,197 @@ body.shadow-mode .foot-note { color: #8a7462; }
 body.shadow-mode code.mono[style],
 body.shadow-mode span.mono[style] { color: var(--sky) !important; }
 body.shadow-mode .skip { background: var(--cyan); color: #170800; }
+
+/* ---------------------------------------------- the ShadowCore page theme
+   /shadowcore/ and /shadowcore/privacy/ are painted in the app's own palette
+   instead of the label's blue: a near-black ground, Monero orange as the only
+   accent, dark slate hairlines, and a steel red kept for what is a warning.
+   The rules are scoped to body.theme-shadowcore, so every other page keeps the
+   stylesheet it had. The shared components do the work; only the handful of
+   colours they hardcode are restated here. */
+
+body.theme-shadowcore {
+  --bg: #090a0e;
+  --bg-deep: #0c0d12;
+  --panel: #0f1117;
+  --panel-2: #151821;
+  --line: #272c37;
+  --line-soft: #1a1e26;
+  --ink: #ecebe8;
+  --ink-dim: #b9b5ae;
+  --muted: #918d85;
+  --cyan: #f26822;
+  --sky: #ff8a3d;
+  --violet: #a8461a;
+  --good: #ffb066;
+  --shadow-warn: #b2402f;
+  background-color: var(--bg);
+}
+
+/* ambient light: two embers instead of the label's blue haze */
+body.theme-shadowcore::before {
+  background:
+    radial-gradient(900px 620px at 78% -6%, rgba(242, 104, 34, 0.13), transparent 62%),
+    radial-gradient(760px 560px at 6% 2%, rgba(150, 46, 20, 0.1), transparent 60%),
+    radial-gradient(1100px 900px at 50% 118%, rgba(26, 13, 8, 0.92), transparent 70%),
+    linear-gradient(180deg, #090a0e 0%, #0c0d12 48%, #090a0e 100%);
+}
+body.theme-shadowcore::after {
+  background-image:
+    linear-gradient(to right, rgba(242, 104, 34, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 104, 34, 0.05) 1px, transparent 1px);
+}
+
+body.theme-shadowcore a:hover { color: #ffb27a; }
+body.theme-shadowcore ::selection { background: rgba(242, 104, 34, 0.32); color: #fff; }
+body.theme-shadowcore .skip { background: var(--cyan); color: #170800; }
+body.theme-shadowcore .skip:focus { color: #170800; }
+
+/* header: the same bar, under a hot hairline */
+body.theme-shadowcore .site-head {
+  background: rgba(9, 10, 14, 0.8);
+  border-bottom-color: rgba(39, 44, 55, 0.9);
+}
+body.theme-shadowcore .site-head::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(242, 104, 34, 0.6) 18%, rgba(242, 104, 34, 0.6) 82%, transparent);
+  opacity: 0.7;
+}
+body.theme-shadowcore .brand .brand-mark { filter: drop-shadow(0 0 10px rgba(242, 104, 34, 0.45)); }
+body.theme-shadowcore .site-nav .gh:hover { color: #ffb27a; }
+
+/* the wordmark takes the ember gradient */
+body.theme-shadowcore .wordmark {
+  background: linear-gradient(96deg, #ffffff 8%, #ffd2ae 50%, #f26822 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* badges: slate, with the release one lit in orange */
+body.theme-shadowcore .badge { background: rgba(21, 24, 33, 0.85); }
+body.theme-shadowcore .badge.live {
+  border-color: rgba(242, 104, 34, 0.5);
+  color: #ffbd92;
+  background: rgba(242, 104, 34, 0.09);
+}
+body.theme-shadowcore .badge.live::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #f26822;
+  box-shadow: 0 0 8px rgba(242, 104, 34, 0.9);
+  vertical-align: 1px;
+}
+
+/* buttons */
+body.theme-shadowcore .btn-primary {
+  background: linear-gradient(180deg, #ff8a2b, #df5500);
+  color: #170800;
+  box-shadow: 0 8px 26px rgba(242, 104, 34, 0.28), inset 0 1px 0 rgba(255, 224, 190, 0.45);
+}
+body.theme-shadowcore .btn-primary:hover {
+  color: #170800;
+  box-shadow: 0 12px 34px rgba(242, 104, 34, 0.42), inset 0 1px 0 rgba(255, 232, 205, 0.55);
+}
+body.theme-shadowcore .btn-ghost {
+  background: rgba(23, 26, 34, 0.7);
+  color: var(--ink);
+}
+body.theme-shadowcore .btn-ghost:hover {
+  border-color: rgba(242, 104, 34, 0.55);
+  background: rgba(38, 27, 20, 0.75);
+}
+body.theme-shadowcore .btn-link:hover { color: #ffb27a; }
+
+/* the at-a-glance strip and the hero note */
+body.theme-shadowcore .strip { color: #8b8680; }
+body.theme-shadowcore .hero-note span::before { background: var(--cyan); box-shadow: 0 0 8px rgba(242, 104, 34, 0.9); }
+
+/* the app mark in the hero: an ember ring, not a cyan halo */
+body.theme-shadowcore .mark-row .app-icon {
+  border-color: rgba(242, 104, 34, 0.4);
+  box-shadow: 0 0 44px rgba(242, 104, 34, 0.3), 0 10px 30px rgba(0, 0, 0, 0.65);
+  background: #06070a;
+}
+
+/* cards, specs, facts */
+body.theme-shadowcore .card {
+  background: linear-gradient(180deg, rgba(21, 24, 33, 0.94), rgba(11, 13, 18, 0.94));
+}
+body.theme-shadowcore .card:hover {
+  border-color: rgba(242, 104, 34, 0.42);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(242, 104, 34, 0.08);
+}
+body.theme-shadowcore .spec {
+  background: linear-gradient(180deg, rgba(20, 23, 31, 0.96), rgba(10, 12, 17, 0.96));
+}
+body.theme-shadowcore .spec .where { color: #8b8680; }
+body.theme-shadowcore .facts { background: var(--line-soft); }
+body.theme-shadowcore .facts div { background: rgba(13, 15, 20, 0.96); }
+body.theme-shadowcore .facts dt { color: #8b8680; }
+
+/* the wiring diagram */
+body.theme-shadowcore .arch {
+  background: linear-gradient(180deg, rgba(16, 18, 24, 0.92), rgba(9, 10, 14, 0.96));
+}
+body.theme-shadowcore .arch .layer { background: rgba(21, 24, 33, 0.72); }
+body.theme-shadowcore .arch .layer.core {
+  border-color: rgba(242, 104, 34, 0.42);
+  box-shadow: inset 0 0 44px rgba(242, 104, 34, 0.1);
+}
+body.theme-shadowcore .arch .down { color: #847e76; }
+
+/* screenshots sit on black, with a slate edge */
+body.theme-shadowcore .shot img {
+  border-color: var(--line);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
+}
+
+/* the verify block and its hash boxes */
+body.theme-shadowcore .verify {
+  border-color: rgba(242, 104, 34, 0.26);
+  background:
+    radial-gradient(600px 320px at 100% 0%, rgba(242, 104, 34, 0.11), transparent 65%),
+    linear-gradient(180deg, rgba(19, 21, 28, 0.96), rgba(9, 11, 15, 0.96));
+}
+body.theme-shadowcore .hash {
+  background: #0b0c11;
+  color: #ffd2b0;
+}
+body.theme-shadowcore .hash code { color: #ffd2b0; }
+body.theme-shadowcore .copy {
+  background: rgba(23, 26, 34, 0.9);
+}
+body.theme-shadowcore .copy:hover { border-color: rgba(242, 104, 34, 0.6); color: #fff; }
+body.theme-shadowcore pre.cmd {
+  background: #0b0c11;
+  color: #e4ddd6;
+}
+body.theme-shadowcore pre.cmd .p { color: #6d6862; }
+
+/* what it does not do: a steel-red edge, because these are the warnings */
+body.theme-shadowcore .limit {
+  border-left-color: rgba(178, 64, 47, 0.85);
+  background: rgba(17, 19, 25, 0.75);
+}
+
+/* the privacy document */
+body.theme-shadowcore .doc th { color: #8b8680; }
+body.theme-shadowcore .doc td code,
+body.theme-shadowcore .doc p code,
+body.theme-shadowcore .doc li code {
+  color: #ffc9a6;
+  background: rgba(242, 104, 34, 0.11);
+}
+body.theme-shadowcore .doc .ko { background: rgba(17, 19, 25, 0.8); }
+
+/* footer */
+body.theme-shadowcore .foot-brand .brand-mark { filter: drop-shadow(0 0 10px rgba(242, 104, 34, 0.4)); }
+body.theme-shadowcore .foot-note { color: #8a857d; }
