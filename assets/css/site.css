@@ -48,6 +48,7 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+  transition: background-color 0.55s ease, color 0.55s ease;
 }
 
 /* Ambient light + a faint engineering grid. Both are pure CSS. */
@@ -56,6 +57,7 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -2;
+  transition: opacity 0.6s ease;
   background:
     radial-gradient(900px 620px at 78% -6%, rgba(0, 212, 255, 0.14), transparent 62%),
     radial-gradient(760px 560px at 8% 4%, rgba(56, 124, 248, 0.11), transparent 60%),
@@ -69,6 +71,7 @@ body::after {
   inset: 0;
   z-index: -1;
   pointer-events: none;
+  transition: opacity 0.6s ease;
   background-image:
     linear-gradient(to right, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(56, 189, 248, 0.055) 1px, transparent 1px);
@@ -417,7 +420,8 @@ h3 { font-size: 1.12rem; letter-spacing: -0.015em; line-height: 1.35; }
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 24px;
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.25s ease;
+  transition: background-color 0.55s ease, border-color 0.55s ease, box-shadow 0.55s ease,
+    transform 0.2s ease;
 }
 .card:hover {
   border-color: rgba(56, 189, 248, 0.45);
@@ -1030,3 +1034,308 @@ pre.cmd.wrap { white-space: pre-wrap; word-break: break-all; overflow-x: visible
   .btn:hover, .card:hover { transform: none; }
   * { animation-duration: 0.001ms !important; }
 }
+
+/* ------------------------------------------------- shadowcore easter egg
+   Five quick taps on the PocketCore tesseract (or typing "shadow" on a
+   keyboard) turn the page into ShadowCore: near-black panels, Monero orange,
+   the tesseract blackened, and the teaser below the hero. Nothing is stored
+   and nothing is fetched: the mode lives in one class on <body> and ends when
+   the page does. */
+
+.shadow-veil {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  background:
+    radial-gradient(900px 620px at 78% -6%, rgba(255, 102, 0, 0.16), transparent 62%),
+    radial-gradient(760px 560px at 8% 4%, rgba(186, 66, 6, 0.12), transparent 60%),
+    radial-gradient(1100px 900px at 50% 118%, rgba(34, 12, 4, 0.9), transparent 70%),
+    linear-gradient(180deg, #07090d 0%, #0e1117 48%, #07090d 100%);
+}
+body.shadow-mode .shadow-veil { opacity: 1; }
+
+/* the hero mark is the tap target: a real button, so a keyboard and a screen
+   reader can reach it too */
+.hero-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  margin: 0 0 24px;
+  border-radius: 18px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: #0a1c40;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.26), inset 0 1px 0 rgba(160, 230, 255, 0.18);
+  transition: transform 0.18s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.hero-mark img { width: 100%; height: 100%; border-radius: inherit; }
+.hero-mark:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 40px rgba(0, 212, 255, 0.4), inset 0 1px 0 rgba(160, 230, 255, 0.28);
+}
+.hero-mark:active { transform: scale(0.96); }
+.hero-mark.tap { animation: mark-tap 0.28s ease; }
+@keyframes mark-tap {
+  0% { transform: scale(1); }
+  45% { transform: scale(0.93); }
+  100% { transform: scale(1); }
+}
+@media (max-width: 460px) {
+  .hero-mark { width: 56px; height: 56px; border-radius: 16px; margin-bottom: 20px; }
+}
+
+/* the tesseract swap fades out and back in instead of blinking */
+.pc-mark { transition: opacity 0.16s ease; }
+.pc-mark.morphing { opacity: 0.2; }
+.flag-head img.pc-mark { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+
+.shadow-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 38%, rgba(255, 102, 0, 0.5), rgba(255, 102, 0, 0) 62%);
+}
+body.shadow-flash-on .shadow-flash { animation: shadow-flash 0.7s ease-out; }
+@keyframes shadow-flash {
+  0% { opacity: 0; }
+  16% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.shadow-exit {
+  position: fixed;
+  left: 50%;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 102, 0, 0.55);
+  background: rgba(14, 17, 23, 0.94);
+  color: #ffd9bd;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0;
+  transform: translate(-50%, 14px);
+  pointer-events: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 24px rgba(255, 102, 0, 0.22);
+  transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.2s ease, color 0.2s ease;
+}
+body.shadow-mode .shadow-exit {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  pointer-events: auto;
+}
+.shadow-exit:hover { border-color: #ff6600; color: #fff; }
+@media (min-width: 760px) {
+  .shadow-exit {
+    left: auto;
+    right: 24px;
+    bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+    transform: translate(0, 14px);
+  }
+  body.shadow-mode .shadow-exit { transform: none; }
+}
+
+/* the teaser: hidden until the mode is on, so a printed or scripted page is
+   just the homepage it always was */
+.shadow-sec { display: none; padding: clamp(26px, 4vw, 44px) 0 0; }
+body.shadow-mode .shadow-sec { display: block; }
+
+.shadow-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 102, 0, 0.32);
+  border-radius: 24px;
+  padding: clamp(22px, 3.6vw, 42px);
+  background:
+    radial-gradient(680px 340px at 10% 0%, rgba(255, 102, 0, 0.17), transparent 62%),
+    linear-gradient(160deg, #131114 0%, #0b0c10 55%, #07080b 100%);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 150, 80, 0.14);
+}
+body.shadow-mode .shadow-card { animation: shadow-rise 0.7s ease both; }
+@keyframes shadow-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
+.shadow-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 20px;
+}
+.shadow-head .shadow-icon {
+  width: 88px;
+  height: 88px;
+  flex: none;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 102, 0, 0.4);
+  box-shadow: 0 0 40px rgba(255, 102, 0, 0.32), 0 12px 30px rgba(0, 0, 0, 0.6);
+}
+.shadow-intro { min-width: 0; }
+.shadow-title {
+  font-family: var(--mono);
+  font-size: clamp(1.7rem, 4.6vw, 2.6rem);
+  letter-spacing: 0.14em;
+  line-height: 1;
+  margin: 0 0 12px;
+  background: linear-gradient(96deg, #ffffff, #ffcfa8 52%, #ff6600);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.shadow-badge {
+  display: inline-block;
+  margin: 0;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px dashed rgba(255, 102, 0, 0.55);
+  background: rgba(255, 102, 0, 0.08);
+  color: #ffbd8f;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.shadow-lead {
+  margin: 22px 0 0;
+  max-width: 62ch;
+  color: var(--ink-dim);
+  font-size: clamp(1rem, 1.4vw, 1.1rem);
+}
+.shadow-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(258px, 1fr));
+  gap: 24px 34px;
+  margin-top: 28px;
+}
+.shadow-cols > * { min-width: 0; }
+.shadow-cols h3 {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ff8a3d;
+  margin: 0 0 14px;
+}
+.shadow-list { gap: 10px; }
+.shadow-list li { font-size: 0.93rem; }
+.shadow-foot {
+  margin: 28px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 102, 0, 0.16);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@media (max-width: 560px) {
+  .shadow-head .shadow-icon { width: 64px; height: 64px; border-radius: 18px; }
+  .shadow-badge { font-size: 9px; letter-spacing: 0.1em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-mark.tap, body.shadow-mode .shadow-card, body.shadow-flash-on .shadow-flash { animation: none; }
+  .shadow-exit, .shadow-veil, body, .pc-mark { transition: none; }
+}
+
+/* ---- the blackened palette itself ---- */
+
+body.shadow-mode {
+  --bg: #07090d;
+  --bg-deep: #0e1117;
+  --panel: #0c0e13;
+  --panel-2: #12141a;
+  --line: #2b2119;
+  --line-soft: #1c1712;
+  --ink: #f4efe9;
+  --ink-dim: #cbbdb0;
+  --muted: #9a8676;
+  --cyan: #ff6600;
+  --sky: #ff8a3d;
+  --violet: #b8480a;
+  --good: #ffb067;
+  background-color: var(--bg);
+}
+body.shadow-mode::before { opacity: 0; }
+body.shadow-mode::after { opacity: 0.55; }
+body.shadow-mode .site-head {
+  background: rgba(7, 9, 13, 0.78);
+  border-bottom-color: rgba(43, 33, 25, 0.9);
+}
+body.shadow-mode .display .glow {
+  background: linear-gradient(96deg, #ffffff 12%, #ffd2ae 42%, #ff6600 78%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+body.shadow-mode a:hover { color: #ffb27a; }
+body.shadow-mode ::selection { background: rgba(255, 102, 0, 0.32); color: #fff; }
+body.shadow-mode .hero-mark {
+  border-color: rgba(255, 102, 0, 0.5);
+  background: #0b0b0e;
+  box-shadow: 0 0 40px rgba(255, 102, 0, 0.34), inset 0 1px 0 rgba(255, 170, 120, 0.16);
+}
+body.shadow-mode .btn-primary {
+  background: linear-gradient(180deg, #ff8a2b, #df5500);
+  color: #170800;
+  box-shadow: 0 8px 26px rgba(255, 102, 0, 0.3), inset 0 1px 0 rgba(255, 224, 190, 0.5);
+}
+body.shadow-mode .btn-primary:hover {
+  color: #170800;
+  box-shadow: 0 12px 34px rgba(255, 102, 0, 0.44), inset 0 1px 0 rgba(255, 230, 200, 0.6);
+}
+body.shadow-mode .btn-ghost {
+  background: rgba(24, 17, 12, 0.7);
+  border-color: var(--line);
+}
+body.shadow-mode .btn-ghost:hover {
+  border-color: rgba(255, 102, 0, 0.55);
+  background: rgba(38, 24, 14, 0.8);
+}
+body.shadow-mode .card { background: linear-gradient(180deg, rgba(19, 21, 27, 0.94), rgba(9, 10, 13, 0.94)); }
+body.shadow-mode .card:hover { border-color: rgba(255, 102, 0, 0.45); }
+body.shadow-mode .flagship {
+  border-color: rgba(255, 102, 0, 0.3);
+  background:
+    radial-gradient(700px 380px at 88% 12%, rgba(255, 102, 0, 0.16), transparent 65%),
+    linear-gradient(160deg, #17100b 0%, #0d0c0f 55%, #08090c 100%);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 150, 90, 0.14);
+}
+body.shadow-mode .flag-head img {
+  border-color: rgba(255, 102, 0, 0.4);
+  box-shadow: 0 0 30px rgba(255, 102, 0, 0.34);
+}
+body.shadow-mode .facts div { background: rgba(11, 12, 16, 0.95); }
+body.shadow-mode .proj .ver {
+  background: rgba(22, 15, 10, 0.85);
+  border-color: var(--line);
+}
+body.shadow-mode .proj .top .pname:hover { color: #ffb27a; }
+body.shadow-mode .proj .card-links a:hover { color: #ff8a3d; }
+body.shadow-mode .strip,
+body.shadow-mode .facts dt,
+body.shadow-mode .proj .meta,
+body.shadow-mode .foot-note { color: #8a7462; }
+body.shadow-mode code.mono[style],
+body.shadow-mode span.mono[style] { color: var(--sky) !important; }
+body.shadow-mode .skip { background: var(--cyan); color: #170800; }

@@ -25,15 +25,16 @@
 <link rel="icon" href="assets/img/icon-512.png?v=2026-11-22f" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2026-11-22f" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest?v=2026-11-22g">
-<link rel="stylesheet" href="assets/css/site.css?v=2026-11-28a">
+<link rel="stylesheet" href="assets/css/site.css?v=2026-11-29a">
 </head>
 <body>
+<div class="shadow-veil" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="./" aria-label="CoreJBH home">
-      <img class="brand-mark" src="assets/img/tesseract-mark.png?v=2026-11-22f" width="30" height="30" alt="" decoding="async">
+      <img class="brand-mark pc-mark" src="assets/img/tesseract-mark.png?v=2026-11-22f" data-shadow-src="assets/img/tesseract-shadow-mark.png?v=2026-11-29a" width="30" height="30" alt="" decoding="async">
       <span class="word">CORE<span class="dot">JBH</span></span>
     </a>
     <nav class="site-nav" aria-label="Main">
@@ -50,6 +51,9 @@
   <section class="hero hero-solo">
     <div class="wrap hero-grid">
       <div class="hero-copy">
+        <button class="hero-mark" type="button" data-shadow-trigger aria-label="PocketCore tesseract mark">
+          <img class="pc-mark" src="assets/img/tesseract-512.png?v=2026-11-22f" data-shadow-src="assets/img/tesseract-shadow.png?v=2026-11-29a" width="64" height="64" alt="" decoding="async">
+        </button>
         <p class="eyebrow">Independent Bitcoin &amp; cryptography engineering</p>
         <h1 class="display">Verify,<br><span class="glow">don't trust.</span></h1>
         <p class="lead">CoreJBH builds tools that do their own arithmetic. No accounts, no analytics,
@@ -69,6 +73,40 @@
           <span>no trackers</span><span>no cookies</span><span>no external requests</span><span>no accounts</span>
         </p>
       </div>
+    </div>
+  </section>
+
+  <section class="shadow-sec" id="shadowcore" aria-labelledby="shadowcore-title">
+    <div class="wrap">
+      <article class="shadow-card">
+        <div class="shadow-head">
+          <img class="shadow-icon" src="assets/img/icon-shadowcore.png?v=2026-11-29a" width="96" height="96" alt="ShadowCore app icon: a black tesseract with a glowing Monero orange core" decoding="async">
+          <div class="shadow-intro">
+            <h2 class="shadow-title" id="shadowcore-title">ShadowCore</h2>
+            <p class="shadow-badge">IN DEVELOPMENT · PHASE 1: MINE / PULSE / REMOTE NODE</p>
+          </div>
+        </div>
+        <p class="shadow-lead">The dark twin of PocketCore. Monero CPU solo/P2Pool mining (RandomX), live network
+          pulse, and remote monerod control — zero Google Play, zero telemetry, GitHub &amp; Obtainium only.</p>
+        <div class="shadow-cols">
+          <div>
+            <h3>Phase 1 · what is being built</h3>
+            <ul class="checks shadow-list">
+              <li><b>MINE</b> — RandomX on the phone's own cores: solo against a monerod you run, or P2Pool.</li>
+              <li><b>PULSE</b> — the Monero network as your node sees it: height, difficulty, hash rate, mempool.</li>
+              <li><b>REMOTE NODE</b> — drive a monerod that already runs: status, peers, ban list, restart.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Phase 2 · after that</h3>
+            <ul class="checks shadow-list">
+              <li><b>monero_c wallet</b> — keys stay on the phone; no hosted wallet, no view key on a server.</li>
+              <li><b>local pruned monerod</b> — the PocketCore idea, for Monero: the chain checked on the device.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="shadow-foot">Nothing to install from a store. Source on GitHub, updates through Obtainium.</p>
+      </article>
     </div>
   </section>
 
@@ -95,7 +133,7 @@
       <article class="flagship reveal">
         <div class="flag-copy">
           <div class="flag-head">
-            <img src="assets/img/tesseract-512.png?v=2026-11-22f" width="62" height="62" alt="PocketCore tesseract icon" decoding="async">
+            <img class="pc-mark" data-shadow-trigger src="assets/img/tesseract-512.png?v=2026-11-22f" data-shadow-src="assets/img/tesseract-shadow.png?v=2026-11-29a" width="62" height="62" alt="PocketCore tesseract icon" decoding="async">
             <div>
               <div class="name">PocketCore</div>
               <div class="sub">Bitcoin Core 32.1 · Android arm64</div>
@@ -140,7 +178,7 @@
       <div class="grid">
         <article class="card proj reveal">
           <div class="top">
-            <img src="assets/img/tesseract-512.png?v=2026-11-22f" width="42" height="42" alt="" decoding="async">
+            <img class="pc-mark" src="assets/img/tesseract-512.png?v=2026-11-22f" data-shadow-src="assets/img/tesseract-shadow.png?v=2026-11-29a" width="42" height="42" alt="" decoding="async">
             <a class="pname" href="pocketcore/">PocketCore</a>
           </div>
           <p class="desc">A real Bitcoin Core full node on Android. Full validation on the phone, wallet-free, RPC on loopback only.</p>
@@ -270,7 +308,7 @@
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <img class="brand-mark" src="assets/img/tesseract-mark.png?v=2026-11-22f" width="30" height="30" alt="" decoding="async">
+        <img class="brand-mark pc-mark" src="assets/img/tesseract-mark.png?v=2026-11-22f" data-shadow-src="assets/img/tesseract-shadow-mark.png?v=2026-11-29a" width="30" height="30" alt="" decoding="async">
         <div>
           <div class="word">CORE<span class="dot" style="color:var(--cyan)">JBH</span></div>
           <p class="tagline">Verify, don't trust.</p>
@@ -290,6 +328,9 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=2026-11-22f" defer></script>
+<div class="shadow-flash" aria-hidden="true"></div>
+<button class="shadow-exit" type="button" aria-label="Leave ShadowCore mode">[ EXIT SHADOW MODE ]</button>
+
+<script src="assets/js/site.js?v=2026-11-29a" defer></script>
 </body>
 </html>
