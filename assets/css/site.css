@@ -1252,6 +1252,7 @@ body.shadow-mode .shadow-card { animation: shadow-rise 0.7s ease both; }
 @media (max-width: 560px) {
   .shadow-head .shadow-icon { width: 64px; height: 64px; border-radius: 18px; }
   .shadow-badge { font-size: 9px; letter-spacing: 0.1em; }
+  .shadow-exit { font-size: 9.5px; letter-spacing: 0.14em; padding: 8px 12px; min-height: 34px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-mark.tap, body.shadow-mode .shadow-card, body.shadow-flash-on .shadow-flash { animation: none; }

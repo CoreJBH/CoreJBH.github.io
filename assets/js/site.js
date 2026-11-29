@@ -94,9 +94,14 @@
   function reveal() {
     if (!section) return;
     var box = section.getBoundingClientRect();
-    if (box.top > window.innerHeight - 40 || box.bottom < 0) {
-      section.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
-    }
+    /* On a phone the card sits a whole screen below the mark, so the reveal brings
+       it up. On a wide screen the hero stays put and the card peeks at the fold. */
+    var threshold = window.innerHeight * (window.innerWidth < 760 ? 0.45 : 0.95);
+    if (box.top <= threshold && box.bottom > 0) return;
+    var target = Math.max(0, box.top + window.scrollY - 88);
+    window.setTimeout(function () {
+      window.scrollTo({ top: target, behavior: reduced ? "auto" : "smooth" });
+    }, reduced ? 0 : 220);
   }
 
   function isOn() { return document.body.classList.contains("shadow-mode"); }
