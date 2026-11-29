@@ -231,12 +231,11 @@
           <p class="sym">Sparkline · a sample a second, drawn every frame</p>
           <h3>The last minute, moving at the frame rate</h3>
           <p>Each sample is one second of real traffic, and the line now moves at the display's frame rate instead of
-            jumping once a second: it slides left by a fraction of a step per frame and the newest sample enters at
-            the right edge. Between samples the curve is a monotone cubic — a Bézier that passes through every
-            measurement and cannot rise above or dip below the two values it joins — so corners are rounded without
-            gaining a peak the node did not have. A new sample rises into place and the axis top eases to a new peak,
-            and the curve stays scaled to the window's own peak, so it shows the shape of the last minute without
-            claiming an absolute rate it never read.</p>
+            jumping once a second: it slides left by a fraction of a step per frame, and the newest sample enters at
+            the right edge. Between samples the curve is a monotone cubic — a Bézier through every measurement that
+            cannot rise above or dip below the two values it joins — so corners are round without gaining a peak the
+            node did not have. The curve stays scaled to the window's own peak: the shape of the last minute, not an
+            absolute rate it never read.</p>
           <span class="where">PulseCurve.kt · 60 samples · scaled to their own peak</span>
         </article>
 
@@ -255,9 +254,9 @@
           <p>Core 32.1 keeps its <code>net</code> and <code>mempool</code> log categories off by default. The app turns
             them on with the <code>logging</code> RPC while the card is on screen and off again when the card is left or
             the node stops, so a phone in a pocket writes no verbose P2P log. Sampling follows the same rule: once a
-            second while the tab is on screen and the app in front, once every five seconds otherwise, and nothing at
-            all once the app is behind the home screen. The card in the notification shade is posted only when what it
-            says has changed, so a pulse sample no longer spends a notification on identical text.</p>
+            second on screen and in front, once every five seconds otherwise, and nothing at all once the app is behind
+            the home screen. The notification card is posted only when what it says has changed, so a pulse sample no
+            longer spends a notification on identical text.</p>
           <span class="where">on with the card · off when the tab is left or the app goes behind</span>
         </article>
 
