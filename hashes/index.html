@@ -51,7 +51,7 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <div class="badge-row">
-          <span class="badge live">v1.0.1 released</span>
+          <span class="badge live">v1.0.2 released</span>
           <span class="badge">mainnet</span>
           <span class="badge">arm64-v8a</span>
           <span class="badge">Android 8.0+</span>
@@ -61,9 +61,9 @@
           work from a pool, assembles the 80-byte header itself, and hashes it with the ARMv8 crypto instructions —
           and every digest on the terminal is one the device actually produced.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/CoreJBH/hashes/releases/latest/download/hashes-v1.0.1-arm64-release.apk" rel="noopener">
+          <a class="btn btn-primary" href="https://github.com/CoreJBH/hashes/releases/latest/download/hashes-v1.0.2-arm64-release.apk" rel="noopener">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
-            Download APK · v1.0.1
+            Download APK · v1.0.2
           </a>
           <a class="btn btn-ghost" href="#install">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8 13 3.6v4.1c0 3-2 5.4-5 6.5-3-1.1-5-3.5-5-6.5V3.6L8 1.8Z"/><path d="m5.9 7.9 1.5 1.5 2.9-3"/></svg>
@@ -102,6 +102,11 @@
             engine and the temperature; the block panel carries the height, the previous hash, the payout address, the
             network target and the nonce; below it the <code class="mono">LIVE_HASH_STREAM</code> prints each digest as
             it is produced, newest first, down to the last row the panel has room for.</p>
+          <p style="color:var(--ink-dim)">In TURBO the stream pours: the native core keeps the last eight
+            flushed digests in a ring, each with an id that only grows, and the screen draws up to three of them into
+            each 60 fps frame — about 186 real hashes a second instead of thirty. COOL keeps one line a frame. A line
+            is only taken above the highest id already drawn, so a digest is never drawn twice and nothing is
+            synthesised to fill a frame.</p>
           <p style="color:var(--ink-dim)">A near miss — four or more leading zeros — is inverted so it is visible at a
             glance. <code class="mono">WORKERS</code> draws one bar per thread from that thread's own counter, with
             live rate and temperature sparklines. <code class="mono">EVENT_LOG</code> prints jobs, shares, link changes
@@ -176,9 +181,10 @@
 
         <article class="spec reveal">
           <p class="sym">Bridge · JNI</p>
-          <h3>Ten calls, not one per hash</h3>
-          <p>Kotlin hands over a job, flips the mode, and reads eight counters about thirty times a second. The only
-            locks on that path are over the current digest and the best digest.</p>
+          <h3>One poll per frame</h3>
+          <p>Kotlin hands over a job, flips the mode, and reads the counters and the digest ring once a frame — thirty
+            times a second in COOL, sixty in TURBO, so one poll carries the three digests a frame draws. The only locks
+            on that path are over the current digest, the best digest and the ring.</p>
           <span class="where">docs/native-bridge-contract.md</span>
         </article>
       </div>
@@ -232,9 +238,9 @@
       <div class="two-col">
         <div>
           <ul class="checks steps">
-            <li><b>Download</b> <span class="mono">hashes-v1.0.1-arm64-release.apk</span> from
-              <a href="https://github.com/CoreJBH/hashes/releases/latest" rel="noopener">Releases</a> — v1.0.1,
-              versionCode 2, <span class="mono" id="apk-size">2,661,311 bytes</span>.</li>
+            <li><b>Download</b> <span class="mono">hashes-v1.0.2-arm64-release.apk</span> from
+              <a href="https://github.com/CoreJBH/hashes/releases/latest" rel="noopener">Releases</a> — v1.0.2,
+              versionCode 3, <span class="mono" id="apk-size">2,677,695 bytes</span>.</li>
             <li><b>Allow “install unknown apps”</b> for the app you open it with, then install. Android 8.0 (API 26) or
               newer, <span class="mono">arm64-v8a</span>.</li>
             <li><b>Open</b> <span class="mono">POOL &amp; PAYOUT</span>, paste or scan a Bech32 payout address and choose
@@ -249,17 +255,17 @@
 
         <div class="verify">
           <div class="verify-head">
-            <h3>SHA-256 · hashes-v1.0.1-arm64-release.apk</h3>
+            <h3>SHA-256 · hashes-v1.0.2-arm64-release.apk</h3>
             <button class="copy" type="button" data-copy="apk-sha">copy</button>
           </div>
           <p class="mono" style="margin:0">Check this before you install. If the hash differs, the file is not the build
             we published.</p>
           <div class="hash">
-            <code id="apk-sha">563b964dd180d0c25d4da0c1ce03c601dcbf31d1fa9886d36d2f6acc74f53cc4</code>
+            <code id="apk-sha">d2be72591bae597e193253f1d88631ead67f23b614fcd109daa159a73dc5b97d</code>
           </div>
-          <pre class="cmd wrap"><span class="p">$</span> sha256sum hashes-v1.0.1-arm64-release.apk
-563b964dd180d0c25d4da0c1ce03c601dcbf31d1fa9886d36d2f6acc74f53cc4</pre>
-          <pre class="cmd"><span class="p">$</span> apksigner verify --print-certs hashes-v1.0.1-arm64-release.apk
+          <pre class="cmd wrap"><span class="p">$</span> sha256sum hashes-v1.0.2-arm64-release.apk
+d2be72591bae597e193253f1d88631ead67f23b614fcd109daa159a73dc5b97d</pre>
+          <pre class="cmd"><span class="p">$</span> apksigner verify --print-certs hashes-v1.0.2-arm64-release.apk
 <span class="p">#</span> release certificate SHA-256 8A:45:67:FC…E0:7C:A2
 <span class="p">#</span> CN=CoreJBH, RSA 4096, SHA256withRSA</pre>
           <p class="mono" style="margin:16px 0 0">The release is built from
@@ -308,7 +314,7 @@
       </nav>
     </div>
     <div class="foot-note">
-      <span>Hashes v1.0.1 · double SHA-256 · arm64-v8a</span>
+      <span>Hashes v1.0.2 · double SHA-256 · arm64-v8a</span>
       <span>this page loads nothing from another host · no cookies · no analytics</span>
     </div>
   </div>
