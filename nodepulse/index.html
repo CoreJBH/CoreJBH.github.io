@@ -52,7 +52,7 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <div class="badge-row">
-          <span class="badge live">v1.2.0 released</span>
+          <span class="badge live">v1.2.1 released</span>
           <span class="badge">Bitcoin L1 · Lightning · Entities</span>
           <span class="badge">Canvas 2D</span>
           <span class="badge">Android 7.0+</span>
@@ -66,9 +66,9 @@
           along the bottom. The Lightning channel graph is one tap away, and so is ENTITIES — a supply dashboard for the
           235 entities the app tracks, over 1,899 public addresses. No framework, no CDN, no simulated data.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/CoreJBH/nodepulse/releases/download/v1.2.0/nodepulse-v1.2.0-release.apk" rel="noopener">
+          <a class="btn btn-primary" href="https://github.com/CoreJBH/nodepulse/releases/download/v1.2.1/nodepulse-v1.2.1-release.apk" rel="noopener">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
-            Download APK · v1.2.0
+            Download APK · v1.2.1
           </a>
           <a class="btn btn-ghost" href="#install">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8 13 3.6v4.1c0 3-2 5.4-5 6.5-3-1.1-5-3.5-5-6.5V3.6L8 1.8Z"/><path d="m5.9 7.9 1.5 1.5 2.9-3"/></svg>
@@ -132,21 +132,10 @@
 
         <div class="shots" style="grid-template-columns:minmax(0,1fr);justify-items:center">
           <figure class="shot reveal shot-demo">
-            <img src="../assets/img/np-demo.gif?v=2026-11-28b" width="540" height="1170" alt="NodePulse running: the Bitcoin L1 globe turns and its node dots blink against the cyan land, the page switches to the Lightning layer where violet nodes sit on channel arcs, a node is tapped and its card opens, and the page returns to L1" loading="lazy" decoding="async">
-            <figcaption>Bitcoin L1 → Lightning → a node card · the globe keeps turning</figcaption>
+            <img src="../assets/img/np-entities-demo.gif?v=2026-11-29a" width="390" height="844" alt="NodePulse running on a 390×844 phone: the Bitcoin L1 globe turning under the finger, ENTITIES opening on the supply dashboard, the CORP card opening the Whale Watch sheet with Binance at the top, and the + button opening all 235 entities" loading="lazy" decoding="async">
+            <figcaption>The app in one pass · L1 globe → ENTITIES dashboard → the CORP sheet → all 235</figcaption>
           </figure>
         </div>
-      </div>
-
-      <div class="shots two" style="margin-top:26px">
-        <figure class="shot reveal">
-          <img src="../assets/img/np-l1.webp" width="760" height="1645" alt="NodePulse on a phone: the Bitcoin L1 full-node globe in cyan, the mempool row, the legend, and the block height, mempool and fastest-fee figures" loading="lazy" decoding="async">
-          <figcaption>Bitcoin L1 · the full-node globe</figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <img src="../assets/img/np-desktop.webp" width="1200" height="750" alt="NodePulse in a desktop browser: the globe between a header and the figure row, with the network panel opened" loading="lazy" decoding="async">
-          <figcaption>The same file in a desktop browser</figcaption>
-        </figure>
       </div>
     </div>
   </section>
@@ -183,8 +172,7 @@
         </div>
       </div>
 
-      <div class="two-col" style="margin-top:26px">
-        <div>
+      <div style="margin-top:26px">
           <p style="color:var(--ink-dim)">The Lightning layer has its own palette — electric violet on near-black
             against the L1 layer's cyan — so the layer you are looking at is readable at a glance. Neither layer borrows
             the other's signal colour, and the choice is remembered.</p>
@@ -198,13 +186,6 @@
             <li><b>A cache is rebuilt, not trusted.</b> Every field of a saved answer is re-typed on the way out of storage, so a poisoned cache costs the app its remembered values and never its rendering.</li>
             <li><b>Both block feeds raise the tip.</b> The tip endpoint and the block list report the same fact, and a height above the known tip raises it whichever one reported it.</li>
           </ul>
-        </div>
-        <div class="shots" style="grid-template-columns:minmax(0,1fr);justify-items:center">
-          <figure class="shot reveal" style="max-width:420px">
-            <img src="../assets/img/np-lightning.webp" width="760" height="1645" alt="NodePulse on a phone in the Lightning layer: violet globe with node dots and channel arcs, the legend, and 17,420 Lightning nodes, 40,664 channels and 4,798.0 BTC capacity" loading="lazy" decoding="async">
-            <figcaption>Lightning · nodes, channels, capacity</figcaption>
-          </figure>
-        </div>
       </div>
     </div>
   </section>
@@ -275,12 +256,6 @@
         </div>
       </div>
 
-      <div class="shots" style="grid-template-columns:minmax(0,1fr);justify-items:center;margin-top:26px">
-        <figure class="shot reveal shot-demo">
-          <img src="../assets/img/np-entities-demo.gif?v=2026-11-28b" width="390" height="844" alt="NodePulse v1.2.0 running on a 390×844 phone: the Bitcoin L1 globe, the ENTITIES tab opening on the supply dashboard, the CORP card opening the Whale Watch sheet with Binance at the top, and the + button opening all 235 entities" loading="lazy" decoding="async">
-          <figcaption>L1 → ENTITIES dashboard → the CORP sheet → all 235 · v1.2.0</figcaption>
-        </figure>
-      </div>
     </div>
   </section>
 
@@ -363,10 +338,10 @@
       <div class="two-col">
         <div>
           <ul class="checks steps">
-            <li><b>Download</b> <span class="mono">nodepulse-v1.2.0-release.apk</span> from
-              <a href="https://github.com/CoreJBH/nodepulse/releases/tag/v1.2.0" rel="noopener">Releases</a> — v1.2.0,
-              versionCode 16, <span class="mono">901,092 bytes</span>. The release carries
-              <span class="mono">nodepulse-v1.2.0-release.apk.sha256</span> beside it.</li>
+            <li><b>Download</b> <span class="mono">nodepulse-v1.2.1-release.apk</span> from
+              <a href="https://github.com/CoreJBH/nodepulse/releases/tag/v1.2.1" rel="noopener">Releases</a> — v1.2.1,
+              versionCode 17, <span class="mono">901,268 bytes</span>. The release carries
+              <span class="mono">nodepulse-v1.2.1-release.apk.sha256</span> beside it.</li>
             <li><b>Allow “install unknown apps”</b> for the app you open it with, then install. Android 7.0 (API 24)
               or newer, target API 34.</li>
             <li><b>Open it.</b> The globe starts on the Bitcoin L1 layer; the switcher under the title moves to
@@ -374,30 +349,30 @@
             <li><b>Or skip the APK:</b> <span class="mono">dist/nodepulse.html</span> is the whole app and runs in any
               modern browser — add it to a home screen and it opens full-screen with its own icon.</li>
           </ul>
-          <p class="mono" style="margin-top:22px">v1.2.0 is <span class="mono">com.corejbh.nodepulse</span> and installs
-            over 1.1.13 in place (versionCode 15 → 16), keeping what the app saved. The package name moved off the
+          <p class="mono" style="margin-top:22px">v1.2.1 is <span class="mono">com.corejbh.nodepulse</span> and installs
+            over 1.2.0 in place (versionCode 16 → 17), keeping what the app saved. The package name moved off the
             older id in 1.1.13, so a build under that one stays beside this app. This release is signed with the
             project's own RSA 4096 key, valid to 2054, v2 scheme only.</p>
         </div>
 
         <div class="verify">
           <div class="verify-head">
-            <h3>SHA-256 · nodepulse-v1.2.0-release.apk</h3>
+            <h3>SHA-256 · nodepulse-v1.2.1-release.apk</h3>
             <button class="copy" type="button" data-copy="apk-sha">copy</button>
           </div>
           <p class="mono" style="margin:0">Check this before you install. If the hash differs, the file is not the
             build that was published.</p>
           <div class="hash">
-            <code id="apk-sha">31c6480e6ec82d6312eb6cd02e1f0e1c52ced75644b3e979e404fd85676ae797</code>
+            <code id="apk-sha">9a3ff152db39b86122c1819674ea879216bd8620f8470cac47a9fc8d7a946e69</code>
           </div>
-          <pre class="cmd wrap"><span class="p">$</span> sha256sum nodepulse-v1.2.0-release.apk
-31c6480e6ec82d6312eb6cd02e1f0e1c52ced75644b3e979e404fd85676ae797</pre>
-          <pre class="cmd"><span class="p">$</span> apksigner verify --print-certs nodepulse-v1.2.0-release.apk
+          <pre class="cmd wrap"><span class="p">$</span> sha256sum nodepulse-v1.2.1-release.apk
+9a3ff152db39b86122c1819674ea879216bd8620f8470cac47a9fc8d7a946e69</pre>
+          <pre class="cmd"><span class="p">$</span> apksigner verify --print-certs nodepulse-v1.2.1-release.apk
 <span class="p">#</span> signer CN=NodePulse, O=CoreJBH, C=KR · RSA 4096 · v2
 <span class="p">#</span> SHA-256 e98abd81…596480f9 · com.corejbh.nodepulse</pre>
           <p class="mono" style="margin:16px 0 0">The page inside the APK is rebuilt from <span class="mono">src/</span>
-            by <span class="mono">build.py</span> and compared byte for byte with the asset the APK ships — 1,183,376
-            bytes, SHA-256 630edf27…ce5f554de.</p>
+            by <span class="mono">build.py</span> and compared byte for byte with the asset the APK ships — 1,183,869
+            bytes, SHA-256 4f50fe52…cae8b5db.</p>
         </div>
       </div>
     </div>
@@ -442,7 +417,7 @@
       </nav>
     </div>
     <div class="foot-note">
-      <span>NodePulse v1.2.0 · Canvas 2D · com.corejbh.nodepulse</span>
+      <span>NodePulse v1.2.1 · Canvas 2D · com.corejbh.nodepulse</span>
       <span>this page loads nothing from another host · no cookies · no analytics</span>
     </div>
   </div>
