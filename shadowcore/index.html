@@ -17,7 +17,7 @@
 <meta property="og:title" content="ShadowCore — a Monero workbench for Android">
 <meta property="og:description" content="RandomX on the phone's own cores, the chain's live pulse, a wallet whose keys never leave the device, and a remote monerod console. No account, no analytics.">
 <meta property="og:url" content="https://corejbh.github.io/shadowcore/">
-<meta property="og:image" content="https://corejbh.github.io/assets/img/og-shadowcore.png">
+<meta property="og:image" content="https://corejbh.github.io/assets/img/og-shadowcore.png?v=2026-11-30a">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://corejbh.github.io/shadowcore/">
 <link rel="icon" href="../assets/img/favicon-32.png?v=2026-11-22f" sizes="32x32" type="image/png">
@@ -55,7 +55,7 @@
           <h1 class="wordmark">SHADOWCORE</h1>
         </div>
         <div class="badge-row" style="margin-top:22px">
-          <span class="badge live">v1.0.0 released</span>
+          <span class="badge live">v1.0.1 released</span>
           <span class="badge">Monero · RandomX</span>
           <span class="badge">arm64-v8a</span>
           <span class="badge">Android 8.0+</span>
@@ -64,9 +64,9 @@
           live pulse, a local wallet whose keys never leave the device, and a remote <code class="mono">monerod</code>
           console — four work tabs in one dark screen, and the links between them.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/CoreJBH/shadowcore/releases/latest/download/shadowcore-v1.0.0-arm64-release.apk" rel="noopener">
+          <a class="btn btn-primary" href="https://github.com/CoreJBH/shadowcore/releases/download/v1.0.1/shadowcore-v1.0.1-arm64-release.apk" rel="noopener">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
-            Download APK · v1.0.0
+            Download APK · v1.0.1
           </a>
           <a class="btn btn-ghost" href="#install">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8 13 3.6v4.1c0 3-2 5.4-5 6.5-3-1.1-5-3.5-5-6.5V3.6L8 1.8Z"/><path d="m5.9 7.9 1.5 1.5 2.9-3"/></svg>
@@ -91,6 +91,38 @@
       <span>English only · USD</span>
     </div>
   </div>
+
+  <section class="sec" id="new">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx">WHAT'S NEW</span>
+        <h2>v1.0.1 answers the first phone</h2>
+        <p>The first build was clean in the repository and wrong on a real screen. This pass fixes what installing
+          it found — four changes, and 173 unit tests around them.</p>
+      </div>
+      <div class="limits">
+        <div class="limit"><h3>CREATE WALLET no longer closes the app</h3><p>Every wallet open handed the engine a
+          null background-sync password, and the shipped monero_c 0.18.4.6-RC2 export reads that pointer without a
+          null check — a SIGSEGV inside <span class="mono">libmonero_wallet2_api_c.so</span> right after the wallet
+          file was written. Opening a wallet never calls that export now, the shim maps a null to
+          <span class="mono">""</span>, and a test fails if the call comes back.</p></div>
+        <div class="limit"><h3>The tab labels clear the navigation bar</h3><p>The inset was applied inside a fixed
+          76 dp row, which left 28 dp for the indicator, icons and labels above the Android three-button bar. The
+          inset now sits outside a 64 dp row, so a gesture-bar phone and a three-button phone show the same full
+          bar.</p></div>
+        <div class="limit"><h3>The icon is PocketCore's size</h3><p>The tesseract covered 75.5 % of the canvas
+          instead of 49.5 %, so the round launcher mask clipped the outer cube. Every adaptive layer and mipmap is
+          drawn at 49.5 % now, and <span class="mono">tools/make_icons.py</span> measures that ratio back out of
+          each file it writes.</p></div>
+        <div class="limit"><h3>The header wears the tesseract</h3><p>The old Monero hexagon is gone from the top
+          bar: the mark above MINE, PULSE, WALLET and NODE is the same black tesseract as the launcher icon.</p></div>
+      </div>
+      <p class="mono" style="margin-top:18px">173 unit tests (app 132 · miner-jni 15 · core:model 15 ·
+        core:common 11), lint and the packaging checks pass on
+        <a href="https://github.com/CoreJBH/shadowcore/commit/c3054a12f257123480f4b47a4b86676a08f28023" rel="noopener">the
+        release commit</a>.</p>
+    </div>
+  </section>
 
   <section class="sec" id="tabs">
     <div class="wrap">
@@ -343,9 +375,9 @@
       <div class="two-col">
         <div>
           <ul class="checks steps">
-            <li><b>Download</b> <span class="mono">shadowcore-v1.0.0-arm64-release.apk</span> from
-              <a href="https://github.com/CoreJBH/shadowcore/releases/latest" rel="noopener">Releases</a> — v1.0.0,
-              versionCode 1, <span class="mono">34,489,547 bytes</span>.</li>
+            <li><b>Download</b> <span class="mono">shadowcore-v1.0.1-arm64-release.apk</span> from
+              <a href="https://github.com/CoreJBH/shadowcore/releases/tag/v1.0.1" rel="noopener">Releases</a> — v1.0.1,
+              versionCode 2, <span class="mono">34,379,511 bytes</span>.</li>
             <li><b>Allow “install unknown apps”</b> for the app you open it with, then install. Android 8.0
               (API 26) or newer, <span class="mono">arm64-v8a</span> only.</li>
             <li><b>Point NODE at a daemon</b> — MoneroWorld, your LAN node or a <code class="mono">.onion</code>
@@ -361,17 +393,17 @@
 
         <div class="verify">
           <div class="verify-head">
-            <h3>SHA-256 · v1.0.0 APK</h3>
+            <h3>SHA-256 · v1.0.1 APK</h3>
             <button class="copy" type="button" data-copy="apk-sha">copy</button>
           </div>
           <p class="mono" style="margin:0">Check this before you install. If the hash differs, the file is not the
             build we published.</p>
           <div class="hash">
-            <code id="apk-sha">7f906a8bf99fc68e23c3da81480f6c283905aa75fc5bda79a2df68a2cd727a82</code>
+            <code id="apk-sha">94f1345df9f68216d251f9d00fe85b2c66e46cb470817226992b0ecd155fea60</code>
           </div>
-          <pre class="cmd wrap"><span class="p">$</span> sha256sum shadowcore-v1.0.0-arm64-release.apk
-7f906a8bf99fc68e23c3da81480f6c283905aa75fc5bda79a2df68a2cd727a82</pre>
-          <pre class="cmd wrap"><span class="p">$</span> apksigner verify --print-certs shadowcore-v1.0.0-arm64-release.apk
+          <pre class="cmd wrap"><span class="p">$</span> sha256sum shadowcore-v1.0.1-arm64-release.apk
+94f1345df9f68216d251f9d00fe85b2c66e46cb470817226992b0ecd155fea60</pre>
+          <pre class="cmd wrap"><span class="p">$</span> apksigner verify --print-certs shadowcore-v1.0.1-arm64-release.apk
 <span class="p">#</span> Signer #1 certificate SHA-256 digest: 0bcfdef6741d10c6eedf17240f78f8bfad44c0351bd7f96db3196df223cfcaa2
 <span class="p">#</span> CN=CoreJBH, OU=ShadowCore, RSA 4096</pre>
           <p class="mono" style="margin:16px 0 0">Built from
@@ -421,7 +453,7 @@
       </nav>
     </div>
     <div class="foot-note">
-      <span>ShadowCore v1.0.0 · RandomX · arm64-v8a</span>
+      <span>ShadowCore v1.0.1 · RandomX · arm64-v8a</span>
       <span>this page loads nothing from another host · no cookies · no analytics</span>
     </div>
   </div>
