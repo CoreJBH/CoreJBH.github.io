@@ -53,7 +53,7 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <div class="badge-row">
-          <span class="badge live">v1.0.2 released</span>
+          <span class="badge live">v1.0.3 released</span>
           <span class="badge">Bitcoin Core 32.1</span>
           <span class="badge">arm64-v8a</span>
           <span class="badge">Android 8.0+</span>
@@ -66,9 +66,9 @@
           client, not a server you have to trust — your phone downloads the chain and checks it block by block with
           Bitcoin Core's own code.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/CoreJBH/pocketcore/releases/latest/download/pocketcore-1.0.2-release-vc24.apk" rel="noopener">
+          <a class="btn btn-primary" href="https://github.com/CoreJBH/pocketcore/releases/latest/download/pocketcore-1.0.3-release-vc25.apk" rel="noopener">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
-            Download APK · v1.0.2
+            Download APK · v1.0.3
           </a>
           <a class="btn btn-ghost" href="#install">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8 13 3.6v4.1c0 3-2 5.4-5 6.5-3-1.1-5-3.5-5-6.5V3.6L8 1.8Z"/><path d="m5.9 7.9 1.5 1.5 2.9-3"/></svg>
@@ -214,7 +214,9 @@
         <p>Since v1.0.1 a card between START / STOP and the peer list reads the daemon while it runs; v1.0.2 draws
           it at the display's frame rate — the sparkline slides and every figure eases to its new value instead of
           taking a step once a second. Every figure on it is an answer from an RPC call or a line bitcoind wrote
-          itself — nothing is animated for its own sake.</p>
+          itself — nothing is animated for its own sake. From v1.0.3 the status card the service keeps is reposted on
+          every state change and restored when the app comes forward, so a card removed from the shade no longer
+          leaves a running node looking unannounced.</p>
       </div>
 
       <div class="spec-grid">
@@ -255,8 +257,8 @@
             them on with the <code>logging</code> RPC while the card is on screen and off again when the card is left or
             the node stops, so a phone in a pocket writes no verbose P2P log. Sampling follows the same rule: once a
             second on screen and in front, once every five seconds otherwise, and nothing at all once the app is behind
-            the home screen. The notification card is posted only when what it says has changed, so a pulse sample no
-            longer spends a notification on identical text.</p>
+            the home screen. The status card is posted on every state change through <code>startForeground</code>, which
+            also puts back a card the shade has dropped, and it alerts only once, so a repost on every poll is silent.</p>
           <span class="where">on with the card · off when the tab is left or the app goes behind</span>
         </article>
 
@@ -342,7 +344,7 @@
       <div class="two-col">
         <div>
           <ul class="checks steps">
-            <li><b>Download</b> <span class="mono">pocketcore-1.0.2-release-vc24.apk</span> from <a href="https://github.com/CoreJBH/pocketcore/releases/latest" rel="noopener">Releases</a> — v1.0.2, versionCode 24, 8,503,871 bytes.</li>
+            <li><b>Download</b> <span class="mono">pocketcore-1.0.3-release-vc25.apk</span> from <a href="https://github.com/CoreJBH/pocketcore/releases/latest" rel="noopener">Releases</a> — v1.0.3, versionCode 25, 8,504,751 bytes.</li>
             <li><b>Allow “install unknown apps”</b> for the app you open it with, then install. Android 8.0 (API 26) or newer, <span class="mono">arm64-v8a</span>. The build targets API 36 (Android 16).</li>
             <li><b>Open PocketCore and press START NODE.</b> The status card shows the height while the node syncs; “Wi-Fi only” and “Charging only” pause it politely.</li>
             <li><b>Update in place.</b> A newer APK installs over the old one and keeps the chain. Do not uninstall to upgrade — that deletes the node data.</li>
@@ -353,21 +355,21 @@
 
         <div class="verify">
           <div class="verify-head">
-            <h3>SHA-256 · pocketcore-1.0.2-release-vc24.apk</h3>
+            <h3>SHA-256 · pocketcore-1.0.3-release-vc25.apk</h3>
             <button class="copy" type="button" data-copy="apk-sha">copy</button>
           </div>
           <p class="mono" style="margin:0">Check this before you install. If the hashes differ, the file is not the build we published.</p>
           <div class="hash">
-            <code id="apk-sha">3ccb318c87c73921501c5c9332e7a2555d39d90259a426c16d9a7e2af20718f8</code>
+            <code id="apk-sha">c66aa4c8e08cafdeebc846f36d3ad40004a9c9b617eb04758e15cb5b9c25c199</code>
           </div>
-          <pre class="cmd wrap"><span class="p">$</span> sha256sum pocketcore-1.0.2-release-vc24.apk
-3ccb318c87c73921501c5c9332e7a2555d39d90259a426c16d9a7e2af20718f8</pre>
-          <pre class="cmd"><span class="p">$</span> apksigner verify --print-certs pocketcore-1.0.2-release-vc24.apk
+          <pre class="cmd wrap"><span class="p">$</span> sha256sum pocketcore-1.0.3-release-vc25.apk
+c66aa4c8e08cafdeebc846f36d3ad40004a9c9b617eb04758e15cb5b9c25c199</pre>
+          <pre class="cmd"><span class="p">$</span> apksigner verify --print-certs pocketcore-1.0.3-release-vc25.apk
 <span class="p">#</span> release certificate SHA-256 92:86:76:E8…13:E3:9A
 <span class="p">#</span> signed with the unified Release key</pre>
           <p class="mono" style="margin:16px 0 0">Every claim above is recorded in the
             <a href="https://github.com/CoreJBH/pocketcore/blob/main/docs/BUILD-RECORD.md" rel="noopener">build record</a>,
-            including the bundled daemon's own hash and the 355 unit tests that ran before release.</p>
+            including the bundled daemon's own hash and the 357 unit tests that ran before release.</p>
         </div>
       </div>
 
@@ -442,7 +444,7 @@
       </nav>
     </div>
     <div class="foot-note">
-      <span>PocketCore v1.0.2 · Bitcoin Core 32.1 · arm64-v8a</span>
+      <span>PocketCore v1.0.3 · Bitcoin Core 32.1 · arm64-v8a</span>
       <span>this page loads nothing from another host · no cookies · no analytics</span>
     </div>
   </div>
