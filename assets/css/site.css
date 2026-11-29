@@ -1521,6 +1521,20 @@ body.theme-shadowcore .limit {
   background: rgba(17, 19, 25, 0.75);
 }
 
+/* the three places the shared components hardcode the old cyan */
+body.theme-shadowcore .spec::before {
+  background: linear-gradient(90deg, transparent, rgba(242, 104, 34, 0.55), transparent);
+}
+body.theme-shadowcore ul.checks li::before {
+  background: var(--cyan);
+  box-shadow: 0 0 10px rgba(242, 104, 34, 0.85);
+}
+body.theme-shadowcore ul.checks.steps li::before {
+  background: rgba(242, 104, 34, 0.12);
+  border-color: rgba(242, 104, 34, 0.42);
+  color: var(--cyan);
+}
+
 /* the privacy document */
 body.theme-shadowcore .doc th { color: #8b8680; }
 body.theme-shadowcore .doc td code,
