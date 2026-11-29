@@ -1,6 +1,6 @@
 # CoreJBH.github.io
 
-Static site for **CoreJBH**, **PocketCore** and **Hashes**, served by GitHub Pages at
+Static site for **CoreJBH**, **PocketCore**, **Hashes** and **ShadowCore**, served by GitHub Pages at
 <https://corejbh.github.io/>.
 
 No build step, no framework, no external host. Every page, stylesheet, script and
@@ -14,6 +14,8 @@ pocketcore/privacy/index.html  Privacy policy (canonical)
 pocketcore/privacy.html        alias that redirects to the policy
 hashes/index.html              Hashes landing page
 hashes/privacy/index.html      Hashes privacy policy
+shadowcore/index.html          ShadowCore landing page
+shadowcore/privacy/index.html  ShadowCore privacy policy
 404.html                       GitHub Pages not-found page
 assets/css/site.css            the whole design system
 assets/js/site.js              copy-to-clipboard for the release hash
@@ -29,22 +31,28 @@ nodepulse/entities.json        the verified entity table NodePulse adopts when i
 .nojekyll                      serve files as-is, no Jekyll processing
 ```
 
-## The five projects
+## The six projects
 
-The home page names all five in PascalCase and shows the version each one ships.
+The home page names all six in PascalCase and shows the version each one ships.
 When a release goes out, change the version on its card here and in the list below.
 
 | Project | Version shown | Release link |
 | --- | --- | --- |
 | PocketCore | v1.0.0-vc22 | <https://github.com/CoreJBH/pocketcore/releases/latest> |
 | Hashes | v1.0.2 | <https://github.com/CoreJBH/hashes/releases/latest> |
+| ShadowCore | v1.0.0 | <https://github.com/CoreJBH/shadowcore/releases/tag/v1.0.0> |
 | ZeroWallet | v1.2.3 | <https://github.com/CoreJBH/zerowallet/releases/latest> |
 | CleanSwap | v0.6.13 | <https://github.com/CoreJBH/cleanswap/releases/latest> |
 | NodePulse | v1.2.1 | <https://github.com/CoreJBH/nodepulse/releases/tag/v1.2.1> |
 
 PocketCore's card downloads the APK straight from
 `releases/latest/download/pocketcore-1.0.0-release-vc22.apk`; the Hashes page uses
-the same shape, `releases/latest/download/hashes-v1.0.2-arm64-release.apk`.
+the same shape, `releases/latest/download/hashes-v1.0.2-arm64-release.apk`, and
+ShadowCore's `releases/latest/download/shadowcore-v1.0.0-arm64-release.apk`.
+
+ShadowCore's screenshots are **design mockups**, not device captures, and the
+page says so under each one; the demo GIF was cropped above the old four-tab bar
+so it does not show a navigation the released build no longer has.
 
 ## Local check
 
@@ -99,3 +107,8 @@ The repository is the site: commit to `main` and GitHub Pages publishes it
 - Hashes `v1.0.2` (versionCode 3), `hashes-v1.0.2-arm64-release.apk`, 2,677,695 bytes,
   SHA-256 `d2be72591bae597e193253f1d88631ead67f23b614fcd109daa159a73dc5b97d`, copied from the release's
   `SHA256SUMS.txt`; the demo GIF (`assets/img/hashes-demo.gif`) shows an example payout address, never a real one
+- ShadowCore `v1.0.0` (versionCode 1, versionName `1.0.0`), `shadowcore-v1.0.0-arm64-release.apk`,
+  34,489,547 bytes, SHA-256 `7f906a8bf99fc68e23c3da81480f6c283905aa75fc5bda79a2df68a2cd727a82`,
+  signer certificate SHA-256 `0bcfdef6741d10c6eedf17240f78f8bfad44c0351bd7f96db3196df223cfcaa2`
+  (`CN=CoreJBH, OU=ShadowCore, RSA 4096`), `arm64-v8a`, Android 8.0+ (API 26); the page and the
+  homepage card must carry the same asset name and hash

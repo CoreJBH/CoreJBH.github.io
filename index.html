@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CoreJBH — Verify, don't trust</title>
-<meta name="description" content="CoreJBH is independent Bitcoin and cryptography engineering: PocketCore, a real Bitcoin Core full node for Android, Hashes, a solo miner with a CRT terminal, plus ZeroWallet, CleanSwap and NodePulse. No accounts, no telemetry, no servers you have to trust.">
+<meta name="description" content="CoreJBH is independent Bitcoin and Monero engineering: PocketCore, a real Bitcoin Core full node for Android, Hashes, a solo miner with a CRT terminal, ShadowCore, a Monero workbench, plus ZeroWallet, CleanSwap and NodePulse. No accounts, no telemetry, no servers you have to trust.">
 <meta name="author" content="CoreJBH">
 <meta name="theme-color" content="#030B27">
 <meta name="color-scheme" content="dark">
@@ -83,27 +83,34 @@
           <img class="shadow-icon" src="assets/img/icon-shadowcore.png?v=2026-11-29a" width="96" height="96" alt="ShadowCore app icon: a black tesseract with a glowing Monero orange core" decoding="async">
           <div class="shadow-intro">
             <h2 class="shadow-title" id="shadowcore-title">ShadowCore</h2>
-            <p class="shadow-badge">IN DEVELOPMENT · PHASE 1: MINE / PULSE / REMOTE NODE</p>
+            <p class="shadow-badge">V1.0.0 · MINE / PULSE / WALLET / NODE</p>
           </div>
         </div>
         <p class="shadow-lead">The dark twin of PocketCore. Monero CPU solo/P2Pool mining (RandomX), live network
-          pulse, and remote monerod control — zero Google Play, zero telemetry, GitHub &amp; Obtainium only.</p>
+          pulse, a local wallet whose keys stay on the device, and remote monerod control — zero Google Play,
+          zero telemetry, GitHub &amp; Obtainium only.</p>
         <div class="shadow-cols">
           <div>
-            <h3>Phase 1 · what is being built</h3>
+            <h3>What v1.0.0 ships</h3>
             <ul class="checks shadow-list">
-              <li><b>MINE</b> — RandomX on the phone's own cores: solo against a monerod you run, or P2Pool.</li>
+              <li><b>MINE</b> — the XMRig 6.27.0 RandomX engine in the APK, on the phone's own cores: solo against a monerod you run, or P2Pool.</li>
               <li><b>PULSE</b> — the Monero network as your node sees it: height, difficulty, hash rate, mempool.</li>
-              <li><b>REMOTE NODE</b> — drive a monerod that already runs: status, peers, ban list, restart.</li>
+              <li><b>WALLET</b> — a monero_c wallet with a 25-word seed, subaddresses and a fee quoted before you send; keys never leave the phone.</li>
+              <li><b>NODE</b> — drive a monerod that already runs: sync, peers, block and transaction lookup, Tor.</li>
             </ul>
           </div>
           <div>
-            <h3>Phase 2 · after that</h3>
+            <h3>The links between them</h3>
             <ul class="checks shadow-list">
-              <li><b>monero_c wallet</b> — keys stay on the phone; no hosted wallet, no view key on a server.</li>
-              <li><b>local pruned monerod</b> — the PocketCore idea, for Monero: the chain checked on the device.</li>
+              <li><b>NODE → WALLET</b> — the wallet syncs through NODE's daemon, TLS setting and Orbot proxy.</li>
+              <li><b>WALLET → MINE</b> — the pool pays the wallet's primary address while the link is AUTO.</li>
+              <li><b>Each link can be cut</b> — a typed payout address or a wallet-only node overrides it, and the screen says so.</li>
             </ul>
           </div>
+        </div>
+        <div class="actions" style="margin-top:26px">
+          <a class="btn btn-primary" href="shadowcore/">Open the ShadowCore page</a>
+          <a class="btn btn-ghost" href="https://github.com/CoreJBH/shadowcore/releases/latest/download/shadowcore-v1.0.0-arm64-release.apk" rel="noopener">Download APK · v1.0.0</a>
         </div>
         <p class="shadow-foot">Nothing to install from a store. Source on GitHub, updates through Obtainium.</p>
       </article>
@@ -171,11 +178,11 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="idx">02 / PROJECTS</span>
-        <h2>Five tools, one rule</h2>
+        <h2>Six tools, one rule</h2>
         <p>Each one does its work on your device. None of them phones home.</p>
       </div>
 
-      <div class="grid">
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
         <article class="card proj reveal">
           <div class="top">
             <img class="pc-mark" src="assets/img/tesseract-512.png?v=2026-11-22f" data-shadow-src="assets/img/tesseract-shadow.png?v=2026-11-29a" width="42" height="42" alt="" decoding="async">
@@ -242,6 +249,20 @@
             <span class="ver">v1.0.2</span>
             <a href="hashes/">The page</a>
             <a href="https://github.com/CoreJBH/hashes/releases/latest/download/hashes-v1.0.2-arm64-release.apk" rel="noopener">APK <span aria-hidden="true">&#8599;</span></a>
+          </div>
+        </article>
+
+        <article class="card proj reveal">
+          <div class="top">
+            <img src="assets/img/icon-shadowcore.png?v=2026-11-29a" width="42" height="42" alt="" decoding="async">
+            <a class="pname" href="shadowcore/">ShadowCore</a>
+          </div>
+          <p class="desc">The dark twin of PocketCore. A Monero workbench: XMRig RandomX mining on the phone, the chain's live pulse, a local wallet whose keys stay on the device, and a remote monerod console over Tor.</p>
+          <span class="meta">XMRig · monero_c · Kotlin · arm64</span>
+          <div class="card-links">
+            <span class="ver">v1.0.0</span>
+            <a href="shadowcore/">The page</a>
+            <a href="https://github.com/CoreJBH/shadowcore/releases/latest/download/shadowcore-v1.0.0-arm64-release.apk" rel="noopener">APK <span aria-hidden="true">&#8599;</span></a>
           </div>
         </article>
 
@@ -316,6 +337,7 @@
       </div>
       <nav class="foot-links" aria-label="Footer">
         <a href="pocketcore/"><span class="nm">PocketCore</span></a>
+        <a href="shadowcore/"><span class="nm">ShadowCore</span></a>
         <a href="pocketcore/privacy/">Privacy</a>
         <a href="https://github.com/CoreJBH" rel="noopener">GitHub</a>
         <a href="https://github.com/CoreJBH/pocketcore/issues" rel="noopener">Contact</a>
