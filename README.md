@@ -51,7 +51,7 @@ for ShadowCore and in `index.html` for the rest, and in the list below.
 | Hashes | v1.0.2 | <https://github.com/CoreJBH/hashes/releases/latest> |
 | ShadowCore | v1.0.1 | <https://github.com/CoreJBH/shadowcore/releases/tag/v1.0.1> |
 | ZeroWallet | v1.2.3 | <https://github.com/CoreJBH/zerowallet/releases/latest> |
-| TransAct | v0.7.1 | <https://github.com/CoreJBH/cleanswap/releases/tag/v0.7.1> |
+| TransAct | v0.7.1 | <https://github.com/CoreJBH/transact/releases/tag/v0.7.1> |
 | NodePulse | v1.2.1 | <https://github.com/CoreJBH/nodepulse/releases/tag/v1.2.1> |
 
 PocketCore's card downloads the APK straight from
