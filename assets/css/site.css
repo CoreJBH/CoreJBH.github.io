@@ -1839,11 +1839,13 @@ body.theme-hashes .sec-head h2 {
   letter-spacing: -0.02em;
   font-size: clamp(1.4rem, 2.4vw, 1.92rem);
 }
+/* a phosphor wordmark: one green, and the glow a CRT leaves around it. A
+   gradient would need background-clip: text, which clips the block cursor
+   below along with it. */
 body.theme-hashes .wordmark {
-  background: linear-gradient(96deg, #eafff2 6%, #7cffb4 48%, #00ff66 94%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  background: none;
+  color: #a6ffcb;
+  text-shadow: 0 0 34px rgba(0, 255, 102, 0.5), 0 0 4px rgba(0, 255, 102, 0.4);
 }
 /* a block cursor after the wordmark, blinking on the same screen */
 body.theme-hashes .wordmark::after {
@@ -2138,7 +2140,7 @@ body.theme-nodepulse .hero.app-hero::before {
   top: -6%;
   left: 50%;
   transform: translateX(-50%);
-  width: min(1180px, 132%);
+  width: min(1180px, 100%);
   aspect-ratio: 3 / 1;
   border-radius: 50%;
   border: 1px solid rgba(124, 77, 255, 0.16);
