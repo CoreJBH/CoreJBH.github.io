@@ -66,6 +66,26 @@ ShadowCore's screenshots are **design mockups**, not device captures, and the
 page says so under each one; the demo GIF was cropped above the old four-tab bar
 so it does not show a navigation the released build no longer has.
 
+## Themed app pages
+
+`assets/css/site.css` holds one family palette and a small block per app page
+that restates it. A page opts in with a class on `<body>`; nothing else on the
+site changes.
+
+| Page | `<body>` class | Palette |
+| --- | --- | --- |
+| `/` | (none) | the label's blue, the family look |
+| `/pocketcore/`, `/pocketcore/privacy/` | (none) | the label's blue, carried by the tesseract |
+| `/hashes/`, `/hashes/privacy/` | `theme-hashes` | CRT green: `#040a06` ground, `#00ff66`, mono headings, a scanline and a block cursor |
+| `/nodepulse/` | `theme-nodepulse` | deep space: `#07091a`, `#7c4dff` signal, `#38bdf8` links, stars and an orbit hairline |
+| `/zerowallet/` | `theme-zerowallet` | dark slate: `#0a0d14`, `#facc15` / `#f59e0b` |
+| `/transact/`, `/cleanswap/` | `theme-transact` | obsidian green with the mint and gold arrows |
+| `/shadowcore/`, `/shadowcore/privacy/` | `theme-shadowcore` | near-black with Monero orange |
+
+Each themed page also takes its own app icon as favicon (32/192/512 and a 180
+touch icon), its own `theme-color`, and a hue-shifted label mark in the header
+and footer. When `site.css` changes, bump the `?v=` on the pages that load it.
+
 ## Local check
 
 ```sh
