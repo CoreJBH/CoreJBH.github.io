@@ -16,6 +16,8 @@ hashes/index.html              Hashes landing page
 hashes/privacy/index.html      Hashes privacy policy
 shadowcore/index.html          ShadowCore landing page
 shadowcore/privacy/index.html  ShadowCore privacy policy
+transact/index.html            TransAct landing page (CleanSwap until v0.7.0)
+cleanswap/index.html           old CleanSwap address: redirects to /transact/
 404.html                       GitHub Pages not-found page
 assets/css/site.css            the whole design system
 assets/js/site.js              copy-to-clipboard for the release hash
@@ -42,14 +44,16 @@ When a release goes out, change the version on its card here and in the list bel
 | Hashes | v1.0.2 | <https://github.com/CoreJBH/hashes/releases/latest> |
 | ShadowCore | v1.0.1 | <https://github.com/CoreJBH/shadowcore/releases/tag/v1.0.1> |
 | ZeroWallet | v1.2.3 | <https://github.com/CoreJBH/zerowallet/releases/latest> |
-| CleanSwap | v0.6.13 | <https://github.com/CoreJBH/cleanswap/releases/latest> |
+| TransAct | v0.7.0 | <https://github.com/CoreJBH/cleanswap/releases/tag/v0.7.0> |
 | NodePulse | v1.2.1 | <https://github.com/CoreJBH/nodepulse/releases/tag/v1.2.1> |
 
 PocketCore's card downloads the APK straight from
 `releases/latest/download/pocketcore-1.0.0-release-vc22.apk`; the Hashes page uses
 the same shape, `releases/latest/download/hashes-v1.0.2-arm64-release.apk`. ShadowCore's
 two links point at the tag instead, `releases/download/v1.0.1/shadowcore-v1.0.1-arm64-release.apk`,
-because the page publishes the SHA-256 of that exact file.
+because the page publishes the SHA-256 of that exact file. TransAct's card points at the
+versioned asset too, `releases/download/v0.7.0/transact-v0.7.0-release.apk`, because v0.7.0
+renamed the asset - `releases/latest/download/cleanswap.apk` no longer resolves.
 
 ShadowCore's screenshots are **design mockups**, not device captures, and the
 page says so under each one; the demo GIF was cropped above the old four-tab bar
