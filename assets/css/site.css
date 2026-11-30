@@ -2258,11 +2258,11 @@ body.theme-zerowallet {
   --ink: #edf1fa;
   --ink-dim: #bfc9dc;
   --muted: #8a99b4;
-  --cyan: #5b7db1;
-  --sky: #7c98c8;
+  --cyan: #6b8cc0;
+  --sky: #8aa6d2;
   --violet: #3b5998;
-  --good: #7c98c8;
-  --zw-edge: rgba(91, 125, 177, 0.75);
+  --good: #8aa6d2;
+  --zw-edge: rgba(124, 152, 200, 0.75);
   background-color: var(--bg);
 }
 
