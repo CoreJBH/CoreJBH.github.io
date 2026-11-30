@@ -20,7 +20,7 @@ transact/index.html            TransAct landing page (CleanSwap until v0.7.0)
 cleanswap/index.html           old CleanSwap address: redirects to /transact/
 404.html                       GitHub Pages not-found page
 assets/css/site.css            the whole design system
-assets/js/site.js              copy-to-clipboard for the release hash
+assets/js/site.js              copy-to-clipboard, the install hook and the ShadowCore easter egg
 assets/img/                    brand art, tesseract mark, PWA and app icons, screenshots
 assets/img/favicon.svg         the master tesseract mark every install icon is rendered from
 manifest.webmanifest          install metadata: #000000 field, standalone, any + maskable icons
@@ -35,8 +35,15 @@ nodepulse/entities.json        the verified entity table NodePulse adopts when i
 
 ## The six projects
 
-The home page names all six in PascalCase and shows the version each one ships.
-When a release goes out, change the version on its card here and in the list below.
+The home page names five in PascalCase — PocketCore, ZeroWallet, TransAct,
+NodePulse and Hashes — and shows the version each one ships. ShadowCore is the
+sixth and is not on the page at all: `assets/js/site.js` builds its teaser, its
+project tile and its footer link when the easter egg opens, and removes them
+when it closes, so a plain load of `/` shows five tools and no mention of the
+other. Five quick taps on the header brand (or the hero tesseract, or the
+flagship mark, or typing `shadow`) opens it; `[ EXIT SHADOW MODE ]` or a reload
+puts the page back. When a release goes out, change the version in `site.js`
+for ShadowCore and in `index.html` for the rest, and in the list below.
 
 | Project | Version shown | Release link |
 | --- | --- | --- |
@@ -116,7 +123,8 @@ The repository is the site: commit to `main` and GitHub Pages publishes it
   34,379,511 bytes, SHA-256 `94f1345df9f68216d251f9d00fe85b2c66e46cb470817226992b0ecd155fea60`,
   signer certificate SHA-256 `0bcfdef6741d10c6eedf17240f78f8bfad44c0351bd7f96db3196df223cfcaa2`
   (`CN=CoreJBH, OU=ShadowCore, RSA 4096`, the same key as v1.0.0), `arm64-v8a`, Android 8.0+ (API 26);
-  the page and the homepage card must carry the same asset name and hash
+  the page, the homepage tile and the egg teaser (both in `assets/js/site.js`) must carry the same
+  asset name and hash
 - TransAct `v0.7.1` (versionCode 24), `transact-v0.7.1-release.apk`, 223,251 bytes,
   SHA-256 `7b86ec1617859e90cdc4d7bc35588553a60dd6135799fe60d7de75c73649f925`,
   signer certificate SHA-256 `888a76ed67b3def1ffdf815e5274848bc2f9de9cdf1a8c94b8d8fb29e68d1bc2`

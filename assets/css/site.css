@@ -1036,11 +1036,13 @@ pre.cmd.wrap { white-space: pre-wrap; word-break: break-all; overflow-x: visible
 }
 
 /* ------------------------------------------------- shadowcore easter egg
-   Five quick taps on the PocketCore tesseract (or typing "shadow" on a
-   keyboard) turn the page into ShadowCore: near-black panels, Monero orange,
-   the tesseract blackened, and the teaser below the hero. Nothing is stored
-   and nothing is fetched: the mode lives in one class on <body> and ends when
-   the page does. */
+   Five quick taps on the header brand, the PocketCore tesseract, or the
+   flagship mark (or typing "shadow" on a keyboard) turn the page into
+   ShadowCore: near-black panels, Monero orange, the tesseract blackened. The
+   teaser, the project tile and the footer link are built by site.js only
+   while the mode is on, so a plain load shows five tools and nothing of the
+   sixth. Nothing is stored and nothing is fetched: the mode lives in one
+   class on <body> and ends when the page does. */
 
 .shadow-veil {
   position: fixed;
@@ -1091,6 +1093,19 @@ body.shadow-mode .shadow-veil { opacity: 1; }
 @media (max-width: 460px) {
   .hero-mark { width: 56px; height: 56px; border-radius: 16px; margin-bottom: 20px; }
 }
+
+/* every tap target: a fast thumb must not be read as a double-tap zoom or a
+   long-press text selection, and none of them should flash grey */
+[data-shadow-trigger] {
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.brand .brand-mark { transition: opacity 0.16s ease, transform 0.18s ease; }
+.brand.tap .brand-mark { transform: scale(0.88); }
+.flag-head img.pc-mark.tap { animation: mark-tap 0.28s ease; }
 
 /* the tesseract swap fades out and back in instead of blinking */
 .pc-mark { transition: opacity 0.16s ease; }
@@ -1154,8 +1169,8 @@ body.shadow-mode .shadow-exit {
   body.shadow-mode .shadow-exit { transform: none; }
 }
 
-/* the teaser: hidden until the mode is on, so a printed or scripted page is
-   just the homepage it always was */
+/* the teaser: display is off until the mode is on, on top of the fact that
+   site.js only creates it inside the mode */
 .shadow-sec { display: none; padding: clamp(26px, 4vw, 44px) 0 0; }
 body.shadow-mode .shadow-sec { display: block; }
 
