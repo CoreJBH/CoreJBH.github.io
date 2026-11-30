@@ -1763,3 +1763,692 @@ body.theme-transact .emerald { color: #35e0b4; }
 
 /* footer */
 body.theme-transact .foot-note { color: #86a09a; }
+
+/* ---------------------------------------------- the Hashes page theme
+   /hashes/ and /hashes/privacy/ are painted as the app's own terminal: a
+   near-black green ground, one neon CRT green, a monospace that carries the
+   headings, and a grid plus scanline faint enough to read as a screen rather
+   than a texture. Scoped to body.theme-hashes, so every other page keeps the
+   stylesheet it had; only the colours the shared components hardcode are
+   restated here. */
+
+body.theme-hashes {
+  --bg: #040a06;
+  --bg-deep: #020604;
+  --panel: #061009;
+  --panel-2: #08160d;
+  --line: #123a22;
+  --line-soft: #0c2416;
+  --ink: #d9f7e5;
+  --ink-dim: #a3d9bd;
+  --muted: #6f9c83;
+  --cyan: #00ff66;
+  --sky: #4be38f;
+  --violet: #00c853;
+  --good: #00e676;
+  --hash-warn: #ffb000;
+  background-color: var(--bg);
+}
+
+/* the screen: green haze above, a grid and a scanline you have to look for */
+body.theme-hashes::before {
+  background:
+    radial-gradient(900px 620px at 80% -8%, rgba(0, 255, 102, 0.12), transparent 62%),
+    radial-gradient(760px 560px at 6% 4%, rgba(0, 230, 118, 0.07), transparent 60%),
+    radial-gradient(1100px 900px at 50% 118%, rgba(2, 16, 8, 0.95), transparent 70%),
+    linear-gradient(180deg, #040a06 0%, #07110a 48%, #040a06 100%);
+}
+body.theme-hashes::after {
+  background-image:
+    linear-gradient(to right, rgba(0, 255, 102, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 255, 102, 0.045) 1px, transparent 1px),
+    repeating-linear-gradient(to bottom, rgba(0, 255, 102, 0.03) 0 1px, transparent 1px 3px);
+  background-size: 72px 72px, 72px 72px, auto;
+}
+
+body.theme-hashes a:hover { color: #9bffc6; }
+body.theme-hashes ::selection { background: rgba(0, 255, 102, 0.26); color: #eafff2; }
+body.theme-hashes .skip { background: var(--cyan); color: #001a0b; }
+body.theme-hashes .skip:focus { color: #001a0b; }
+
+/* header: the same bar, under a green hairline, over a tinted label mark */
+body.theme-hashes .site-head {
+  background: rgba(4, 10, 6, 0.78);
+  border-bottom-color: rgba(18, 58, 34, 0.9);
+}
+body.theme-hashes .site-head::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 102, 0.55) 18%, rgba(0, 230, 118, 0.35) 82%, transparent);
+  opacity: 0.8;
+}
+body.theme-hashes .brand:hover { color: #eafff2; }
+body.theme-hashes .site-nav .gh:hover { color: #9bffc6; }
+body.theme-hashes .brand .brand-mark,
+body.theme-hashes .foot-brand .brand-mark {
+  filter: hue-rotate(-52deg) saturate(1.3) brightness(1.06);
+}
+
+/* the section headings are a terminal's, not a brochure's (the policy
+   document keeps its own type scale) */
+body.theme-hashes .sec-head h2 {
+  font-family: var(--mono);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  font-size: clamp(1.4rem, 2.4vw, 1.92rem);
+}
+body.theme-hashes .wordmark {
+  background: linear-gradient(96deg, #eafff2 6%, #7cffb4 48%, #00ff66 94%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* a block cursor after the wordmark, blinking on the same screen */
+body.theme-hashes .wordmark::after {
+  content: "";
+  display: inline-block;
+  width: 0.08em;
+  height: 0.7em;
+  margin-left: 0.12em;
+  background: var(--cyan);
+  box-shadow: 0 0 16px rgba(0, 255, 102, 0.75);
+  animation: hashes-caret 1.05s steps(1) infinite;
+}
+@keyframes hashes-caret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* badges: the release one is a lit terminal chip */
+body.theme-hashes .badge { background: rgba(6, 16, 9, 0.85); }
+body.theme-hashes .badge.live {
+  border-color: rgba(0, 255, 102, 0.5);
+  color: #8dffbb;
+  background: rgba(0, 255, 102, 0.08);
+}
+body.theme-hashes .badge.live::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #00ff66;
+  box-shadow: 0 0 8px rgba(0, 255, 102, 0.95);
+  vertical-align: 1px;
+}
+
+/* buttons */
+body.theme-hashes .btn-primary {
+  background: linear-gradient(180deg, #38ff8f, #00c853);
+  color: #001a0b;
+  box-shadow: 0 8px 26px rgba(0, 255, 102, 0.26), inset 0 1px 0 rgba(220, 255, 233, 0.5);
+}
+body.theme-hashes .btn-primary:hover {
+  color: #001a0b;
+  box-shadow: 0 12px 34px rgba(0, 255, 102, 0.4), inset 0 1px 0 rgba(235, 255, 242, 0.6);
+}
+body.theme-hashes .btn-ghost {
+  background: rgba(7, 18, 11, 0.7);
+  color: var(--ink);
+}
+body.theme-hashes .btn-ghost:hover {
+  border-color: rgba(0, 255, 102, 0.55);
+  background: rgba(10, 28, 17, 0.8);
+}
+body.theme-hashes .btn-link:hover { color: #9bffc6; }
+
+/* the at-a-glance strip and the hero note */
+body.theme-hashes .strip { color: #6f9c83; }
+body.theme-hashes .hero-note span::before { background: var(--cyan); box-shadow: 0 0 9px rgba(0, 255, 102, 0.95); }
+
+/* the app mark: a green phosphor ring */
+body.theme-hashes .mark-row .app-icon {
+  border-color: rgba(0, 255, 102, 0.38);
+  box-shadow: 0 0 44px rgba(0, 255, 102, 0.26), 0 10px 30px rgba(0, 0, 0, 0.7);
+  background: #030906;
+}
+
+/* cards, specs, facts */
+body.theme-hashes .card {
+  background: linear-gradient(180deg, rgba(8, 22, 13, 0.94), rgba(3, 10, 6, 0.94));
+}
+body.theme-hashes .card:hover {
+  border-color: rgba(0, 255, 102, 0.42);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 255, 102, 0.08);
+}
+body.theme-hashes .spec {
+  background: linear-gradient(180deg, rgba(7, 20, 12, 0.96), rgba(3, 9, 5, 0.96));
+}
+body.theme-hashes .spec .where { color: #6f9c83; }
+body.theme-hashes .facts { background: var(--line-soft); }
+body.theme-hashes .facts div { background: rgba(4, 12, 7, 0.96); }
+body.theme-hashes .facts dt { color: #6f9c83; }
+
+/* the wiring diagram */
+body.theme-hashes .arch {
+  background: linear-gradient(180deg, rgba(6, 17, 10, 0.92), rgba(3, 8, 5, 0.96));
+}
+body.theme-hashes .arch .layer { background: rgba(8, 22, 13, 0.72); }
+body.theme-hashes .arch .layer.core {
+  border-color: rgba(0, 255, 102, 0.42);
+  box-shadow: inset 0 0 44px rgba(0, 255, 102, 0.1);
+}
+body.theme-hashes .arch .down { color: #5d8a72; }
+
+/* screenshots sit on the phone's own black, with a green hairline */
+body.theme-hashes .shot img {
+  border-color: var(--line);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
+}
+
+/* the verify block: a terminal printout, which is exactly what it is */
+body.theme-hashes .verify {
+  border-color: rgba(0, 255, 102, 0.26);
+  background:
+    radial-gradient(600px 320px at 100% 0%, rgba(0, 255, 102, 0.1), transparent 65%),
+    linear-gradient(180deg, rgba(6, 18, 10, 0.96), rgba(3, 8, 5, 0.96));
+}
+body.theme-hashes .hash {
+  background: #020805;
+  color: #7dffb5;
+}
+body.theme-hashes .hash code { color: #7dffb5; }
+body.theme-hashes .copy { background: rgba(8, 22, 13, 0.9); }
+body.theme-hashes .copy:hover { border-color: rgba(0, 255, 102, 0.6); color: #eafff2; }
+body.theme-hashes pre.cmd {
+  background: #020805;
+  color: #c9f7da;
+}
+body.theme-hashes pre.cmd .p { color: #4f7d64; }
+
+/* what it does not do: the one amber edge, the terminal's own warning colour */
+body.theme-hashes .limit {
+  border-left-color: rgba(255, 176, 0, 0.75);
+  background: rgba(6, 15, 9, 0.75);
+}
+
+/* the places the shared components hardcode the old cyan */
+body.theme-hashes .spec::before {
+  background: linear-gradient(90deg, transparent, rgba(0, 255, 102, 0.55), transparent);
+}
+body.theme-hashes ul.checks li::before {
+  background: var(--cyan);
+  box-shadow: 0 0 10px rgba(0, 255, 102, 0.85);
+}
+body.theme-hashes ul.checks.steps li::before {
+  background: rgba(0, 255, 102, 0.1);
+  border-color: rgba(0, 255, 102, 0.42);
+  color: var(--cyan);
+}
+
+/* the privacy document */
+body.theme-hashes .doc th { color: #6f9c83; }
+body.theme-hashes .doc td code,
+body.theme-hashes .doc p code,
+body.theme-hashes .doc li code {
+  color: #8dffbb;
+  background: rgba(0, 255, 102, 0.09);
+}
+body.theme-hashes .doc .ko { background: rgba(6, 16, 9, 0.8); }
+
+/* footer */
+body.theme-hashes .foot-note { color: #6b9580; }
+
+/* ---------------------------------------------- the NodePulse page theme
+   /nodepulse/ is painted as the sky the app draws: deep-space indigo, one
+   violet accent for the signal and a sky-blue for the links, a nebula glow
+   behind the hero, an orbit hairline and a star field that tiles. Scoped to
+   body.theme-nodepulse, so every other page keeps the stylesheet it had. */
+
+body.theme-nodepulse {
+  --bg: #07091a;
+  --bg-deep: #050614;
+  --panel: #0b0d1f;
+  --panel-2: #101430;
+  --line: #232a52;
+  --line-soft: #171c38;
+  --ink: #e9ecff;
+  --ink-dim: #b6bce2;
+  --muted: #858cb8;
+  --cyan: #7c4dff;
+  --sky: #38bdf8;
+  --violet: #a78bfa;
+  --good: #3ddc97;
+  --np-warn: #fbbf24;
+  background-color: var(--bg);
+}
+
+/* the nebula: a violet bloom and a cold blue one over a navy deep */
+body.theme-nodepulse::before {
+  background:
+    radial-gradient(1000px 700px at 82% -10%, rgba(124, 77, 255, 0.24), transparent 60%),
+    radial-gradient(820px 600px at 4% 6%, rgba(56, 189, 248, 0.12), transparent 62%),
+    radial-gradient(700px 520px at 22% 62%, rgba(167, 139, 250, 0.08), transparent 66%),
+    radial-gradient(1100px 900px at 50% 118%, rgba(5, 8, 32, 0.92), transparent 70%),
+    linear-gradient(180deg, #07091a 0%, #0b0d1f 48%, #07091a 100%);
+}
+/* the stars: one tiled sheet of dots, fading out at the edges */
+body.theme-nodepulse::after {
+  background-image:
+    radial-gradient(1.3px 1.3px at 26px 38px, rgba(255, 255, 255, 0.62), transparent 100%),
+    radial-gradient(1px 1px at 132px 96px, rgba(196, 208, 255, 0.5), transparent 100%),
+    radial-gradient(1.5px 1.5px at 214px 174px, rgba(216, 204, 255, 0.46), transparent 100%),
+    radial-gradient(1px 1px at 306px 64px, rgba(255, 255, 255, 0.42), transparent 100%),
+    radial-gradient(1.1px 1.1px at 62px 248px, rgba(160, 186, 255, 0.46), transparent 100%),
+    radial-gradient(1.2px 1.2px at 348px 306px, rgba(255, 255, 255, 0.38), transparent 100%),
+    radial-gradient(1px 1px at 88px 158px, rgba(200, 214, 255, 0.32), transparent 100%);
+  background-size: 380px 380px;
+  background-position: 0 0;
+  mask-image: radial-gradient(ellipse 92% 82% at 50% 32%, #000 22%, transparent 88%);
+  -webkit-mask-image: radial-gradient(ellipse 92% 82% at 50% 32%, #000 22%, transparent 88%);
+}
+
+body.theme-nodepulse a:hover { color: #8fd8ff; }
+body.theme-nodepulse ::selection { background: rgba(124, 77, 255, 0.34); color: #fff; }
+body.theme-nodepulse .skip { background: var(--cyan); color: #0b0320; }
+body.theme-nodepulse .skip:focus { color: #0b0320; }
+
+/* header: the same bar, under a violet-to-sky hairline */
+body.theme-nodepulse .site-head {
+  background: rgba(7, 9, 26, 0.78);
+  border-bottom-color: rgba(35, 42, 82, 0.9);
+}
+body.theme-nodepulse .site-head::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(124, 77, 255, 0.6) 18%, rgba(56, 189, 248, 0.45) 82%, transparent);
+  opacity: 0.8;
+}
+body.theme-nodepulse .brand:hover { color: #fff; }
+body.theme-nodepulse .site-nav .gh:hover { color: #8fd8ff; }
+body.theme-nodepulse .brand .brand-mark,
+body.theme-nodepulse .foot-brand .brand-mark {
+  filter: hue-rotate(58deg) saturate(1.25) brightness(1.04);
+}
+
+body.theme-nodepulse .wordmark {
+  background: linear-gradient(96deg, #ffffff 6%, #c9bcff 48%, #7c4dff 94%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* badges: the release chip lit in violet */
+body.theme-nodepulse .badge { background: rgba(11, 13, 31, 0.85); }
+body.theme-nodepulse .badge.live {
+  border-color: rgba(124, 77, 255, 0.55);
+  color: #cbb8ff;
+  background: rgba(124, 77, 255, 0.12);
+}
+body.theme-nodepulse .badge.live::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #7c4dff;
+  box-shadow: 0 0 9px rgba(124, 77, 255, 0.95);
+  vertical-align: 1px;
+}
+
+/* buttons */
+body.theme-nodepulse .btn-primary {
+  background: linear-gradient(180deg, #9a6bff, #6d3ce8);
+  color: #0c0326;
+  box-shadow: 0 8px 26px rgba(124, 77, 255, 0.34), inset 0 1px 0 rgba(232, 222, 255, 0.5);
+}
+body.theme-nodepulse .btn-primary:hover {
+  color: #0c0326;
+  box-shadow: 0 12px 34px rgba(124, 77, 255, 0.5), inset 0 1px 0 rgba(240, 233, 255, 0.6);
+}
+body.theme-nodepulse .btn-ghost {
+  background: rgba(13, 16, 38, 0.7);
+  color: var(--ink);
+}
+body.theme-nodepulse .btn-ghost:hover {
+  border-color: rgba(124, 77, 255, 0.6);
+  background: rgba(21, 25, 58, 0.8);
+}
+body.theme-nodepulse .btn-link:hover { color: #c3b2ff; }
+
+/* the at-a-glance strip and the hero note: the note's dots pulse, slowly */
+body.theme-nodepulse .strip { color: #858cb8; }
+body.theme-nodepulse .hero-note span::before {
+  background: var(--cyan);
+  box-shadow: 0 0 9px rgba(124, 77, 255, 0.9);
+  animation: np-pulse 3.2s ease-in-out infinite;
+}
+@keyframes np-pulse {
+  0%, 100% { box-shadow: 0 0 7px rgba(124, 77, 255, 0.7); }
+  50% { box-shadow: 0 0 15px rgba(124, 77, 255, 1); }
+}
+
+/* an orbit hairline behind the hero, far enough back to sit under the copy */
+body.theme-nodepulse .hero.app-hero { position: relative; }
+body.theme-nodepulse .hero.app-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -6%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1180px, 132%);
+  aspect-ratio: 3 / 1;
+  border-radius: 50%;
+  border: 1px solid rgba(124, 77, 255, 0.16);
+  box-shadow: inset 0 0 90px rgba(56, 189, 248, 0.05);
+  pointer-events: none;
+}
+
+/* the app mark: a violet ring on the icon's own night */
+body.theme-nodepulse .mark-row .app-icon {
+  border-color: rgba(124, 77, 255, 0.45);
+  box-shadow: 0 0 46px rgba(124, 77, 255, 0.34), 0 10px 30px rgba(0, 0, 0, 0.65);
+  background: #05071a;
+}
+
+/* cards, specs, facts */
+body.theme-nodepulse .card {
+  background: linear-gradient(180deg, rgba(14, 17, 40, 0.94), rgba(7, 9, 24, 0.94));
+}
+body.theme-nodepulse .card:hover {
+  border-color: rgba(124, 77, 255, 0.48);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(124, 77, 255, 0.1);
+}
+body.theme-nodepulse .spec {
+  background: linear-gradient(180deg, rgba(13, 16, 38, 0.96), rgba(6, 8, 22, 0.96));
+}
+body.theme-nodepulse .spec .where { color: #858cb8; }
+body.theme-nodepulse .facts { background: var(--line-soft); }
+body.theme-nodepulse .facts div { background: rgba(8, 10, 28, 0.96); }
+body.theme-nodepulse .facts dt { color: #858cb8; }
+
+/* the wiring diagram */
+body.theme-nodepulse .arch {
+  background: linear-gradient(180deg, rgba(11, 14, 34, 0.92), rgba(5, 7, 20, 0.96));
+}
+body.theme-nodepulse .arch .layer { background: rgba(14, 17, 40, 0.72); }
+body.theme-nodepulse .arch .layer.core {
+  border-color: rgba(124, 77, 255, 0.45);
+  box-shadow: inset 0 0 44px rgba(124, 77, 255, 0.12);
+}
+body.theme-nodepulse .arch .down { color: #6f77a2; }
+
+/* screenshots */
+body.theme-nodepulse .shot img {
+  border-color: var(--line);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.7);
+}
+
+/* the verify block and its hash boxes */
+body.theme-nodepulse .verify {
+  border-color: rgba(124, 77, 255, 0.3);
+  background:
+    radial-gradient(600px 320px at 100% 0%, rgba(124, 77, 255, 0.14), transparent 65%),
+    linear-gradient(180deg, rgba(12, 15, 36, 0.96), rgba(5, 7, 20, 0.96));
+}
+body.theme-nodepulse .hash {
+  background: #04061a;
+  color: #c9bcff;
+}
+body.theme-nodepulse .hash code { color: #c9bcff; }
+body.theme-nodepulse .copy { background: rgba(13, 16, 38, 0.9); }
+body.theme-nodepulse .copy:hover { border-color: rgba(124, 77, 255, 0.6); color: #fff; }
+body.theme-nodepulse pre.cmd {
+  background: #04061a;
+  color: #d5d9f5;
+}
+body.theme-nodepulse pre.cmd .p { color: #6a72a0; }
+
+/* what it does not show: the one amber edge */
+body.theme-nodepulse .limit {
+  border-left-color: rgba(251, 191, 36, 0.7);
+  background: rgba(10, 12, 32, 0.75);
+}
+
+/* the places the shared components hardcode the old cyan */
+body.theme-nodepulse .spec::before {
+  background: linear-gradient(90deg, transparent, rgba(124, 77, 255, 0.6), transparent);
+}
+body.theme-nodepulse ul.checks li::before {
+  background: var(--cyan);
+  box-shadow: 0 0 10px rgba(124, 77, 255, 0.9);
+}
+body.theme-nodepulse ul.checks.steps li::before {
+  background: rgba(124, 77, 255, 0.14);
+  border-color: rgba(124, 77, 255, 0.45);
+  color: #b9a5ff;
+}
+
+/* the privacy document */
+body.theme-nodepulse .doc th { color: #858cb8; }
+body.theme-nodepulse .doc td code,
+body.theme-nodepulse .doc p code,
+body.theme-nodepulse .doc li code {
+  color: #cbb8ff;
+  background: rgba(124, 77, 255, 0.14);
+}
+body.theme-nodepulse .doc .ko { background: rgba(11, 14, 34, 0.8); }
+
+/* footer */
+body.theme-nodepulse .foot-note { color: #7980a9; }
+
+/* ---------------------------------------------- the ZeroWallet page theme
+   /zerowallet/ is painted as the app's own dark slate with one electric gold:
+   the wallet's lightning, kept for the release chip, the primary button and a
+   single gold hairline under the header. Scoped to body.theme-zerowallet, so
+   every other page keeps the stylesheet it had. */
+
+body.theme-zerowallet {
+  --bg: #0a0d14;
+  --bg-deep: #06080d;
+  --panel: #0f141d;
+  --panel-2: #151b27;
+  --line: #263041;
+  --line-soft: #1a2230;
+  --ink: #f5f7fb;
+  --ink-dim: #c4ccd9;
+  --muted: #8b97a9;
+  --cyan: #facc15;
+  --sky: #fcd34d;
+  --violet: #f59e0b;
+  --good: #fbbf24;
+  --zw-warn: #fb923c;
+  background-color: var(--bg);
+}
+
+/* the light: a gold glow at the top right, a cold slate deep below */
+body.theme-zerowallet::before {
+  background:
+    radial-gradient(900px 620px at 82% -8%, rgba(250, 204, 21, 0.14), transparent 62%),
+    radial-gradient(760px 560px at 4% 4%, rgba(245, 158, 11, 0.07), transparent 60%),
+    radial-gradient(1100px 900px at 50% 118%, rgba(8, 12, 20, 0.95), transparent 70%),
+    linear-gradient(180deg, #0a0d14 0%, #101520 48%, #0a0d14 100%);
+}
+body.theme-zerowallet::after {
+  background-image:
+    linear-gradient(to right, rgba(250, 204, 21, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(250, 204, 21, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+body.theme-zerowallet a:hover { color: #fde68a; }
+body.theme-zerowallet ::selection { background: rgba(250, 204, 21, 0.3); color: #1a1200; }
+body.theme-zerowallet .skip { background: var(--cyan); color: #1a1200; }
+body.theme-zerowallet .skip:focus { color: #1a1200; }
+
+/* header: the same bar, over a gold hairline */
+body.theme-zerowallet .site-head {
+  background: rgba(10, 13, 20, 0.8);
+  border-bottom-color: rgba(38, 48, 65, 0.9);
+}
+body.theme-zerowallet .site-head::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(250, 204, 21, 0.6) 20%, rgba(245, 158, 11, 0.4) 84%, transparent);
+  opacity: 0.8;
+}
+body.theme-zerowallet .brand:hover { color: #fff; }
+body.theme-zerowallet .site-nav .gh:hover { color: #fde68a; }
+body.theme-zerowallet .brand .brand-mark,
+body.theme-zerowallet .foot-brand .brand-mark {
+  filter: hue-rotate(-146deg) saturate(1.35) brightness(1.1);
+}
+
+body.theme-zerowallet .wordmark {
+  background: linear-gradient(96deg, #ffffff 6%, #fde68a 48%, #f59e0b 94%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* badges: the release chip carries the bolt's gold */
+body.theme-zerowallet .badge { background: rgba(15, 20, 29, 0.85); }
+body.theme-zerowallet .badge.live {
+  border-color: rgba(250, 204, 21, 0.55);
+  color: #fde68a;
+  background: rgba(250, 204, 21, 0.1);
+}
+body.theme-zerowallet .badge.live::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: #facc15;
+  box-shadow: 0 0 9px rgba(250, 204, 21, 0.95);
+  vertical-align: 1px;
+}
+
+/* buttons: the one gold, with dark letters on it */
+body.theme-zerowallet .btn-primary {
+  background: linear-gradient(180deg, #fde047, #f59e0b);
+  color: #1a1200;
+  box-shadow: 0 8px 26px rgba(245, 158, 11, 0.3), inset 0 1px 0 rgba(255, 248, 214, 0.6);
+}
+body.theme-zerowallet .btn-primary:hover {
+  color: #1a1200;
+  box-shadow: 0 12px 34px rgba(245, 158, 11, 0.45), inset 0 1px 0 rgba(255, 251, 227, 0.7);
+}
+body.theme-zerowallet .btn-ghost {
+  background: rgba(17, 22, 32, 0.7);
+  color: var(--ink);
+}
+body.theme-zerowallet .btn-ghost:hover {
+  border-color: rgba(250, 204, 21, 0.55);
+  background: rgba(28, 35, 48, 0.8);
+}
+body.theme-zerowallet .btn-link:hover { color: #fde68a; }
+
+/* the at-a-glance strip and the hero note */
+body.theme-zerowallet .strip { color: #8b97a9; }
+body.theme-zerowallet .hero-note span::before { background: var(--cyan); box-shadow: 0 0 9px rgba(250, 204, 21, 0.9); }
+
+/* the app mark: the icon's own dark field behind a gold ring */
+body.theme-zerowallet .mark-row .app-icon {
+  border-color: rgba(250, 204, 21, 0.45);
+  box-shadow: 0 0 46px rgba(250, 204, 21, 0.28), 0 10px 30px rgba(0, 0, 0, 0.65);
+  background: #05070c;
+}
+
+/* cards, specs, facts */
+body.theme-zerowallet .card {
+  background: linear-gradient(180deg, rgba(19, 25, 36, 0.94), rgba(9, 12, 19, 0.94));
+}
+body.theme-zerowallet .card:hover {
+  border-color: rgba(250, 204, 21, 0.45);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(250, 204, 21, 0.08);
+}
+body.theme-zerowallet .spec {
+  background: linear-gradient(180deg, rgba(18, 24, 35, 0.96), rgba(8, 11, 18, 0.96));
+}
+body.theme-zerowallet .spec .where { color: #8b97a9; }
+body.theme-zerowallet .facts { background: var(--line-soft); }
+body.theme-zerowallet .facts div { background: rgba(11, 15, 23, 0.96); }
+body.theme-zerowallet .facts dt { color: #8b97a9; }
+
+/* the wiring diagram */
+body.theme-zerowallet .arch {
+  background: linear-gradient(180deg, rgba(16, 21, 31, 0.92), rgba(7, 10, 16, 0.96));
+}
+body.theme-zerowallet .arch .layer { background: rgba(19, 25, 36, 0.72); }
+body.theme-zerowallet .arch .layer.core {
+  border-color: rgba(250, 204, 21, 0.42);
+  box-shadow: inset 0 0 44px rgba(250, 204, 21, 0.09);
+}
+body.theme-zerowallet .arch .down { color: #77839a; }
+
+/* screenshots */
+body.theme-zerowallet .shot img {
+  border-color: var(--line);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.72);
+}
+
+/* the verify block and its hash boxes */
+body.theme-zerowallet .verify {
+  border-color: rgba(250, 204, 21, 0.28);
+  background:
+    radial-gradient(600px 320px at 100% 0%, rgba(250, 204, 21, 0.1), transparent 65%),
+    linear-gradient(180deg, rgba(17, 22, 32, 0.96), rgba(7, 10, 16, 0.96));
+}
+body.theme-zerowallet .hash {
+  background: #05070c;
+  color: #fde68a;
+}
+body.theme-zerowallet .hash code { color: #fde68a; }
+body.theme-zerowallet .copy { background: rgba(19, 25, 36, 0.9); }
+body.theme-zerowallet .copy:hover { border-color: rgba(250, 204, 21, 0.6); color: #fff; }
+body.theme-zerowallet pre.cmd {
+  background: #05070c;
+  color: #dfe5ee;
+}
+body.theme-zerowallet pre.cmd .p { color: #667386; }
+
+/* what it does not do: an orange edge, because these are the warnings */
+body.theme-zerowallet .limit {
+  border-left-color: rgba(251, 146, 60, 0.8);
+  background: rgba(12, 16, 24, 0.75);
+}
+
+/* the places the shared components hardcode the old cyan */
+body.theme-zerowallet .spec::before {
+  background: linear-gradient(90deg, transparent, rgba(250, 204, 21, 0.55), transparent);
+}
+body.theme-zerowallet ul.checks li::before {
+  background: var(--cyan);
+  box-shadow: 0 0 10px rgba(250, 204, 21, 0.85);
+}
+body.theme-zerowallet ul.checks.steps li::before {
+  background: rgba(250, 204, 21, 0.1);
+  border-color: rgba(250, 204, 21, 0.42);
+  color: #facc15;
+}
+
+/* the privacy document */
+body.theme-zerowallet .doc th { color: #8b97a9; }
+body.theme-zerowallet .doc td code,
+body.theme-zerowallet .doc p code,
+body.theme-zerowallet .doc li code {
+  color: #fde68a;
+  background: rgba(250, 204, 21, 0.1);
+}
+body.theme-zerowallet .doc .ko { background: rgba(15, 20, 29, 0.8); }
+
+/* footer */
+body.theme-zerowallet .foot-note { color: #7e8a9c; }
+
+/* the two bits of motion the app themes add, for anyone who asks for none */
+@media (prefers-reduced-motion: reduce) {
+  body.theme-hashes .wordmark::after,
+  body.theme-nodepulse .hero-note span::before { animation: none; }
+  body.theme-hashes .wordmark::after { opacity: 1; }
+}
