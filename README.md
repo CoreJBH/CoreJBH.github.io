@@ -44,7 +44,7 @@ When a release goes out, change the version on its card here and in the list bel
 | Hashes | v1.0.2 | <https://github.com/CoreJBH/hashes/releases/latest> |
 | ShadowCore | v1.0.1 | <https://github.com/CoreJBH/shadowcore/releases/tag/v1.0.1> |
 | ZeroWallet | v1.2.3 | <https://github.com/CoreJBH/zerowallet/releases/latest> |
-| TransAct | v0.7.0 | <https://github.com/CoreJBH/cleanswap/releases/tag/v0.7.0> |
+| TransAct | v0.7.1 | <https://github.com/CoreJBH/cleanswap/releases/tag/v0.7.1> |
 | NodePulse | v1.2.1 | <https://github.com/CoreJBH/nodepulse/releases/tag/v1.2.1> |
 
 PocketCore's card downloads the APK straight from
@@ -52,7 +52,7 @@ PocketCore's card downloads the APK straight from
 the same shape, `releases/latest/download/hashes-v1.0.2-arm64-release.apk`. ShadowCore's
 two links point at the tag instead, `releases/download/v1.0.1/shadowcore-v1.0.1-arm64-release.apk`,
 because the page publishes the SHA-256 of that exact file. TransAct's card points at the
-versioned asset too, `releases/download/v0.7.0/transact-v0.7.0-release.apk`, because v0.7.0
+versioned asset too, `releases/download/v0.7.1/transact-v0.7.1-release.apk`, because v0.7.0
 renamed the asset - `releases/latest/download/cleanswap.apk` no longer resolves.
 
 ShadowCore's screenshots are **design mockups**, not device captures, and the
@@ -117,3 +117,9 @@ The repository is the site: commit to `main` and GitHub Pages publishes it
   signer certificate SHA-256 `0bcfdef6741d10c6eedf17240f78f8bfad44c0351bd7f96db3196df223cfcaa2`
   (`CN=CoreJBH, OU=ShadowCore, RSA 4096`, the same key as v1.0.0), `arm64-v8a`, Android 8.0+ (API 26);
   the page and the homepage card must carry the same asset name and hash
+- TransAct `v0.7.1` (versionCode 24), `transact-v0.7.1-release.apk`, 223,251 bytes,
+  SHA-256 `7b86ec1617859e90cdc4d7bc35588553a60dd6135799fe60d7de75c73649f925`,
+  signer certificate SHA-256 `888a76ed67b3def1ffdf815e5274848bc2f9de9cdf1a8c94b8d8fb29e68d1bc2`
+  (`CN=CleanSwap, O=CoreJBH, C=KR`, the same release key as v0.6.13 and v0.7.0, so it updates
+  an installed 0.7.0), Android 7.0+ (API 24); `/transact/` publishes that hash and the homepage
+  card must carry the same asset name
