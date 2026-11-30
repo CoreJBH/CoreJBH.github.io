@@ -78,7 +78,7 @@ site changes.
 | `/pocketcore/`, `/pocketcore/privacy/` | (none) | the label's blue, carried by the tesseract |
 | `/hashes/`, `/hashes/privacy/` | `theme-hashes` | CRT green: `#040a06` ground, `#00ff66`, mono headings, a scanline and a block cursor |
 | `/nodepulse/` | `theme-nodepulse` | deep space: `#07091a`, `#7c4dff` signal, `#38bdf8` links, stars and an orbit hairline |
-| `/zerowallet/` | `theme-zerowallet` | dark slate: `#0a0d14`, `#facc15` / `#f59e0b` |
+| `/zerowallet/` | `theme-zerowallet` | deep obsidian `#050811` with midnight navy and steel blue `#3b5998` / `#5b7db1` / `#7c98c8` |
 | `/transact/`, `/cleanswap/` | `theme-transact` | obsidian green with the mint and gold arrows |
 | `/shadowcore/`, `/shadowcore/privacy/` | `theme-shadowcore` | near-black with Monero orange |
 

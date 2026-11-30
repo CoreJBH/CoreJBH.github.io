@@ -2242,82 +2242,83 @@ body.theme-nodepulse .doc .ko { background: rgba(11, 14, 34, 0.8); }
 body.theme-nodepulse .foot-note { color: #7980a9; }
 
 /* ---------------------------------------------- the ZeroWallet page theme
-   /zerowallet/ is painted as the app's own dark slate with one electric gold:
-   the wallet's lightning, kept for the release chip, the primary button and a
-   single gold hairline under the header. Scoped to body.theme-zerowallet, so
-   every other page keeps the stylesheet it had. */
+   /zerowallet/ is painted as the app's own night: deep obsidian, a midnight
+   navy panel, and a steel blue that is deliberately colder and greyer than
+   PocketCore's cyan, so the two pages are never mistaken for each other.
+   Scoped to body.theme-zerowallet, so every other page keeps the stylesheet
+   it had; only the colours the shared components hardcode are restated here. */
 
 body.theme-zerowallet {
-  --bg: #0a0d14;
-  --bg-deep: #06080d;
-  --panel: #0f141d;
-  --panel-2: #151b27;
-  --line: #263041;
-  --line-soft: #1a2230;
-  --ink: #f5f7fb;
-  --ink-dim: #c4ccd9;
-  --muted: #8b97a9;
-  --cyan: #facc15;
-  --sky: #fcd34d;
-  --violet: #f59e0b;
-  --good: #fbbf24;
-  --zw-warn: #fb923c;
+  --bg: #050811;
+  --bg-deep: #03050c;
+  --panel: #0a1022;
+  --panel-2: #0f1830;
+  --line: #1e2a47;
+  --line-soft: #141d33;
+  --ink: #edf1fa;
+  --ink-dim: #bfc9dc;
+  --muted: #8a99b4;
+  --cyan: #5b7db1;
+  --sky: #7c98c8;
+  --violet: #3b5998;
+  --good: #7c98c8;
+  --zw-edge: rgba(91, 125, 177, 0.75);
   background-color: var(--bg);
 }
 
-/* the light: a gold glow at the top right, a cold slate deep below */
+/* the night: a navy bloom high right, a steel haze at the left, obsidian below */
 body.theme-zerowallet::before {
   background:
-    radial-gradient(900px 620px at 82% -8%, rgba(250, 204, 21, 0.14), transparent 62%),
-    radial-gradient(760px 560px at 4% 4%, rgba(245, 158, 11, 0.07), transparent 60%),
-    radial-gradient(1100px 900px at 50% 118%, rgba(8, 12, 20, 0.95), transparent 70%),
-    linear-gradient(180deg, #0a0d14 0%, #101520 48%, #0a0d14 100%);
+    radial-gradient(900px 640px at 82% -8%, rgba(59, 89, 152, 0.26), transparent 62%),
+    radial-gradient(760px 560px at 4% 4%, rgba(124, 152, 200, 0.09), transparent 60%),
+    radial-gradient(1100px 900px at 50% 118%, rgba(4, 7, 16, 0.95), transparent 70%),
+    linear-gradient(180deg, #050811 0%, #0a1022 48%, #050811 100%);
 }
 body.theme-zerowallet::after {
   background-image:
-    linear-gradient(to right, rgba(250, 204, 21, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(250, 204, 21, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(124, 152, 200, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(124, 152, 200, 0.05) 1px, transparent 1px);
   background-size: 72px 72px;
 }
 
-body.theme-zerowallet a:hover { color: #fde68a; }
-body.theme-zerowallet ::selection { background: rgba(250, 204, 21, 0.3); color: #1a1200; }
-body.theme-zerowallet .skip { background: var(--cyan); color: #1a1200; }
-body.theme-zerowallet .skip:focus { color: #1a1200; }
+body.theme-zerowallet a:hover { color: #a9c0e4; }
+body.theme-zerowallet ::selection { background: rgba(91, 125, 177, 0.34); color: #f2f6ff; }
+body.theme-zerowallet .skip { background: var(--cyan); color: #04070f; }
+body.theme-zerowallet .skip:focus { color: #04070f; }
 
-/* header: the same bar, over a gold hairline */
+/* header: the same bar, over a steel hairline, over a cooled label mark */
 body.theme-zerowallet .site-head {
-  background: rgba(10, 13, 20, 0.8);
-  border-bottom-color: rgba(38, 48, 65, 0.9);
+  background: rgba(5, 8, 17, 0.8);
+  border-bottom-color: rgba(30, 42, 71, 0.9);
 }
 body.theme-zerowallet .site-head::before {
   content: "";
   position: absolute;
   inset: 0 0 auto;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(250, 204, 21, 0.6) 20%, rgba(245, 158, 11, 0.4) 84%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(124, 152, 200, 0.5) 20%, rgba(59, 89, 152, 0.42) 84%, transparent);
   opacity: 0.8;
 }
 body.theme-zerowallet .brand:hover { color: #fff; }
-body.theme-zerowallet .site-nav .gh:hover { color: #fde68a; }
+body.theme-zerowallet .site-nav .gh:hover { color: #a9c0e4; }
 body.theme-zerowallet .brand .brand-mark,
 body.theme-zerowallet .foot-brand .brand-mark {
-  filter: hue-rotate(-146deg) saturate(1.35) brightness(1.1);
+  filter: hue-rotate(26deg) saturate(0.72) brightness(1.02);
 }
 
 body.theme-zerowallet .wordmark {
-  background: linear-gradient(96deg, #ffffff 6%, #fde68a 48%, #f59e0b 94%);
+  background: linear-gradient(96deg, #ffffff 6%, #c3d2ea 48%, #5b7db1 94%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* badges: the release chip carries the bolt's gold */
-body.theme-zerowallet .badge { background: rgba(15, 20, 29, 0.85); }
+/* badges: the release chip in steel, the rest on the panel */
+body.theme-zerowallet .badge { background: rgba(10, 16, 34, 0.85); }
 body.theme-zerowallet .badge.live {
-  border-color: rgba(250, 204, 21, 0.55);
-  color: #fde68a;
-  background: rgba(250, 204, 21, 0.1);
+  border-color: rgba(124, 152, 200, 0.55);
+  color: #b8cbe8;
+  background: rgba(91, 125, 177, 0.14);
 }
 body.theme-zerowallet .badge.live::before {
   content: "";
@@ -2326,68 +2327,68 @@ body.theme-zerowallet .badge.live::before {
   height: 5px;
   margin-right: 7px;
   border-radius: 50%;
-  background: #facc15;
-  box-shadow: 0 0 9px rgba(250, 204, 21, 0.95);
+  background: #7c98c8;
+  box-shadow: 0 0 9px rgba(124, 152, 200, 0.95);
   vertical-align: 1px;
 }
 
-/* buttons: the one gold, with dark letters on it */
+/* buttons: the one lavender-free steel, with light letters on it */
 body.theme-zerowallet .btn-primary {
-  background: linear-gradient(180deg, #fde047, #f59e0b);
-  color: #1a1200;
-  box-shadow: 0 8px 26px rgba(245, 158, 11, 0.3), inset 0 1px 0 rgba(255, 248, 214, 0.6);
+  background: linear-gradient(180deg, #7796c8, #3b5998);
+  color: #f4f8ff;
+  box-shadow: 0 8px 26px rgba(59, 89, 152, 0.4), inset 0 1px 0 rgba(226, 235, 250, 0.4);
 }
 body.theme-zerowallet .btn-primary:hover {
-  color: #1a1200;
-  box-shadow: 0 12px 34px rgba(245, 158, 11, 0.45), inset 0 1px 0 rgba(255, 251, 227, 0.7);
+  color: #ffffff;
+  box-shadow: 0 12px 34px rgba(59, 89, 152, 0.55), inset 0 1px 0 rgba(236, 243, 255, 0.5);
 }
 body.theme-zerowallet .btn-ghost {
-  background: rgba(17, 22, 32, 0.7);
+  background: rgba(12, 19, 38, 0.72);
   color: var(--ink);
 }
 body.theme-zerowallet .btn-ghost:hover {
-  border-color: rgba(250, 204, 21, 0.55);
-  background: rgba(28, 35, 48, 0.8);
+  border-color: rgba(124, 152, 200, 0.55);
+  background: rgba(19, 29, 56, 0.82);
 }
-body.theme-zerowallet .btn-link:hover { color: #fde68a; }
+body.theme-zerowallet .btn-link:hover { color: #a9c0e4; }
 
 /* the at-a-glance strip and the hero note */
-body.theme-zerowallet .strip { color: #8b97a9; }
-body.theme-zerowallet .hero-note span::before { background: var(--cyan); box-shadow: 0 0 9px rgba(250, 204, 21, 0.9); }
+body.theme-zerowallet .strip { color: #8a99b4; }
+body.theme-zerowallet .hero-note span::before { background: var(--cyan); box-shadow: 0 0 9px rgba(124, 152, 200, 0.9); }
 
-/* the app mark: the icon's own dark field behind a gold ring */
+/* the app mark: the icon's own night behind a steel ring */
 body.theme-zerowallet .mark-row .app-icon {
-  border-color: rgba(250, 204, 21, 0.45);
-  box-shadow: 0 0 46px rgba(250, 204, 21, 0.28), 0 10px 30px rgba(0, 0, 0, 0.65);
-  background: #05070c;
+  border-color: rgba(124, 152, 200, 0.42);
+  box-shadow: 0 0 46px rgba(59, 89, 152, 0.4), 0 10px 30px rgba(0, 0, 0, 0.65);
+  background: #04070f;
 }
 
 /* cards, specs, facts */
 body.theme-zerowallet .card {
-  background: linear-gradient(180deg, rgba(19, 25, 36, 0.94), rgba(9, 12, 19, 0.94));
+  background: linear-gradient(180deg, rgba(12, 19, 38, 0.94), rgba(5, 8, 17, 0.94));
 }
 body.theme-zerowallet .card:hover {
-  border-color: rgba(250, 204, 21, 0.45);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(250, 204, 21, 0.08);
+  border-color: rgba(124, 152, 200, 0.45);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(124, 152, 200, 0.08);
 }
 body.theme-zerowallet .spec {
-  background: linear-gradient(180deg, rgba(18, 24, 35, 0.96), rgba(8, 11, 18, 0.96));
+  background: linear-gradient(180deg, rgba(11, 17, 34, 0.96), rgba(4, 7, 16, 0.96));
 }
-body.theme-zerowallet .spec .where { color: #8b97a9; }
+body.theme-zerowallet .spec .where { color: #8a99b4; }
 body.theme-zerowallet .facts { background: var(--line-soft); }
-body.theme-zerowallet .facts div { background: rgba(11, 15, 23, 0.96); }
-body.theme-zerowallet .facts dt { color: #8b97a9; }
+body.theme-zerowallet .facts div { background: rgba(6, 10, 22, 0.96); }
+body.theme-zerowallet .facts dt { color: #8a99b4; }
 
 /* the wiring diagram */
 body.theme-zerowallet .arch {
-  background: linear-gradient(180deg, rgba(16, 21, 31, 0.92), rgba(7, 10, 16, 0.96));
+  background: linear-gradient(180deg, rgba(9, 15, 30, 0.92), rgba(4, 7, 14, 0.96));
 }
-body.theme-zerowallet .arch .layer { background: rgba(19, 25, 36, 0.72); }
+body.theme-zerowallet .arch .layer { background: rgba(12, 19, 38, 0.72); }
 body.theme-zerowallet .arch .layer.core {
-  border-color: rgba(250, 204, 21, 0.42);
-  box-shadow: inset 0 0 44px rgba(250, 204, 21, 0.09);
+  border-color: rgba(91, 125, 177, 0.5);
+  box-shadow: inset 0 0 44px rgba(59, 89, 152, 0.16);
 }
-body.theme-zerowallet .arch .down { color: #77839a; }
+body.theme-zerowallet .arch .down { color: #66768f; }
 
 /* screenshots */
 body.theme-zerowallet .shot img {
@@ -2397,56 +2398,56 @@ body.theme-zerowallet .shot img {
 
 /* the verify block and its hash boxes */
 body.theme-zerowallet .verify {
-  border-color: rgba(250, 204, 21, 0.28);
+  border-color: rgba(91, 125, 177, 0.32);
   background:
-    radial-gradient(600px 320px at 100% 0%, rgba(250, 204, 21, 0.1), transparent 65%),
-    linear-gradient(180deg, rgba(17, 22, 32, 0.96), rgba(7, 10, 16, 0.96));
+    radial-gradient(600px 320px at 100% 0%, rgba(59, 89, 152, 0.2), transparent 65%),
+    linear-gradient(180deg, rgba(10, 16, 32, 0.96), rgba(4, 7, 14, 0.96));
 }
 body.theme-zerowallet .hash {
-  background: #05070c;
-  color: #fde68a;
+  background: #04060f;
+  color: #a9c0e4;
 }
-body.theme-zerowallet .hash code { color: #fde68a; }
-body.theme-zerowallet .copy { background: rgba(19, 25, 36, 0.9); }
-body.theme-zerowallet .copy:hover { border-color: rgba(250, 204, 21, 0.6); color: #fff; }
+body.theme-zerowallet .hash code { color: #a9c0e4; }
+body.theme-zerowallet .copy { background: rgba(12, 19, 38, 0.9); }
+body.theme-zerowallet .copy:hover { border-color: rgba(124, 152, 200, 0.6); color: #fff; }
 body.theme-zerowallet pre.cmd {
-  background: #05070c;
-  color: #dfe5ee;
+  background: #04060f;
+  color: #d7e0f0;
 }
-body.theme-zerowallet pre.cmd .p { color: #667386; }
+body.theme-zerowallet pre.cmd .p { color: #5e6f8f; }
 
-/* what it does not do: an orange edge, because these are the warnings */
+/* what it does not do: the same steel, held a little brighter */
 body.theme-zerowallet .limit {
-  border-left-color: rgba(251, 146, 60, 0.8);
-  background: rgba(12, 16, 24, 0.75);
+  border-left-color: var(--zw-edge);
+  background: rgba(8, 13, 26, 0.75);
 }
 
 /* the places the shared components hardcode the old cyan */
 body.theme-zerowallet .spec::before {
-  background: linear-gradient(90deg, transparent, rgba(250, 204, 21, 0.55), transparent);
+  background: linear-gradient(90deg, transparent, rgba(124, 152, 200, 0.6), transparent);
 }
 body.theme-zerowallet ul.checks li::before {
   background: var(--cyan);
-  box-shadow: 0 0 10px rgba(250, 204, 21, 0.85);
+  box-shadow: 0 0 10px rgba(91, 125, 177, 0.9);
 }
 body.theme-zerowallet ul.checks.steps li::before {
-  background: rgba(250, 204, 21, 0.1);
-  border-color: rgba(250, 204, 21, 0.42);
-  color: #facc15;
+  background: rgba(91, 125, 177, 0.14);
+  border-color: rgba(124, 152, 200, 0.45);
+  color: #b8cbe8;
 }
 
 /* the privacy document */
-body.theme-zerowallet .doc th { color: #8b97a9; }
+body.theme-zerowallet .doc th { color: #8a99b4; }
 body.theme-zerowallet .doc td code,
 body.theme-zerowallet .doc p code,
 body.theme-zerowallet .doc li code {
-  color: #fde68a;
-  background: rgba(250, 204, 21, 0.1);
+  color: #b8cbe8;
+  background: rgba(91, 125, 177, 0.16);
 }
-body.theme-zerowallet .doc .ko { background: rgba(15, 20, 29, 0.8); }
+body.theme-zerowallet .doc .ko { background: rgba(8, 13, 26, 0.8); }
 
 /* footer */
-body.theme-zerowallet .foot-note { color: #7e8a9c; }
+body.theme-zerowallet .foot-note { color: #77849c; }
 
 /* the two bits of motion the app themes add, for anyone who asks for none */
 @media (prefers-reduced-motion: reduce) {
