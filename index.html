@@ -118,15 +118,19 @@
             a local Electrum server on <span class="mono" style="color:#9ddcff">127.0.0.1:50001</span> answers BlueWallet,
             Sparrow or Nunchuk about wallets you register as a public descriptor — the balance is one UTXO walk by this
             node, not a number from an outside server.</p>
+          <p style="color:var(--ink-dim);margin:16px 0 0">Since v1.3.0 there is a second way to serve it: an Esplora HTTP
+            server on <span class="mono" style="color:#9ddcff">127.0.0.1:3000</span> answers <span class="mono">ldk-node</span>,
+            the chain source behind ZeroWallet, with block status, history paged by the cursor its client sends, an output's
+            spend and the BIP-37 MerkleBlock proof its channel sync reads — all from the same UTXO walk.</p>
 
           <div class="actions">
             <a class="btn btn-primary" href="pocketcore/">
               <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
               Open the PocketCore page
             </a>
-            <a class="btn btn-ghost" href="https://github.com/CoreJBH/pocketcore/releases/latest/download/pocketcore-v1.2.0-vc27.apk" rel="noopener">
+            <a class="btn btn-ghost" href="https://github.com/CoreJBH/pocketcore/releases/latest/download/pocketcore-v1.3.0-vc28.apk" rel="noopener">
               <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
-              Download APK · v1.2.0
+              Download APK · v1.3.0
             </a>
           </div>
         </div>
@@ -136,7 +140,7 @@
           <div><dt>ABI</dt><dd>arm64-v8a</dd></div>
           <div><dt>Android</dt><dd>8.0+ (API 26)</dd></div>
           <div><dt>thermal guard</dt><dd>40 °C · 3 profiles</dd></div>
-          <div><dt>electrum</dt><dd>127.0.0.1:50001</dd></div>
+          <div><dt>wallet servers</dt><dd>Electrum :50001<br>Esplora :3000</dd></div>
           <div><dt>storage</dt><dd>pruned → full</dd></div>
         </dl>
       </article>
@@ -157,12 +161,12 @@
             <img class="pc-mark" src="assets/img/tesseract-512.png?v=2026-11-22f" data-shadow-src="assets/img/tesseract-shadow.png?v=2026-11-29a" width="42" height="42" alt="" decoding="async">
             <a class="pname" href="pocketcore/">PocketCore</a>
           </div>
-          <p class="desc">A real Bitcoin Core full node on Android. Full validation on the phone, wallet-free, RPC and an Electrum server on loopback only.</p>
+          <p class="desc">A real Bitcoin Core full node on Android. Full validation on the phone, wallet-free, RPC, an Electrum server and an Esplora server on loopback only.</p>
           <span class="meta">Kotlin · Compose · C++ · arm64</span>
           <div class="card-links">
-            <span class="ver">v1.2.0</span>
+            <span class="ver">v1.3.0</span>
             <a href="pocketcore/">The page</a>
-            <a href="https://github.com/CoreJBH/pocketcore/releases/latest/download/pocketcore-v1.2.0-vc27.apk" rel="noopener">APK <span aria-hidden="true">&#8599;</span></a>
+            <a href="https://github.com/CoreJBH/pocketcore/releases/latest/download/pocketcore-v1.3.0-vc28.apk" rel="noopener">APK <span aria-hidden="true">&#8599;</span></a>
           </div>
         </article>
 
