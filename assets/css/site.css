@@ -1623,6 +1623,13 @@ body.theme-transact .site-head::before {
   opacity: 0.75;
 }
 body.theme-transact .site-nav .gh:hover { color: #7ff0d2; }
+/* the label mark is still the blue tesseract underneath; the shift lands it on
+   the page's mint arrow (the same way /hashes/, /nodepulse/ and /zerowallet/
+   wear theirs), and the glow is the one the badges and the hero note light */
+body.theme-transact .brand .brand-mark,
+body.theme-transact .foot-brand .brand-mark {
+  filter: hue-rotate(-30deg) saturate(1.15) drop-shadow(0 0 10px rgba(45, 212, 191, 0.35));
+}
 
 /* the wordmark runs from the mint arrow to the gold one */
 body.theme-transact .wordmark {
