@@ -40,6 +40,7 @@
       <a href="#crypto">Crypto</a>
       <a href="#architecture" class="opt">Architecture</a>
       <a href="#pulse" class="opt">Pulse</a>
+      <a href="#thermal" class="opt">Thermal</a>
       <a href="#screens" class="opt">Screens</a>
       <a href="#install">Install</a>
       <a class="gh" href="https://github.com/CoreJBH/pocketcore" rel="noopener">GitHub &#8599;</a>
@@ -53,7 +54,7 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <div class="badge-row">
-          <span class="badge live">v1.0.3 released</span>
+          <span class="badge live">v1.1.0 released</span>
           <span class="badge">Bitcoin Core 32.1</span>
           <span class="badge">arm64-v8a</span>
           <span class="badge">Android 8.0+</span>
@@ -66,9 +67,9 @@
           client, not a server you have to trust — your phone downloads the chain and checks it block by block with
           Bitcoin Core's own code.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/CoreJBH/pocketcore/releases/latest/download/pocketcore-1.0.3-release-vc25.apk" rel="noopener">
+          <a class="btn btn-primary" href="https://github.com/CoreJBH/pocketcore/releases/latest/download/pocketcore-v1.1.0-vc26.apk" rel="noopener">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
-            Download APK · v1.0.3
+            Download APK · v1.1.0
           </a>
           <a class="btn btn-ghost" href="#install">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8 13 3.6v4.1c0 3-2 5.4-5 6.5-3-1.1-5-3.5-5-6.5V3.6L8 1.8Z"/><path d="m5.9 7.9 1.5 1.5 2.9-3"/></svg>
@@ -90,6 +91,7 @@
       <span>pruned 550 MB → full</span>
       <span>mainnet · signet · testnet4</span>
       <span>AssumeUTXO</span>
+      <span>thermal guard · 3 profiles</span>
     </div>
   </div>
 
@@ -216,7 +218,8 @@
           taking a step once a second. Every figure on it is an answer from an RPC call or a line bitcoind wrote
           itself — nothing is animated for its own sake. From v1.0.3 the status card the service keeps is reposted on
           every state change and restored when the app comes forward, so a card removed from the shade no longer
-          leaves a running node looking unannounced.</p>
+          leaves a running node looking unannounced. From v1.1.0 the NODE tab and that card also carry the phone's
+          temperature and what the thermal guard is doing with the network, described below.</p>
       </div>
 
       <div class="spec-grid">
@@ -273,10 +276,82 @@
     </div>
   </section>
 
+  <section class="sec" id="thermal">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx">04 / HEAT &amp; COST</span>
+        <h2>A phone that stays usable while it validates</h2>
+        <p>A phone node has no fan, and long block verification — a first sync, or the background validation of an
+          AssumeUTXO snapshot — heats it until Android throttles the CPU itself. Since v1.1.0 PocketCore watches the
+          phone and spends a little sync speed on purpose, and lets you decide how much of the phone the daemon may
+          use. The guard is on by default; the profile defaults to Balanced.</p>
+      </div>
+
+      <div class="spec-grid">
+        <article class="spec reveal">
+          <p class="sym">40.0 °C · or Android's MODERATE</p>
+          <h3>Duty cycled, not dropped</h3>
+          <p>At 40 °C battery temperature, or Android's own thermal status, the P2P network is switched in bursts —
+            15 seconds on, 25 seconds off. Blocks already downloaded keep being verified while the peer traffic stops
+            making heat, so the sync slows down instead of stalling.</p>
+          <span class="where">setnetworkactive · every five seconds, in the app and in the foreground</span>
+        </article>
+
+        <article class="spec reveal">
+          <p class="sym">43.0 °C · or Android's SEVERE</p>
+          <h3>The network goes off, the daemon stays up</h3>
+          <p>From 43 °C the network is switched off entirely and comes back by itself below 38 °C with LIGHT status
+            or better. The daemon is never stopped, so nothing already on disk is thrown away and the node resumes
+            where it was.</p>
+          <span class="where">38.0 °C back · the band between the two keeps it from flipping at 39.9 °C</span>
+        </article>
+
+        <article class="spec reveal">
+          <p class="sym">Ownership · derived, never flagged</p>
+          <h3>It only undoes its own pause</h3>
+          <p>A node you stopped, a Wi-Fi / charger policy pause, and a network found off without the guard having
+            switched it off are all left alone — no <code>setnetworkactive true</code> is ever sent to them. A
+            reading the phone cannot give is never taken as “cool”: the guard holds what it is doing.</p>
+          <span class="where">ThermalGuard.kt · one command per tick, and only on a node the guard owns</span>
+        </article>
+
+        <article class="spec reveal">
+          <p class="sym">AssumeUTXO · background validation</p>
+          <h3>It does not stop when the sync does</h3>
+          <p>The guard never reads <code>initialblockdownload</code>: a daemon that is running is a daemon that heats
+            the phone, whether it is syncing, caught up, or validating the chain state behind a snapshot — the state
+            in which a phone is hottest for longest.</p>
+          <span class="where">the only thing it asks of the node is whether it is running</span>
+        </article>
+
+        <article class="spec reveal">
+          <p class="sym">Profile · Eco / Balanced / Full</p>
+          <h3>How much of the phone bitcoind may use</h3>
+          <p>Three ceilings, written into <code>bitcoin.conf</code> on every start: <code>par</code> verification
+            threads, the <code>dbcache</code>, <code>maxconnections</code> and <code>maxmempool</code>. <b>Eco</b> is
+            <code>par=1</code>, 64 MB, 4 peers, 20 MB and <code>blocksonly=1</code> — the coolest to hold.
+            <b>Balanced</b> is <code>par=4</code>, 128 MB, 8 peers, 50 MB: the values earlier builds wrote, now named
+            instead of left to Core's one-thread-per-core auto-detection. <b>Full</b> is <code>par=8</code>, 256 MB,
+            12 peers, 100 MB — the fastest and the most heat.</p>
+          <span class="where">SyncProfile.kt · changing it restarts the node, never the chain</span>
+        </article>
+
+        <article class="spec reveal">
+          <p class="sym">On screen · NODE tab and status card</p>
+          <h3>A slowed node says why</h3>
+          <p>The temperature and what the guard is doing with the network are on the NODE tab and in the status card,
+            so a node that throttled itself reads as deliberate rather than stuck. Nothing here is a chain figure:
+            the card reports heat, not progress.</p>
+          <span class="where">no extra request · the same poll that draws the card draws this</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="screens">
     <div class="wrap">
       <div class="sec-head">
-        <span class="idx">04 / SCREENS</span>
+        <span class="idx">05 / SCREENS</span>
         <h2>Inside the app</h2>
         <p>The launch screen, the status card Android keeps for a node running in the background, then Node, Sync,
           Explore and Settings. The Node screen is a device capture from v1.0.3, synced to the tip at block 977,997
@@ -339,7 +414,7 @@
   <section class="sec" id="install">
     <div class="wrap">
       <div class="sec-head">
-        <span class="idx">05 / INSTALL</span>
+        <span class="idx">06 / INSTALL</span>
         <h2>Download, check, run</h2>
         <p>One APK, one hash, no account. Build it yourself if you would rather trust your own compiler.</p>
       </div>
@@ -347,7 +422,7 @@
       <div class="two-col">
         <div>
           <ul class="checks steps">
-            <li><b>Download</b> <span class="mono">pocketcore-1.0.3-release-vc25.apk</span> from <a href="https://github.com/CoreJBH/pocketcore/releases/latest" rel="noopener">Releases</a> — v1.0.3, versionCode 25, 8,504,751 bytes.</li>
+            <li><b>Download</b> <span class="mono">pocketcore-v1.1.0-vc26.apk</span> from <a href="https://github.com/CoreJBH/pocketcore/releases/tag/v1.1.0" rel="noopener">Releases</a> — v1.1.0, versionCode 26, 8,511,639 bytes.</li>
             <li><b>Allow “install unknown apps”</b> for the app you open it with, then install. Android 8.0 (API 26) or newer, <span class="mono">arm64-v8a</span>. The build targets API 36 (Android 16).</li>
             <li><b>Open PocketCore and press START NODE.</b> The status card shows the height while the node syncs; “Wi-Fi only” and “Charging only” pause it politely.</li>
             <li><b>Update in place.</b> A newer APK installs over the old one and keeps the chain. Do not uninstall to upgrade — that deletes the node data.</li>
@@ -358,21 +433,21 @@
 
         <div class="verify">
           <div class="verify-head">
-            <h3>SHA-256 · pocketcore-1.0.3-release-vc25.apk</h3>
+            <h3>SHA-256 · pocketcore-v1.1.0-vc26.apk</h3>
             <button class="copy" type="button" data-copy="apk-sha">copy</button>
           </div>
           <p class="mono" style="margin:0">Check this before you install. If the hashes differ, the file is not the build we published.</p>
           <div class="hash">
-            <code id="apk-sha">c66aa4c8e08cafdeebc846f36d3ad40004a9c9b617eb04758e15cb5b9c25c199</code>
+            <code id="apk-sha">4bf7a8916e93fd1573841991f15136927e31c1478458a27451022cad8e49a388</code>
           </div>
-          <pre class="cmd wrap"><span class="p">$</span> sha256sum pocketcore-1.0.3-release-vc25.apk
-c66aa4c8e08cafdeebc846f36d3ad40004a9c9b617eb04758e15cb5b9c25c199</pre>
-          <pre class="cmd"><span class="p">$</span> apksigner verify --print-certs pocketcore-1.0.3-release-vc25.apk
+          <pre class="cmd wrap"><span class="p">$</span> sha256sum pocketcore-v1.1.0-vc26.apk
+4bf7a8916e93fd1573841991f15136927e31c1478458a27451022cad8e49a388</pre>
+          <pre class="cmd"><span class="p">$</span> apksigner verify --print-certs pocketcore-v1.1.0-vc26.apk
 <span class="p">#</span> release certificate SHA-256 92:86:76:E8…13:E3:9A
 <span class="p">#</span> signed with the unified Release key</pre>
           <p class="mono" style="margin:16px 0 0">Every claim above is recorded in the
             <a href="https://github.com/CoreJBH/pocketcore/blob/main/docs/BUILD-RECORD.md" rel="noopener">build record</a>,
-            including the bundled daemon's own hash and the 357 unit tests that ran before release.</p>
+            including the bundled daemon's own hash and the 393 unit tests that ran before release.</p>
         </div>
       </div>
 
@@ -412,7 +487,7 @@ c66aa4c8e08cafdeebc846f36d3ad40004a9c9b617eb04758e15cb5b9c25c199</pre>
   <section class="sec" id="limits">
     <div class="wrap">
       <div class="sec-head">
-        <span class="idx">06 / LIMITS</span>
+        <span class="idx">07 / LIMITS</span>
         <h2>What it does not do</h2>
         <p>A tool that hides its edges cannot be audited.</p>
       </div>
@@ -447,7 +522,7 @@ c66aa4c8e08cafdeebc846f36d3ad40004a9c9b617eb04758e15cb5b9c25c199</pre>
       </nav>
     </div>
     <div class="foot-note">
-      <span>PocketCore v1.0.3 · Bitcoin Core 32.1 · arm64-v8a</span>
+      <span>PocketCore v1.1.0 · Bitcoin Core 32.1 · arm64-v8a</span>
       <span>this page loads nothing from another host · no cookies · no analytics</span>
     </div>
   </div>

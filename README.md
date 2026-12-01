@@ -47,7 +47,7 @@ for ShadowCore and in `index.html` for the rest, and in the list below.
 
 | Project | Version shown | Release link |
 | --- | --- | --- |
-| PocketCore | v1.0.0-vc22 | <https://github.com/CoreJBH/pocketcore/releases/latest> |
+| PocketCore | v1.1.0-vc26 | <https://github.com/CoreJBH/pocketcore/releases/latest> |
 | Hashes | v1.0.2 | <https://github.com/CoreJBH/hashes/releases/latest> |
 | ShadowCore | v1.0.1 | <https://github.com/CoreJBH/shadowcore/releases/tag/v1.0.1> |
 | ZeroWallet | v1.2.3 | <https://github.com/CoreJBH/zerowallet/releases/latest> |
@@ -55,7 +55,7 @@ for ShadowCore and in `index.html` for the rest, and in the list below.
 | NodePulse | v1.2.1 | <https://github.com/CoreJBH/nodepulse/releases/tag/v1.2.1> |
 
 PocketCore's card downloads the APK straight from
-`releases/latest/download/pocketcore-1.0.0-release-vc22.apk`; the Hashes page uses
+`releases/latest/download/pocketcore-v1.1.0-vc26.apk`; the Hashes page uses
 the same shape, `releases/latest/download/hashes-v1.0.2-arm64-release.apk`. ShadowCore's
 two links point at the tag instead, `releases/download/v1.0.1/shadowcore-v1.0.1-arm64-release.apk`,
 because the page publishes the SHA-256 of that exact file. TransAct's card points at the
@@ -132,8 +132,11 @@ The repository is the site: commit to `main` and GitHub Pages publishes it
 
 ## Facts that must stay in sync with the release
 
-- APK version `v1.0.0-vc22` (versionCode 22), size 8,472,003 bytes
-- SHA-256 `6715e22752446206095bb5daf7f2bddf375eea7e891bd46c67417753ef64f373`
+- APK version `v1.1.0-vc26` (versionCode 26), size 8,511,639 bytes
+- SHA-256 `4bf7a8916e93fd1573841991f15136927e31c1478458a27451022cad8e49a388`
+- the thermal guard's thresholds (40.0 °C duty cycle, 43.0 °C pause, 38.0 °C resume) and the
+  Eco / Balanced / Full profile values are the same on `/`, `/pocketcore/` and
+  `README.md` of the app repository; the guard is on by default and Balanced is the default profile
 - daemon Bitcoin Core 32.1, `arm64-v8a`, Android 8.0+ (API 26), built against API 36 (Android 16)
 - source: <https://github.com/CoreJBH/pocketcore>
 - Hashes `v1.0.2` (versionCode 3), `hashes-v1.0.2-arm64-release.apk`, 2,677,695 bytes,
