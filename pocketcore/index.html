@@ -56,7 +56,7 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <div class="badge-row">
-          <span class="badge live">v1.3.1 released</span>
+          <span class="badge live">v1.3.2 released</span>
           <span class="badge">Bitcoin Core 32.1</span>
           <span class="badge">arm64-v8a</span>
           <span class="badge">Android 8.0+</span>
@@ -68,11 +68,14 @@
         <p class="lead" style="margin-top:20px">A real Bitcoin Core full node in your pocket. Not a wallet, not a light
           client, not a server you have to trust — your phone downloads the chain and checks it block by block with
           Bitcoin Core's own code. Since v1.3.0 it also serves that chain to a wallet on the same phone — over a local
-          Electrum server, or the Esplora HTTP API the lightning stack in ZeroWallet syncs from.</p>
+          Electrum server, or the Esplora HTTP API the lightning stack in ZeroWallet syncs from. Since v1.3.2 that
+          service is shut to everything but the phone's own apps — a page in the browser cannot read the Esplora port,
+          the saved wallet index is sealed in the Android Keystore, one connection's queue is bounded, and the screen
+          stays out of the recent-apps thumbnail by default.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/CoreJBH/pocketcore/releases/latest/download/pocketcore-v1.3.1-vc29.apk" rel="noopener">
+          <a class="btn btn-primary" href="https://github.com/CoreJBH/pocketcore/releases/latest/download/pocketcore-v1.3.2-vc30.apk" rel="noopener">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
-            Download APK · v1.3.1
+            Download APK · v1.3.2
           </a>
           <a class="btn btn-ghost" href="#install">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8 13 3.6v4.1c0 3-2 5.4-5 6.5-3-1.1-5-3.5-5-6.5V3.6L8 1.8Z"/><path d="m5.9 7.9 1.5 1.5 2.9-3"/></svg>
@@ -281,6 +284,33 @@
             missing, not given a wrong answer.</p>
           <span class="where">the same sentence in the product and in the protocol reply</span>
         </article>
+
+        <article class="spec reveal">
+          <p class="sym">Store · AES-256-GCM · Keystore</p>
+          <h3>The saved index is sealed, and no longer a backup</h3>
+          <p>The index the server builds — the wallet's scripthashes, its unspent outputs with their amounts, the
+            transactions it references and the block hashes it followed — used to sit in the clear at
+            <code>files/electrum/index-&lt;network&gt;.json</code>, under a name that says what it is. Since v1.3.2 it
+            is sealed with AES-256-GCM under its own Android Keystore entry, in an envelope that begins
+            <code>PCIX1:</code> so a sealed file and a plaintext one are never confused. A plaintext index from an
+            earlier build is read once and re-sealed in place; a Keystore that cannot seal anything right now writes
+            nothing at all, so the file is never put on disk in the clear. The directory is also excluded from cloud
+            backup and from device-to-device transfer.</p>
+          <span class="where">ElectrumIndexStore · KeystoreIndexSealer · data_extraction_rules.xml</span>
+        </article>
+
+        <article class="spec reveal">
+          <p class="sym">Queue · 64 per connection</p>
+          <h3>One socket cannot grow the queue without a bound</h3>
+          <p>A client that wrote faster than the node answered used to leave one suspended coroutine per line between
+            its socket and the 16 in-flight cap. Since v1.3.2 each connection takes a slot from a
+            <code>Semaphore(64)</code> before a line is dispatched, and a line past the 64th is answered at once with
+            an error instead of being queued; the slot comes back when that line has been answered. 64 connections at
+            64 each is the whole ceiling — 4,096 coroutines — and a live test drives a real socket with 65 pipelined
+            requests against a backend held on a latch: the 65th is refused while the node is busy, and all 64 are
+            answered when it lets go.</p>
+          <span class="where">ElectrumServer.MAX_QUEUED_PER_CONNECTION · ElectrumServerTest</span>
+        </article>
       </div>
     </div>
   </section>
@@ -357,6 +387,20 @@
             clients above do not ask for them — and a plain-text list at <code>/</code> names every route the server does
             answer.</p>
           <span class="where">EsploraRouter.PRUNED_NOTE · the same sentence on the card</span>
+        </article>
+
+        <article class="spec reveal">
+          <p class="sym">Gate · Host · Origin</p>
+          <h3>A web page is not a client</h3>
+          <p><code>127.0.0.1</code> is reachable from every app and every page in the phone's browser, so the port being
+            loopback was not enough. A page on a domain that resolves to 127.0.0.1 — DNS rebinding — could fetch
+            <code>http://&lt;its own name&gt;:3000/…</code> and read the answer, and a page could post to
+            <code>http://127.0.0.1:3000/tx</code> and have it broadcast. Since v1.3.2 the server refuses with a 403,
+            and says why, any request whose <code>Host</code> is missing or is not <code>127.0.0.1</code>,
+            <code>localhost</code> or <code>[::1]</code>, and any request that carries an <code>Origin</code> which is
+            not loopback — <code>Origin: null</code> included. A wallet sends neither a foreign Host nor an Origin, so
+            nothing the client above does is turned away; the gate runs in the reader and again in the router.</p>
+          <span class="where">EsploraAccess · EsploraRouter.handle · EsploraHttpTest</span>
         </article>
       </div>
     </div>
@@ -510,8 +554,13 @@
         <p>The launch screen, the status card Android keeps for a node running in the background, then Node, Sync,
           Explore and Settings. The Node screen is a device capture from v1.0.3, synced to the tip at block 977,997
           with the LIVE NODE PULSE card running; the other tabs are unchanged since v1.0.0, and the SETTINGS capture
-          predates the Electrum card added in v1.2.0 and the Esplora card added in v1.3.0. Every figure on the app
-          screens is an RPC answer from the phone's own node.</p>
+          predates the Electrum card added in v1.2.0, the Esplora card added in v1.3.0 and the Privacy switch added in
+          v1.3.2. Every figure on the app screens is an RPC answer from the phone's own node.</p>
+        <p>Since v1.3.2 the window carries <span class="mono">FLAG_SECURE</span> from the very first frame: a screenshot
+          or a screen recording of the app comes out black, and the picture Android keeps in the recent-apps thumbnail no
+          longer holds the descriptor, the balance or the peer list — a picture that outlives the app on disk.
+          SETTINGS carries a <b>Hide screens from recent apps</b> switch under Privacy that applies in place, with no
+          restart; the default is on, so a phone whose owner never opens SETTINGS is already protected.</p>
       </div>
       <div class="shots" style="margin-bottom:26px">
         <figure class="shot reveal shot-demo" style="grid-column:1/-1;justify-self:center">
@@ -577,7 +626,7 @@
       <div class="two-col">
         <div>
           <ul class="checks steps">
-            <li><b>Download</b> <span class="mono">pocketcore-v1.3.1-vc29.apk</span> from <a href="https://github.com/CoreJBH/pocketcore/releases/tag/v1.3.1" rel="noopener">Releases</a> — v1.3.1, versionCode 29, 8,604,243 bytes.</li>
+            <li><b>Download</b> <span class="mono">pocketcore-v1.3.2-vc30.apk</span> from <a href="https://github.com/CoreJBH/pocketcore/releases/tag/v1.3.2" rel="noopener">Releases</a> — v1.3.2, versionCode 30, 8,607,639 bytes.</li>
             <li><b>Allow “install unknown apps”</b> for the app you open it with, then install. Android 8.0 (API 26) or newer, <span class="mono">arm64-v8a</span>. The build targets API 36 (Android 16).</li>
             <li><b>Open PocketCore and press START NODE.</b> The status card shows the height while the node syncs; “Wi-Fi only” and “Charging only” pause it politely.</li>
             <li><b>Optional: serve the wallet next to it.</b> In SETTINGS turn on <b>Electrum server</b>, copy the
@@ -595,22 +644,22 @@
 
         <div class="verify">
           <div class="verify-head">
-            <h3>SHA-256 · pocketcore-v1.3.1-vc29.apk</h3>
+            <h3>SHA-256 · pocketcore-v1.3.2-vc30.apk</h3>
             <button class="copy" type="button" data-copy="apk-sha">copy</button>
           </div>
           <p class="mono" style="margin:0">Check this before you install. If the hashes differ, the file is not the build we published.</p>
           <div class="hash">
-            <code id="apk-sha">ad932d7ea532e0af4b30e36b0542e8abba0f4780b6c921fd39eaea0832aa8948</code>
+            <code id="apk-sha">84dff280f284eb0640665762d474aae1b9710e78b9610c256ecf185704f56994</code>
           </div>
-          <pre class="cmd wrap"><span class="p">$</span> sha256sum pocketcore-v1.3.1-vc29.apk
-ad932d7ea532e0af4b30e36b0542e8abba0f4780b6c921fd39eaea0832aa8948</pre>
-          <pre class="cmd"><span class="p">$</span> apksigner verify --print-certs pocketcore-v1.3.1-vc29.apk
+          <pre class="cmd wrap"><span class="p">$</span> sha256sum pocketcore-v1.3.2-vc30.apk
+84dff280f284eb0640665762d474aae1b9710e78b9610c256ecf185704f56994</pre>
+          <pre class="cmd"><span class="p">$</span> apksigner verify --print-certs pocketcore-v1.3.2-vc30.apk
 <span class="p">#</span> release certificate SHA-256 92:86:76:E8…13:E3:9A
 <span class="p">#</span> signed with the unified Release key</pre>
           <p class="mono" style="margin:16px 0 0">Every claim above is recorded in the
             <a href="https://github.com/CoreJBH/pocketcore/blob/main/docs/BUILD-RECORD.md" rel="noopener">build record</a>,
-            including the bundled daemon's own hash and the 584 unit tests that ran before release, plus 7 live
-            against a real Bitcoin Core 29.0.0 on regtest (4 Esplora, 3 Electrum) — 591 in all.</p>
+            including the bundled daemon's own hash and the 611 unit tests that ran before release, plus 7 live
+            against a real Bitcoin Core 29.0.0 on regtest (4 Esplora, 3 Electrum) — 618 in all.</p>
         </div>
       </div>
 
@@ -632,7 +681,7 @@ ad932d7ea532e0af4b30e36b0542e8abba0f4780b6c921fd39eaea0832aa8948</pre>
           <p>The Play bundle carries the same identity, <span class="mono">com.corejbh.pocketcore</span>, and the same
             release key, so a Play install and the APK above are one app that updates in place — not two apps sharing
             a screen name. The <span class="mono">alpha</span> track still runs versionCode 22 in its 14-day private
-            test, seven versionCodes behind this APK; it catches up when the next bundle is uploaded.</p>
+            test, eight versionCodes behind this APK; it catches up when the next bundle is uploaded.</p>
         </div>
         <div class="card">
           <p class="kicker">F-Droid</p>
@@ -659,7 +708,7 @@ ad932d7ea532e0af4b30e36b0542e8abba0f4780b6c921fd39eaea0832aa8948</pre>
         <div class="limit"><h3>Release-signed, not reproducible</h3><p>The APK is signed with the release key, but it is not byte-for-byte reproducible — a build timestamp and the signing block differ. Rebuild it if you need a binary you fully trust.</p></div>
         <div class="limit"><h3>ARM64 only</h3><p>Built for <span class="mono">arm64-v8a</span> phones. x86 and 32-bit ARM devices are not supported.</p></div>
         <div class="limit"><h3>Not a wallet</h3><p><span class="mono">ENABLE_WALLET=OFF</span>. PocketCore never creates, stores or accepts private keys, seed phrases or WIF strings.</p></div>
-        <div class="limit"><h3>The wallet servers are open on the phone</h3><p>Loopback only, but unauthenticated, as an Electrum and an Esplora server are: any app on the phone can ask whether a scripthash it already guessed is watched and read that balance. Neither index can be enumerated, so the exposure is a yes/no about an address somebody already had.</p></div>
+        <div class="limit"><h3>The wallet servers are open on the phone</h3><p>Loopback only, but unauthenticated, as an Electrum and an Esplora server are: any app on the phone can ask whether a scripthash it already guessed is watched and read that balance. Neither index can be enumerated, so the exposure is a yes/no about an address somebody already had. Since v1.3.2 the Esplora port also refuses a request whose <span class="mono">Host</span> or <span class="mono">Origin</span> is not loopback, so a page in the phone's browser cannot read it — a native app on the phone still can.</p></div>
         <div class="limit"><h3>Pruned lookups</h3><p>On a pruned node, old block bodies are gone. Those lookups show the verified header, not the full block.</p></div>
         <div class="limit"><h3>Sync takes time</h3><p>Full validation from genesis takes days on a phone. The first launch and the real chain download happen on a device, not in a test rig.</p></div>
       </div>
@@ -686,7 +735,7 @@ ad932d7ea532e0af4b30e36b0542e8abba0f4780b6c921fd39eaea0832aa8948</pre>
       </nav>
     </div>
     <div class="foot-note">
-      <span>PocketCore v1.3.1 · Bitcoin Core 32.1 · arm64-v8a</span>
+      <span>PocketCore v1.3.2 · Bitcoin Core 32.1 · arm64-v8a</span>
       <span>this page loads nothing from another host · no cookies · no analytics</span>
     </div>
   </div>

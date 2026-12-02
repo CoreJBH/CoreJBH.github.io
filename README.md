@@ -47,7 +47,7 @@ for ShadowCore and in `index.html` for the rest, and in the list below.
 
 | Project | Version shown | Release link |
 | --- | --- | --- |
-| PocketCore | v1.3.1-vc29 | <https://github.com/CoreJBH/pocketcore/releases/latest> |
+| PocketCore | v1.3.2-vc30 | <https://github.com/CoreJBH/pocketcore/releases/latest> |
 | Hashes | v1.0.2 | <https://github.com/CoreJBH/hashes/releases/latest> |
 | ShadowCore | v1.0.1 | <https://github.com/CoreJBH/shadowcore/releases/tag/v1.0.1> |
 | ZeroWallet | v1.2.3 | <https://github.com/CoreJBH/zerowallet/releases/latest> |
@@ -55,7 +55,7 @@ for ShadowCore and in `index.html` for the rest, and in the list below.
 | NodePulse | v1.2.1 | <https://github.com/CoreJBH/nodepulse/releases/tag/v1.2.1> |
 
 PocketCore's card downloads the APK straight from
-`releases/latest/download/pocketcore-v1.3.1-vc29.apk`; the Hashes page uses
+`releases/latest/download/pocketcore-v1.3.2-vc30.apk`; the Hashes page uses
 the same shape, `releases/latest/download/hashes-v1.0.2-arm64-release.apk`. ShadowCore's
 two links point at the tag instead, `releases/download/v1.0.1/shadowcore-v1.0.1-arm64-release.apk`,
 because the page publishes the SHA-256 of that exact file. TransAct's card points at the
@@ -132,8 +132,8 @@ The repository is the site: commit to `main` and GitHub Pages publishes it
 
 ## Facts that must stay in sync with the release
 
-- APK version `v1.3.1-vc29` (versionCode 29), size 8,604,243 bytes
-- SHA-256 `ad932d7ea532e0af4b30e36b0542e8abba0f4780b6c921fd39eaea0832aa8948`
+- APK version `v1.3.2-vc30` (versionCode 30), size 8,607,639 bytes
+- SHA-256 `84dff280f284eb0640665762d474aae1b9710e78b9610c256ecf185704f56994`
 - the local Electrum server binds `127.0.0.1:50001` (next free port up to `50010`), loopback
   only and off by default; the pruned-node sentence `Pruned node: shows current UTXO balance &
   new activity; pre-snapshot history unavailable` is the same on `/`, `/pocketcore/` and the
@@ -141,7 +141,13 @@ The repository is the site: commit to `main` and GitHub Pages publishes it
 - the local Esplora server binds `http://127.0.0.1:3000` (next free port up to `3010`), loopback
   only and off by default; it answers from the same wallet session the Electrum server scans and
   serves it as Esplora's JSON API, described on `/` and `/pocketcore/` the same way
-- the Play `alpha` track still runs versionCode 22, seven versionCodes behind this APK
+- the Play `alpha` track still runs versionCode 22, eight versionCodes behind this APK
+- the v1.3.2 privacy gates: the Esplora listener refuses a request whose `Host` is not `127.0.0.1`,
+  `localhost` or `[::1]`, or that carries a non-loopback `Origin` (`Origin: null` included); the
+  saved Electrum index is sealed with AES-256-GCM under the Keystore (`PCIX1:` envelope) and
+  excluded from cloud backup and device transfer; an Electrum connection queues at most 64
+  requests; `FLAG_SECURE` is on by default with a `Hide screens from recent apps` switch under
+  SETTINGS → Privacy — described the same way on `/` and `/pocketcore/`
 - the thermal guard's thresholds (40.0 °C duty cycle, 43.0 °C pause, 38.0 °C resume) and the
   Eco / Balanced / Full profile values are the same on `/`, `/pocketcore/` and
   `README.md` of the app repository; the guard is on by default and Balanced is the default profile
