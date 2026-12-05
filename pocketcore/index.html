@@ -149,44 +149,38 @@
         <article class="spec reveal">
           <p class="sym">Backdrop · one aura</p>
           <h3>One room for the four tabs</h3>
-          <p>The window has a single backdrop: deep space under one soft cyan aura falling from the top edge, drawn
-            once behind the content, so every tab sits in the same room. Three levels of surface stay apart — card,
-            inset, and the one hero card a tab may carry — and accent cyan appears only on a hero border, a focused
-            field, or the button or segment that is active.</p>
+          <p>The window has one backdrop — deep space under a soft cyan aura falling from the top edge, drawn once
+            behind the content — and accent cyan appears only on a hero border, a focused field, or the button that is
+            active.</p>
           <span class="where">Design.kt · AuraBackdrop · drawn once behind every tab</span>
         </article>
 
         <article class="spec reveal">
           <p class="sym">NODE · block height · chain track</p>
           <h3>The NODE hero is a stage</h3>
-          <p>The block height sits at 34 sp over a gradient progress bar, and under it a four-tile chain track: each
-            tile carries the whole height of the block it stands for, joined to the next by a short dash, the newest one
-            quiet navy with a single cyan outline, and a new block slides the row left by exactly one tile and one dash,
-            so three of the four numbers on screen are the ones that were there a moment ago. A telemetry strip below
-            is one row of a dot and its reading — the phone's temperature, <b>ELECTRUM :50001</b> and
-            <b>ESPLORA :3000</b> — and the dot is lit while that loopback server is listening.</p>
+          <p>The block height sits at 34 sp over a gradient bar, and under it a four-tile chain track slides one tile
+            and one dash per block, the newest ringed in cyan, so three of the four numbers stay where they were. The
+            strip below reads the phone's temperature, <b>ELECTRUM :50001</b> and <b>ESPLORA :3000</b>, each with a dot
+            that lights while that server listens.</p>
           <span class="where">NodeScreen.kt · BlockTrack · one tile per block, slid by one tile and one dash</span>
         </article>
 
         <article class="spec reveal">
           <p class="sym">SYNC · EXPLORE · their own heroes</p>
           <h3>Two tabs open on a chain state</h3>
-          <p>SYNC opens on a chain-states hero whose sweep of light plays once for 1.15 seconds when the tab opens and
-            then rests — re-entering the tab plays it again — with a pulsing state dot, and the AssumeUTXO snapshot is a
-            row with a <b>DAT</b> badge and its own remove control.
-            EXPLORE opens on a chain status hero — height, difficulty, chain size, validated blocks and the best block
-            with the ends of its hash lit — with <b>GO</b> buttons inside the lookup fields and quick jumps to genesis,
-            block 840,000 and the latest block.</p>
+          <p>SYNC opens on a chain-states hero whose sweep of light plays once when the tab opens, with the AssumeUTXO
+            snapshot as a row that carries its own remove control. EXPLORE opens on chain status — height, difficulty,
+            chain size and the best block — with the lookup fields in place and quick jumps to genesis, block 840,000 and
+            the latest block.</p>
           <span class="where">SyncScreen.kt · ExploreScreen.kt · the same RPC answers, redrawn</span>
         </article>
 
         <article class="spec reveal">
           <p class="sym">SETTINGS · START and STOP</p>
           <h3>One gradient each, and only the action that applies</h3>
-          <p>SETTINGS gives the network and sync-profile segments one deep blue-to-teal gradient with a near-white
-            label, headlines the saved descriptor, and groups the two loopback wallet servers under their own heading.
-            On the NODE tab only the action that applies is a button at all, quiet navy with one cyan outline, so the
-            brightest thing on the tab is the block height rather than START or STOP.</p>
+          <p>SETTINGS holds the network, the sync profile, the saved descriptor and the two loopback wallet servers,
+            each filled surface in one deep blue-to-teal gradient; on the NODE tab the only button is the action that
+            applies, quiet navy with one cyan outline.</p>
           <span class="where">SettingsScreen.kt · network, sync profile and the two wallet servers</span>
         </article>
       </div>
