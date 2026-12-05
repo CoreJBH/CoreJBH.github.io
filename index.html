@@ -106,34 +106,14 @@
             </div>
           </div>
           <p style="color:var(--ink-dim);margin:0">An unmodified <code class="mono" style="color:#9ddcff">bitcoind</code> — Bitcoin Core 32.1,
-            cross-compiled for <span class="mono" style="color:#9ddcff">aarch64-linux-android</span> — runs as a child process of a
-            foreground service on your phone and is driven over loopback JSON-RPC. Every block on screen has had
-            its proof of work, Merkle root, scripts and ECDSA/Schnorr signatures checked by Core's own code on
-            your own CPU. Nothing is re-implemented in Kotlin. Nothing is delegated to a server.</p>
-          <p style="color:var(--ink-dim);margin:16px 0 0">Since v1.1.0 it also protects the phone it runs on: a thermal guard
-            duty cycles the network from 40 °C and pauses it from 43 °C until the phone cools to 38 °C, and an
-            Eco / Balanced / Full sync profile decides how many verification threads, how much cache, peers and
-            mempool the daemon may take.</p>
-          <p style="color:var(--ink-dim);margin:16px 0 0">Since v1.2.0 the wallet already on the phone can use that chain:
-            a local Electrum server on <span class="mono" style="color:#9ddcff">127.0.0.1:50001</span> answers BlueWallet,
-            Sparrow or Nunchuk about wallets you register as a public descriptor — the balance is one UTXO walk by this
-            node, not a number from an outside server.</p>
-          <p style="color:var(--ink-dim);margin:16px 0 0">Since v1.3.0 there is a second way to serve it: an Esplora HTTP
-            server on <span class="mono" style="color:#9ddcff">127.0.0.1:3000</span> answers <span class="mono">ldk-node</span>,
-            the chain source behind ZeroWallet, with block status, history paged by the cursor its client sends, an output's
-            spend and the BIP-37 MerkleBlock proof its channel sync reads — all from the same UTXO walk.</p>
-          <p style="color:var(--ink-dim);margin:16px 0 0">Since v1.3.2 both local servers are shut to everything outside the
-            phone: the Esplora port refuses a request whose <span class="mono">Host</span> or
-            <span class="mono">Origin</span> is not loopback, so a web page can no longer read it, the saved wallet index
-            is sealed with AES-256-GCM under the Android Keystore and kept out of cloud backups and device transfer, one
-            Electrum connection can queue at most 64 requests, and the screen stays out of the recent-apps thumbnail by
-            default — a Privacy switch in SETTINGS turns that last one off.</p>
-          <p style="color:var(--ink-dim);margin:16px 0 0">Since v1.4.1 the app is one room across its four tabs: a single
-            backdrop under one cyan aura, a hero card on each tab, the block height over a four-tile chain track joined
-            by short dashes that slides one tile per block, the live pulse card drawn as open water across the bytes the
-            node actually moved, and each peer's country flag painted from the app's own three blues with the country
-            name beside the address. Nothing it verifies changed in that release — the daemon, the ports, the guard, the
-            profiles and both wallet servers are the code of v1.3.2.</p>
+            cross-compiled for <span class="mono" style="color:#9ddcff">aarch64-linux-android</span> — runs as a child process
+            on your phone, and every block is checked by Core's own code on your own CPU: nothing is re-implemented in
+            Kotlin, nothing is delegated to a server.</p>
+          <p style="color:var(--ink-dim);margin:16px 0 0">It serves that chain to a wallet on the same phone — an Electrum
+            server on <span class="mono" style="color:#9ddcff">127.0.0.1:50001</span> or an Esplora API on
+            <span class="mono" style="color:#9ddcff">:3000</span>, both loopback only and off until you turn them on.</p>
+          <p style="color:var(--ink-dim);margin:16px 0 0">A thermal guard and Eco / Balanced / Full sync profiles keep the
+            phone usable while it validates.</p>
 
           <div class="actions">
             <a class="btn btn-primary" href="pocketcore/">

@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="CoreJBH">
 <meta property="og:type" content="website">
 <meta property="og:title" content="PocketCore — Bitcoin Core 32.1 full node for Android">
-<meta property="og:description" content="Every block checked by SHA-256d and libsecp256k1 on your own phone, a local Electrum and Esplora server so the wallet on the same phone spends that chain, and since v1.4.1 one room across the four tabs — a hero card each, a four-tile chain track joined by short dashes, and the live pulse drawn as open water. No wallet, no accounts, no servers, no fake node.">
+<meta property="og:description" content="Every block checked by SHA-256d and libsecp256k1 on your own phone, a local Electrum and Esplora server so the wallet on the same phone spends that chain, and a thermal guard that keeps the phone usable while it syncs. No wallet, no accounts, no servers, no fake node.">
 <meta property="og:url" content="https://corejbh.github.io/pocketcore/">
 <meta property="og:image" content="https://corejbh.github.io/assets/img/og-pocketcore.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -66,16 +66,11 @@
           <img class="app-icon" src="../assets/img/tesseract-512.png?v=2026-11-22f" width="76" height="76" alt="PocketCore app icon: a cyan tesseract" decoding="async">
           <h1 class="wordmark">PocketCore</h1>
         </div>
-        <p class="lead" style="margin-top:20px">A real Bitcoin Core full node in your pocket. Not a wallet, not a light
-          client, not a server you have to trust — your phone downloads the chain and checks it block by block with
-          Bitcoin Core's own code. Since v1.3.0 it also serves that chain to a wallet on the same phone — over a local
-          Electrum server, or the Esplora HTTP API the lightning stack in ZeroWallet syncs from. Since v1.3.2 that
-          service is shut to everything but the phone's own apps — a page in the browser cannot read the Esplora port,
-          the saved wallet index is sealed in the Android Keystore, one connection's queue is bounded, and the screen
-          stays out of the recent-apps thumbnail by default. Version 1.4.1 changes none of that and redraws the four tabs
-          instead: one backdrop, a hero card on each, the block height over a four-tile chain track joined by short
-          dashes, the live pulse drawn as open water across the whole card, and every peer's country flag painted from
-          the app's own three blues with the country beside the address.</p>
+        <p class="lead" style="margin-top:20px">A real Bitcoin Core full node in your pocket: not a wallet, not a light
+          client, not a server you have to trust — your phone downloads the chain and checks every block with Bitcoin
+          Core's own code. It serves that chain to a wallet on the same phone over a loopback Electrum server or the
+          Esplora API behind ZeroWallet, keeps both ports shut to the phone's browser, and keeps the phone usable while
+          it validates with a thermal guard and three sync profiles.</p>
         <div class="actions">
           <a class="btn btn-primary" href="https://github.com/CoreJBH/pocketcore/releases/latest/download/pocketcore-v1.4.1-vc32.apk" rel="noopener">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
@@ -111,48 +106,42 @@
   <section class="sec" id="design">
     <div class="wrap">
       <div class="sec-head">
-        <span class="idx">01 / DESIGN PASS</span>
-        <h2>The same node, in a new room</h2>
-        <p>Version 1.4.1 is a presentation pass and nothing else: every controller, RPC call, threshold and setting is
-          the code that shipped in versionCode 31. The room the four tabs share — one backdrop, a hero card on each,
-          accent cyan spent only where it means something — was drawn in 1.4.0; 1.4.1 finishes that drawing. The newest
-          block tile and the active START / STOP go quiet navy with one cyan outline instead of a wall of gradient, every
-          other filled surface moves to a deep blue-to-teal gradient with a near-white label, the peer list gets its
-          flags painted on a canvas, the pulse becomes open water across the card, and the SYNC hero's sweep plays once
-          instead of every 4.6 seconds.</p>
-        <p>The pictures below are the v1.4.1 layouts drawn from the design the release was built from, not device
-          captures: the type is the drawing server's font where the app uses Android's own, and every figure in them is
-          an example. Two device captures that this release did not change are <a href="#screens">further down</a>.</p>
+        <span class="idx">01 / DESIGN</span>
+        <h2>Four tabs, one room</h2>
+        <p>Every tab sits in the same room: one backdrop under a single cyan aura, a hero card at the top, and accent
+          cyan spent only where it means something — a hero border, a focused field, the segment that is active.</p>
+        <p>The four pictures below are device captures of v1.4.1 on a phone; the addresses, temperatures and hashes in
+          them are example values.</p>
       </div>
 
       <div class="shots two" style="margin-bottom:34px">
         <figure class="shot reveal">
           <picture>
-            <source srcset="../assets/img/pc-v14-node.webp" type="image/webp">
-            <img src="../assets/img/pc-v14-node.png" width="380" height="820" alt="The NODE tab of the v1.4.1 layout: block height 978,838 over a gradient bar, four tiles carrying 978,835 to 978,838 joined by short dashes with the newest ringed in cyan, a telemetry strip reading 35.5 °C, ELECTRUM :50001 and ESPLORA :3000, the LIVE NODE PULSE card where the measured bytes are drawn as open water, four debug.log lines with peer addresses, and the peer list below with flags drawn in the app's three blues and country names" loading="lazy" decoding="async">
+            <source srcset="../assets/img/pocketcore-v141-node.webp" type="image/webp">
+            <img src="../assets/img/pocketcore-v141-node.jpg" width="620" height="1379" alt="The NODE tab: block height 978,856 over a gradient bar, four tiles carrying 978,853 to 978,856 joined by short dashes with the newest ringed in cyan, a telemetry strip reading the phone's temperature, ELECTRUM :50001 and ESPLORA :3000, the LIVE NODE PULSE card with the measured bytes drawn as open water, and four debug.log lines above the PEERS list" loading="lazy" decoding="async">
           </picture>
-          <figcaption>Node · LIVE NODE PULSE as open water · v1.4.1 layout · design render</figcaption>
+          <figcaption>NODE · block track and live pulse · device capture</figcaption>
         </figure>
         <figure class="shot reveal">
           <picture>
-            <source srcset="../assets/img/pc-v14-sync.webp" type="image/webp">
-            <img src="../assets/img/pc-v14-sync.png" width="380" height="820" alt="SYNC tab of the v1.4.1 layout: a chain-states hero reading FULLY VERIFIED with the validated chainstate at 100.00% against 978,837 of 978,837 blocks, an AssumeUTXO row for mainnet-965000.dat with a DAT badge and its own remove control, CHOOSE DAT and LOAD SNAPSHOT buttons, and an EXPORT SNAPSHOT card" loading="lazy" decoding="async">
+            <source srcset="../assets/img/pocketcore-v141-peers.webp" type="image/webp">
+            <img src="../assets/img/pocketcore-v141-peers.jpg" width="620" height="1176" alt="The peer list under the NODE tab: eight peers with country flags drawn in the app's three blues, each row carrying its address and port, country and client version, up and down rates and measured round trip" loading="lazy" decoding="async">
           </picture>
-          <figcaption>SYNC · v1.4.1 layout · design render</figcaption>
+          <figcaption>PEERS · the list under the NODE tab · device capture</figcaption>
         </figure>
         <figure class="shot reveal">
           <picture>
-            <source srcset="../assets/img/pc-v14-explore.webp" type="image/webp">
-            <img src="../assets/img/pc-v14-explore.png" width="380" height="820" alt="EXPLORE tab of the v1.4.1 layout: a chain status hero at block 978,837 with a PRUNED badge beside it, difficulty 145.09 T and the best block's hash ends lit, a VIEW LATEST BLOCK button, block and transaction lookup fields with GO buttons inside them, and quick jumps to genesis, block 840,000 and the latest block" loading="lazy" decoding="async">
+            <source srcset="../assets/img/pocketcore-v141-sync.webp" type="image/webp">
+            <img src="../assets/img/pocketcore-v141-sync.jpg" width="620" height="1379" alt="The SYNC tab: a chain-states hero reading a validated chainstate at 100.00% over 978,856 blocks, an AssumeUTXO snapshot row for mainnet-965000-utxos.dat with a DAT badge and its own remove control, CHOOSE .DAT and LOAD SNAPSHOT, and an EXPORT THIS NODE'S SNAPSHOT card" loading="lazy" decoding="async">
           </picture>
-          <figcaption>EXPLORE · v1.4.1 layout · design render</figcaption>
+          <figcaption>SYNC · chain states and AssumeUTXO · device capture</figcaption>
         </figure>
         <figure class="shot reveal">
           <picture>
-            <source srcset="../assets/img/pc-v14-settings.webp" type="image/webp">
-            <img src="../assets/img/pc-v14-settings.png" width="380" height="820" alt="SETTINGS tab of the v1.4.1 layout: NETWORK and SYNC PROFILE as deep blue-to-teal segments, the watch-only descriptor headlined with an ADD WATCH-ONLY button, and the two loopback wallet servers — Electrum server at 50001 and Esplora HTTP at 3000 — under their own heading with their switches" loading="lazy" decoding="async">
+            <source srcset="../assets/img/pocketcore-v141-explore.webp" type="image/webp">
+            <img src="../assets/img/pocketcore-v141-explore.jpg" width="620" height="1379" alt="The EXPLORE tab: a chain status hero at block 978,856 with a PRUNED badge, difficulty, chain size and validated blocks, the best block's hash, a VIEW LATEST BLOCK button, and block and transaction lookup fields with quick jumps to genesis, block 840,000 and the latest block" loading="lazy" decoding="async">
           </picture>
-          <figcaption>SETTINGS · v1.4.1 layout · design render</figcaption>
+          <figcaption>EXPLORE · block and transaction lookup · device capture</figcaption>
         </figure>
       </div>
 
@@ -160,11 +149,10 @@
         <article class="spec reveal">
           <p class="sym">Backdrop · one aura</p>
           <h3>One room for the four tabs</h3>
-          <p>The window has a single backdrop now: deep space under one soft cyan aura falling from the top edge,
-            drawn once behind the content instead of a texture per screen, so switching tabs no longer changes what
-            the room looks like. Three levels of surface stay apart — card, inset, and the one hero card a tab may
-            carry — and the accent cyan is spent only on a hero border, a focused field, or the button or segment that
-            is actually active.</p>
+          <p>The window has a single backdrop: deep space under one soft cyan aura falling from the top edge, drawn
+            once behind the content, so every tab sits in the same room. Three levels of surface stay apart — card,
+            inset, and the one hero card a tab may carry — and accent cyan appears only on a hero border, a focused
+            field, or the button or segment that is active.</p>
           <span class="where">Design.kt · AuraBackdrop · drawn once behind every tab</span>
         </article>
 
@@ -174,11 +162,9 @@
           <p>The block height sits at 34 sp over a gradient progress bar, and under it a four-tile chain track: each
             tile carries the whole height of the block it stands for, joined to the next by a short dash, the newest one
             quiet navy with a single cyan outline, and a new block slides the row left by exactly one tile and one dash,
-            so three of the four numbers on screen are the ones that were there a moment ago. Nothing sits under the
-            tiles any more: the second progress hairline and the CHAIN TIP line that used to restate the percentage above
-            and the order of the tiles are gone. A telemetry strip below is one row of a dot and its reading — the
-            phone's temperature, <b>ELECTRUM :50001</b> and <b>ESPLORA :3000</b> — and the dot is lit while that loopback
-            server is listening.</p>
+            so three of the four numbers on screen are the ones that were there a moment ago. A telemetry strip below
+            is one row of a dot and its reading — the phone's temperature, <b>ELECTRUM :50001</b> and
+            <b>ESPLORA :3000</b> — and the dot is lit while that loopback server is listening.</p>
           <span class="where">NodeScreen.kt · BlockTrack · one tile per block, slid by one tile and one dash</span>
         </article>
 
@@ -186,9 +172,8 @@
           <p class="sym">SYNC · EXPLORE · their own heroes</p>
           <h3>Two tabs open on a chain state</h3>
           <p>SYNC opens on a chain-states hero whose sweep of light plays once for 1.15 seconds when the tab opens and
-            then stops, instead of crossing the card every 4.6 seconds while somebody is reading it — re-entering the tab
-            plays it again — with a pulsing state dot, and the AssumeUTXO snapshot is a row with a <b>DAT</b> badge and
-            its own remove control rather than a full-width button.
+            then rests — re-entering the tab plays it again — with a pulsing state dot, and the AssumeUTXO snapshot is a
+            row with a <b>DAT</b> badge and its own remove control.
             EXPLORE opens on a chain status hero — height, difficulty, chain size, validated blocks and the best block
             with the ends of its hash lit — with <b>GO</b> buttons inside the lookup fields and quick jumps to genesis,
             block 840,000 and the latest block.</p>
@@ -197,14 +182,12 @@
 
         <article class="spec reveal">
           <p class="sym">SETTINGS · START and STOP</p>
-          <h3>One gradient each, and no more weight than it needs</h3>
-          <p>SETTINGS gives the network and sync-profile segments one gradient instead of a white active button — a deep
-            blue-to-teal with a near-white label, the tone every filled surface in the app took in v1.4.1 — headlines the
-            saved descriptor, and groups the two loopback wallet servers under their own heading. On the NODE tab only
-            the action that applies is a button at all, and it is quiet navy with one cyan outline: a filled cyan STOP is
-            the brightest thing on the tab and not the figure the card exists to show. Both remain enabled in exactly the
-            states they were enabled in before.</p>
-          <span class="where">SettingsScreen.kt · behaviour unchanged in this release</span>
+          <h3>One gradient each, and only the action that applies</h3>
+          <p>SETTINGS gives the network and sync-profile segments one deep blue-to-teal gradient with a near-white
+            label, headlines the saved descriptor, and groups the two loopback wallet servers under their own heading.
+            On the NODE tab only the action that applies is a button at all, quiet navy with one cyan outline, so the
+            brightest thing on the tab is the block height rather than START or STOP.</p>
+          <span class="where">SettingsScreen.kt · network, sync profile and the two wallet servers</span>
         </article>
       </div>
     </div>
@@ -258,7 +241,7 @@
           <p class="sym">Transport · BIP324</p>
           <h3>Encrypted v2 P2P</h3>
           <p>BIP324's ElligatorSwift x-only ECDH handshake and a ChaCha20-Poly1305 AEAD session for every peer, on
-            by Core 32.1's default. A passive observer no longer reads every block and transaction you relay; a peer
+            by Core 32.1's default. A passive observer cannot read the blocks and transactions you relay; a peer
             without v2 falls back to the legacy handshake.</p>
           <span class="where">BIP324 · ChaCha20-Poly1305</span>
         </article>
@@ -328,9 +311,9 @@
       <div class="sec-head">
         <span class="idx">04 / ELECTRUM SERVER</span>
         <h2>The wallet on this phone, served by this node</h2>
-        <p>Since v1.2.0 PocketCore can hand the chain it already verified to a wallet app installed beside it —
-          BlueWallet, Sparrow, Nunchuk — through a local Electrum server. The switch sits in SETTINGS and is off until
-          you turn it on; the server never binds anything but <span class="mono">127.0.0.1</span>.</p>
+        <p>PocketCore hands the chain it already verified to a wallet app installed beside it — BlueWallet, Sparrow,
+          Nunchuk — through a local Electrum server. The switch sits in SETTINGS and is off until you turn it on; the
+          server never binds anything but <span class="mono">127.0.0.1</span>.</p>
       </div>
 
       <div class="spec-grid">
@@ -395,23 +378,20 @@
 
         <article class="spec reveal">
           <p class="sym">Store · AES-256-GCM · Keystore</p>
-          <h3>The saved index is sealed, and no longer a backup</h3>
+          <h3>The saved index is sealed, and kept out of backups</h3>
           <p>The index the server builds — the wallet's scripthashes, its unspent outputs with their amounts, the
-            transactions it references and the block hashes it followed — used to sit in the clear at
-            <code>files/electrum/index-&lt;network&gt;.json</code>, under a name that says what it is. Since v1.3.2 it
-            is sealed with AES-256-GCM under its own Android Keystore entry, in an envelope that begins
-            <code>PCIX1:</code> so a sealed file and a plaintext one are never confused. A plaintext index from an
-            earlier build is read once and re-sealed in place; a Keystore that cannot seal anything right now writes
-            nothing at all, so the file is never put on disk in the clear. The directory is also excluded from cloud
-            backup and from device-to-device transfer.</p>
+            transactions it references and the block hashes it followed — is sealed with AES-256-GCM under its own
+            Android Keystore entry, in an envelope that begins <code>PCIX1:</code> so a sealed file and a plaintext one
+            are never confused. A Keystore that cannot seal anything right now writes nothing at all, so the file is
+            never put on disk in the clear. The directory is excluded from cloud backup and from device-to-device
+            transfer.</p>
           <span class="where">ElectrumIndexStore · KeystoreIndexSealer · data_extraction_rules.xml</span>
         </article>
 
         <article class="spec reveal">
           <p class="sym">Queue · 64 per connection</p>
           <h3>One socket cannot grow the queue without a bound</h3>
-          <p>A client that wrote faster than the node answered used to leave one suspended coroutine per line between
-            its socket and the 16 in-flight cap. Since v1.3.2 each connection takes a slot from a
+          <p>A client can write faster than the node answers, so each connection takes a slot from a
             <code>Semaphore(64)</code> before a line is dispatched, and a line past the 64th is answered at once with
             an error instead of being queued; the slot comes back when that line has been answered. 64 connections at
             64 each is the whole ceiling — 4,096 coroutines — and a live test drives a real socket with 65 pipelined
@@ -428,12 +408,12 @@
       <div class="sec-head">
         <span class="idx">05 / ESPLORA SERVER</span>
         <h2>The same wallets, served over HTTP</h2>
-        <p>Since v1.3.0 a second switch in SETTINGS — <b>Esplora server</b> — serves the wallets that speak Esplora's
-          JSON API instead of Electrum's line protocol. The client it was built against is <span class="mono">ldk-node</span>
+        <p>A second switch in SETTINGS — <b>Esplora server</b> — serves the wallets that speak Esplora's JSON API
+          instead of Electrum's line protocol. The client it was built against is <span class="mono">ldk-node</span>
           0.7.0, the chain source behind ZeroWallet: where its <span class="mono">esplora-client</span> 0.12.3 is read by
-          <span class="mono">bdk_esplora</span> 0.22.0 and <span class="mono">lightning-transaction-sync</span> 0.2.0, five
-          of the calls it makes were not routed until this build. It shares the wallet session the Electrum server already
-          runs; both switches are loopback only and off by default.</p>
+          <span class="mono">bdk_esplora</span> 0.22.0 and <span class="mono">lightning-transaction-sync</span> 0.2.0, the
+          five calls it makes are routed here. It shares the wallet session the Electrum server already runs; both
+          switches are loopback only and off by default.</p>
       </div>
 
       <div class="spec-grid">
@@ -501,9 +481,9 @@
           <p class="sym">Gate · Host · Origin</p>
           <h3>A web page is not a client</h3>
           <p><code>127.0.0.1</code> is reachable from every app and every page in the phone's browser, so the port being
-            loopback was not enough. A page on a domain that resolves to 127.0.0.1 — DNS rebinding — could fetch
+            loopback is not enough: a page on a domain that resolves to 127.0.0.1 — DNS rebinding — could fetch
             <code>http://&lt;its own name&gt;:3000/…</code> and read the answer, and a page could post to
-            <code>http://127.0.0.1:3000/tx</code> and have it broadcast. Since v1.3.2 the server refuses with a 403,
+            <code>http://127.0.0.1:3000/tx</code> and have it broadcast. The server refuses with a 403,
             and says why, any request whose <code>Host</code> is missing or is not <code>127.0.0.1</code>,
             <code>localhost</code> or <code>[::1]</code>, and any request that carries an <code>Origin</code> which is
             not loopback — <code>Origin: null</code> included. A wallet sends neither a foreign Host nor an Origin, so
@@ -519,16 +499,10 @@
       <div class="sec-head">
         <span class="idx">06 / LIVE PULSE</span>
         <h2>What the node is doing right now</h2>
-        <p>Since v1.0.1 a card between START / STOP and the peer list reads the daemon while it runs; v1.0.2 draws
-          it at the display's frame rate — the curve slides and every figure eases to its new value instead of
-          taking a step once a second. Every figure on it is an answer from an RPC call or a line bitcoind wrote
-          itself — nothing is animated for its own sake. From v1.0.3 the status card the service keeps is reposted on
-          every state change and restored when the app comes forward, so a card removed from the shade no longer
-          leaves a running node looking unannounced. From v1.1.0 the NODE tab and that card also carry the phone's
-          temperature and what the thermal guard is doing with the network, described below. Since v1.4.0 that card
-          is drawn as a sea instead of a sparkline, and the log lines push in at the top. Since v1.4.1 the sea is open
-          water across the whole card — one curve edge to edge, no baseline, no hard top edge — and it stops moving the
-          moment the node does. The sampling behind it is the same code the card had in versionCode 30.</p>
+        <p>A card between START / STOP and the peer list reads the daemon while it runs: both rates, the log lines
+          bitcoind actually wrote, the phone's temperature and what the thermal guard is doing with the network. Every
+          figure on it is an answer from an RPC call or a line bitcoind wrote itself — nothing is animated for its own
+          sake.</p>
       </div>
 
       <div class="spec-grid">
@@ -544,7 +518,7 @@
         <article class="spec reveal">
           <p class="sym">Sea · a sample a second, open water edge to edge</p>
           <h3>The traffic decides how far and how fast, never where</h3>
-          <p>Each sample is still one second of real traffic, compressed with <code>log1p</code> so a burst does not
+          <p>Each sample is one second of real traffic, compressed with <code>log1p</code> so a burst does not
             flatten the rest of the window and smoothed with an asymmetric envelope — 0.55 up, 0.14 down — then divided
             by the window's own peak into one energy figure from 0 to 1. That figure alone moves the water: one curve
             summed from three sines spans the card edge to edge, breathing 4.5 % while the node runs, rising to about
@@ -560,9 +534,9 @@
           <h3>The four lines Core actually wrote</h3>
           <p>A transaction offered or accepted with the size Core logged for it, <code>getdata</code>, a ping and its
             pong, a new block with its height. Each line carries that peer's measured round trip, and the card keeps
-            six events so a burst does not blink past unread. Since v1.4.0 the log pushes instead of blinking: a new
-            line arrives at the top and the column moves down by one row while the oldest fades out at the bottom, so
-            three of the four lines on screen stay exactly where they were.</p>
+            six events so a burst does not blink past unread. A new line arrives at the top and the column moves down
+            by one row while the oldest fades out at the bottom, so three of the four lines on screen stay exactly where
+            they were.</p>
           <span class="where">PulseLog.kt · an incremental tail of the daemon's own log</span>
         </article>
 
@@ -583,12 +557,11 @@
           <h3>Every peer's own rate</h3>
           <p>Each row of the peer list shows its own down/up rate and a dot that lights while that peer is moving
             bytes — and goes out by itself when the sampler stops, so a stale sample never makes a peer look busy.
-            Since v1.4.1 the flag is painted on a canvas instead of printed as the system's emoji: a 20×14 dp rectangle
-            in the app's three blues, with the shapes that make a country readable at that size — bands, a Nordic cross
-            with its fimbriation, a crescent, a checkered shield, a canton — for 24 countries, and the two letters in cyan
-            on navy for a country it cannot draw, because a made-up flag would be a lie about where a peer is. Two lines
-            a row, the country name beside the address, and the round-trip figure eases between samples instead of being
-            swapped once a second. The country table is bundled inside the APK, so no address is sent to a GeoIP
+            The flag is painted on a canvas: a 20×14 dp rectangle in the app's three blues, with the shapes that make a
+            country readable at that size — bands, a Nordic cross with its fimbriation, a crescent, a checkered shield, a
+            canton — for 24 countries, and the two letters in cyan on navy for a country it cannot draw, because a
+            made-up flag would be a lie about where a peer is. Two lines a row, the country name beside the address, and
+            the round-trip figure eases between samples. The country table is bundled inside the APK, so no address is sent to a GeoIP
             service.</p>
           <span class="where">NodeScreen.kt · Flags.kt · GeoIp.kt table, bundled in the APK</span>
         </article>
@@ -602,9 +575,9 @@
         <span class="idx">07 / HEAT &amp; COST</span>
         <h2>A phone that stays usable while it validates</h2>
         <p>A phone node has no fan, and long block verification — a first sync, or the background validation of an
-          AssumeUTXO snapshot — heats it until Android throttles the CPU itself. Since v1.1.0 PocketCore watches the
-          phone and spends a little sync speed on purpose, and lets you decide how much of the phone the daemon may
-          use. The guard is on by default; the profile defaults to Balanced.</p>
+          AssumeUTXO snapshot — heats it until Android throttles the CPU itself. PocketCore watches the phone and
+          spends a little sync speed on purpose, and lets you decide how much of the phone the daemon may use. The guard
+          is on by default; the profile defaults to Balanced.</p>
       </div>
 
       <div class="spec-grid">
@@ -650,8 +623,7 @@
           <p>Three ceilings, written into <code>bitcoin.conf</code> on every start: <code>par</code> verification
             threads, the <code>dbcache</code>, <code>maxconnections</code> and <code>maxmempool</code>. <b>Eco</b> is
             <code>par=1</code>, 64 MB, 4 peers, 20 MB and <code>blocksonly=1</code> — the coolest to hold.
-            <b>Balanced</b> is <code>par=4</code>, 128 MB, 8 peers, 50 MB: the values earlier builds wrote, now named
-            instead of left to Core's one-thread-per-core auto-detection. <b>Full</b> is <code>par=8</code>, 256 MB,
+            <b>Balanced</b> is <code>par=4</code>, 128 MB, 8 peers, 50 MB. <b>Full</b> is <code>par=8</code>, 256 MB,
             12 peers, 100 MB — the fastest and the most heat.</p>
           <span class="where">SyncProfile.kt · changing it restarts the node, never the chain</span>
         </article>
@@ -673,13 +645,11 @@
       <div class="sec-head">
         <span class="idx">08 / SCREENS</span>
         <h2>Inside the app</h2>
-        <p>The two pictures here are device captures of the parts v1.4.1 did not redraw: the launch screen, and the
-          status card Android keeps for a node running in the background. The four tabs are shown above as design
-          renders of the v1.4.1 layouts, because no device capture of the redrawn tabs exists yet; one will replace
-          them when it does. Every figure the app draws is an RPC answer from the phone's own node.</p>
-        <p>Since v1.3.2 the window carries <span class="mono">FLAG_SECURE</span> from the very first frame: a screenshot
-          or a screen recording of the app comes out black, and the picture Android keeps in the recent-apps thumbnail no
-          longer holds the descriptor, the balance or the peer list — a picture that outlives the app on disk.
+        <p>Two more device captures: the launch screen, and the status card Android keeps for a node running in the
+          background. Every figure the app draws is an RPC answer from the phone's own node.</p>
+        <p>The window carries <span class="mono">FLAG_SECURE</span> from the very first frame: a screenshot or a screen
+          recording of the app comes out black by default, and the picture Android keeps in the recent-apps thumbnail
+          holds no descriptor, the balance or the peer list — a picture that outlives the app on disk.
           SETTINGS carries a <b>Hide screens from recent apps</b> switch under Privacy that applies in place, with no
           restart; the default is on, so a phone whose owner never opens SETTINGS is already protected.</p>
       </div>
@@ -689,7 +659,7 @@
             <source srcset="../assets/img/screen-splash.webp" type="image/webp">
             <img src="../assets/img/screen-splash.png" width="620" height="1343" alt="The PocketCore launch screen: a glowing blue tesseract above the POCKETCORE wordmark and the tagline “Your mobile Bitcoin full node”" loading="lazy" decoding="async">
           </picture>
-          <figcaption>Splash · device capture, unchanged in v1.4.1</figcaption>
+          <figcaption>Splash · device capture</figcaption>
         </figure>
         <figure class="shot shot-wide reveal">
           <picture>
@@ -797,7 +767,7 @@
         <div class="limit"><h3>ARM64 only</h3><p>Built for <span class="mono">arm64-v8a</span> phones. x86 and 32-bit ARM devices are not supported.</p></div>
         <div class="limit"><h3>Flags cover 24 countries</h3><p>KR, US, JP, DE, GB, CH, TW, HR, NO, FR, NL, CA, SG, AU, FI, SE, CN, RU, IN, BR, PL, IT, ES and VN are drawn on the canvas; a peer from anywhere else gets its two letters in cyan on navy instead of a flag made up for it. A screen reader skips the drawing itself — the row still prints the code and the country name beside the address.</p></div>
         <div class="limit"><h3>Not a wallet</h3><p><span class="mono">ENABLE_WALLET=OFF</span>. PocketCore never creates, stores or accepts private keys, seed phrases or WIF strings.</p></div>
-        <div class="limit"><h3>The wallet servers are open on the phone</h3><p>Loopback only, but unauthenticated, as an Electrum and an Esplora server are: any app on the phone can ask whether a scripthash it already guessed is watched and read that balance. Neither index can be enumerated, so the exposure is a yes/no about an address somebody already had. Since v1.3.2 the Esplora port also refuses a request whose <span class="mono">Host</span> or <span class="mono">Origin</span> is not loopback, so a page in the phone's browser cannot read it — a native app on the phone still can.</p></div>
+        <div class="limit"><h3>The wallet servers are open on the phone</h3><p>Loopback only, but unauthenticated, as an Electrum and an Esplora server are: any app on the phone can ask whether a scripthash it already guessed is watched and read that balance. Neither index can be enumerated, so the exposure is a yes/no about an address somebody already had. The Esplora port also refuses a request whose <span class="mono">Host</span> or <span class="mono">Origin</span> is not loopback, so a page in the phone's browser cannot read it — a native app on the phone still can.</p></div>
         <div class="limit"><h3>Pruned lookups</h3><p>On a pruned node, old block bodies are gone. Those lookups show the verified header, not the full block.</p></div>
         <div class="limit"><h3>Sync takes time</h3><p>Full validation from genesis takes days on a phone. The first launch and the real chain download happen on a device, not in a test rig.</p></div>
       </div>
