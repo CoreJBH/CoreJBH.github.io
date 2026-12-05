@@ -47,7 +47,7 @@ for ShadowCore and in `index.html` for the rest, and in the list below.
 
 | Project | Version shown | Release link |
 | --- | --- | --- |
-| PocketCore | v1.4.0-vc31 | <https://github.com/CoreJBH/pocketcore/releases/latest> |
+| PocketCore | v1.4.1-vc32 | <https://github.com/CoreJBH/pocketcore/releases/latest> |
 | Hashes | v1.0.2 | <https://github.com/CoreJBH/hashes/releases/latest> |
 | ShadowCore | v1.0.1 | <https://github.com/CoreJBH/shadowcore/releases/tag/v1.0.1> |
 | ZeroWallet | v1.2.3 | <https://github.com/CoreJBH/zerowallet/releases/latest> |
@@ -55,7 +55,7 @@ for ShadowCore and in `index.html` for the rest, and in the list below.
 | NodePulse | v1.2.1 | <https://github.com/CoreJBH/nodepulse/releases/tag/v1.2.1> |
 
 PocketCore's card downloads the APK straight from
-`releases/latest/download/pocketcore-v1.4.0-vc31.apk`; the Hashes page uses
+`releases/latest/download/pocketcore-v1.4.1-vc32.apk`; the Hashes page uses
 the same shape, `releases/latest/download/hashes-v1.0.2-arm64-release.apk`. ShadowCore's
 two links point at the tag instead, `releases/download/v1.0.1/shadowcore-v1.0.1-arm64-release.apk`,
 because the page publishes the SHA-256 of that exact file. TransAct's card points at the
@@ -132,14 +132,16 @@ The repository is the site: commit to `main` and GitHub Pages publishes it
 
 ## Facts that must stay in sync with the release
 
-- APK version `v1.4.0-vc31` (versionCode 31), size 8,637,979 bytes
-- SHA-256 `27f66346a2a09633121e8d4d8d0287834f8406c93077f37c9168830e36df1cec`
-- v1.4.0 is a design pass only: the daemon, package, ports, thermal guard, sync profiles and both
-  wallet servers are the v1.3.2 code, and the four tab pictures under `/pocketcore/` are **design
-  renders** of the v1.4.0 layouts — the page says so under each one — while the splash and the
-  status card there are device captures of screens the release did not redraw
-- 617 unit tests in the v1.4.0 build; the 7 live-node tests that need a real `bitcoind` were not
-  run in its container (624 with them)
+- APK version `v1.4.1-vc32` (versionCode 32), size 8,638,623 bytes
+- SHA-256 `6141c997211ad3270ca828f607630bbc18174979702d6f012aed179579ea48ff`
+- v1.4.1 is a presentation pass only: the daemon, package, ports, thermal guard, sync profiles and both
+  wallet servers are the v1.4.0 (versionCode 31) code, and the four tab pictures under `/pocketcore/` are
+  **design renders** of the v1.4.1 layouts — the page says so under each one — while the splash and the
+  status card there are device captures of screens the release did not redraw. The renders' filled accent
+  surfaces were repainted from the v1.4.0 cyan gradient to the deep blue-to-teal (`#1D4ED8` → `#0E7490`)
+  that v1.4.1 ships, so the pictures match the release they illustrate
+- 618 unit tests in the v1.4.1 build (617 in v1.4.0: 13 sparkline tests out, 9 sea and 4 flag tests in); the
+  7 live-node tests that need a real `bitcoind` were not run in its container (625 with them)
 - the local Electrum server binds `127.0.0.1:50001` (next free port up to `50010`), loopback
   only and off by default; the pruned-node sentence `Pruned node: shows current UTXO balance &
   new activity; pre-snapshot history unavailable` is the same on `/`, `/pocketcore/` and the
@@ -147,7 +149,7 @@ The repository is the site: commit to `main` and GitHub Pages publishes it
 - the local Esplora server binds `http://127.0.0.1:3000` (next free port up to `3010`), loopback
   only and off by default; it answers from the same wallet session the Electrum server scans and
   serves it as Esplora's JSON API, described on `/` and `/pocketcore/` the same way
-- the Play `alpha` track still runs versionCode 22, nine versionCodes behind this APK
+- the Play `alpha` track still runs versionCode 22, ten versionCodes behind this APK
 - the v1.3.2 privacy gates: the Esplora listener refuses a request whose `Host` is not `127.0.0.1`,
   `localhost` or `[::1]`, or that carries a non-loopback `Origin` (`Origin: null` included); the
   saved Electrum index is sealed with AES-256-GCM under the Keystore (`PCIX1:` envelope) and
