@@ -221,8 +221,9 @@
         <div class="principle reveal">
           <span class="n">04</span>
           <h3>Local-first encryption</h3>
-          <p>Indexes, vaults and channel backups are AES-256-GCM ciphertext under a key held by the Android Keystore —
-            excluded from cloud backup and device transfer, never escrowed.</p>
+          <p>Indexes, vaults and backups are AES-256-GCM ciphertext: a wallet's channel backup key is derived from its
+            BIP-39 phrase, and its stored phrase is sealed by a key inside the Android Keystore the screen lock opens.
+            None of it is escrowed, and none of it goes into cloud backup or device transfer.</p>
         </div>
         <div class="principle reveal">
           <span class="n">05</span>
