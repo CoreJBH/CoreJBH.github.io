@@ -37,14 +37,11 @@
       <span class="word">CORE<span class="dot">JBH</span></span>
     </a>
     <nav class="site-nav" aria-label="Main">
-      <a href="#design">Design</a>
-      <a href="#crypto">Crypto</a>
-      <a href="#architecture" class="opt">Architecture</a>
+      <a href="#trust">Trust</a>
+      <a href="#crypto">Mechanism</a>
       <a href="#electrum" class="opt">Electrum</a>
       <a href="#esplora" class="opt">Esplora</a>
-      <a href="#pulse" class="opt">Pulse</a>
       <a href="#thermal" class="opt">Thermal</a>
-      <a href="#screens" class="opt">Screens</a>
       <a href="#install">Install</a>
       <a class="gh" href="https://github.com/CoreJBH/pocketcore" rel="noopener">GitHub &#8599;</a>
     </nav>
@@ -66,11 +63,10 @@
           <img class="app-icon" src="../assets/img/tesseract-512.png?v=2026-11-22f" width="76" height="76" alt="PocketCore app icon: a cyan tesseract" decoding="async">
           <h1 class="wordmark">PocketCore</h1>
         </div>
-        <p class="lead" style="margin-top:20px">A real Bitcoin Core full node in your pocket: not a wallet, not a light
-          client, not a server you have to trust — your phone downloads the chain and checks every block with Bitcoin
-          Core's own code. It serves that chain to a wallet on the same phone over a loopback Electrum server or the
-          Esplora API behind ZeroWallet, keeps both ports shut to the phone's browser, and keeps the phone usable while
-          it validates with a thermal guard and three sync profiles.</p>
+        <p class="lead" style="margin-top:20px">A full Bitcoin node on the phone, not a light client talking to one.
+          Your device downloads the chain and checks every block with Bitcoin Core's own code — proof of work, Merkle
+          roots, scripts, every ECDSA and Schnorr signature — then serves that verified chain to a wallet beside it
+          over a loopback Electrum or Esplora server.</p>
         <div class="actions">
           <a class="btn btn-primary" href="https://github.com/CoreJBH/pocketcore/releases/latest/download/pocketcore-v1.5.1-vc37.apk" rel="noopener">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
@@ -103,86 +99,45 @@
     </div>
   </div>
 
-  <section class="sec" id="design">
+  <section class="sec" id="trust">
     <div class="wrap">
       <div class="sec-head">
-        <span class="idx">01 / DESIGN</span>
-        <h2>Four tabs, one room</h2>
-        <p>Every tab sits in the same room: one backdrop under a single cyan aura, a hero card at the top, and accent
-          cyan spent only where it means something — a hero border, a focused field, the segment that is active.</p>
-        <p>The four pictures below are device captures of v1.4.1 on a phone; the addresses, temperatures and hashes in
-          them are example values.</p>
+        <span class="idx">01 / THE TRUST PROBLEM</span>
+        <h2>A light client cannot check the chain, so it asks someone who can</h2>
+        <p>What it gets back is an answer. What it never gets is a way to verify that answer.</p>
       </div>
 
-      <div class="shots two" style="margin-bottom:34px">
-        <figure class="shot reveal">
-          <picture>
-            <source srcset="../assets/img/pocketcore-v141-node.webp" type="image/webp">
-            <img src="../assets/img/pocketcore-v141-node.jpg" width="620" height="1379" alt="The NODE tab: block height 978,856 over a gradient bar, four tiles carrying 978,853 to 978,856 joined by short dashes with the newest ringed in cyan, a telemetry strip reading the phone's temperature, ELECTRUM :50001 and ESPLORA :3000, the LIVE NODE PULSE card with the measured bytes drawn as open water, and four debug.log lines above the PEERS list" loading="lazy" decoding="async">
-          </picture>
-          <figcaption>NODE · block track and live pulse · device capture</figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <picture>
-            <source srcset="../assets/img/pocketcore-v141-peers.webp" type="image/webp">
-            <img src="../assets/img/pocketcore-v141-peers.jpg" width="620" height="1176" alt="The peer list under the NODE tab: eight peers with country flags drawn in the app's three blues, each row carrying its address and port, country and client version, up and down rates and measured round trip" loading="lazy" decoding="async">
-          </picture>
-          <figcaption>PEERS · the list under the NODE tab · device capture</figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <picture>
-            <source srcset="../assets/img/pocketcore-v141-sync.webp" type="image/webp">
-            <img src="../assets/img/pocketcore-v141-sync.jpg" width="620" height="1379" alt="The SYNC tab: a chain-states hero reading a validated chainstate at 100.00% over 978,856 blocks, an AssumeUTXO snapshot row for mainnet-965000-utxos.dat with a DAT badge and its own remove control, CHOOSE .DAT and LOAD SNAPSHOT, and an EXPORT THIS NODE'S SNAPSHOT card" loading="lazy" decoding="async">
-          </picture>
-          <figcaption>SYNC · chain states and AssumeUTXO · device capture</figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <picture>
-            <source srcset="../assets/img/pocketcore-v141-explore.webp" type="image/webp">
-            <img src="../assets/img/pocketcore-v141-explore.jpg" width="620" height="1379" alt="The EXPLORE tab: a chain status hero at block 978,856 with a PRUNED badge, difficulty, chain size and validated blocks, the best block's hash, a VIEW LATEST BLOCK button, and block and transaction lookup fields with quick jumps to genesis, block 840,000 and the latest block" loading="lazy" decoding="async">
-          </picture>
-          <figcaption>EXPLORE · block and transaction lookup · device capture</figcaption>
-        </figure>
+      <div class="prose">
+        <span class="q">A balance from an RPC endpoint is a claim, not a proof.</span>
+        <p>A phone is not a node. So most mobile wallets delegate: an external RPC provider decides what the tip is,
+          a block explorer decides whether your transaction confirmed, a light server decides which outputs are yours.
+          Each is a service you have to believe, and each learns something about you while you believe it — your
+          addresses on every scan, your IP with every request.</p>
+        <p>PocketCore removes that column of the stack. The APK ships <code class="mono">libbitcoind.so</code>, an
+          unmodified Bitcoin Core 32.1 cross-compiled for <code class="mono">aarch64-linux-android</code>, and runs it
+          as a child process of a foreground service. Nothing about validation is re-implemented in Kotlin and nothing
+          is delegated to a server: the daemon on your phone decides, with the same C++ that decides on a desktop.</p>
       </div>
 
-      <div class="spec-grid">
-        <article class="spec reveal">
-          <p class="sym">Backdrop · one aura</p>
-          <h3>One room for the four tabs</h3>
-          <p>The window has one backdrop — deep space under a soft cyan aura falling from the top edge, drawn once
-            behind the content — and accent cyan appears only on a hero border, a focused field, or the button that is
-            active.</p>
-          <span class="where">Design.kt · AuraBackdrop · drawn once behind every tab</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">NODE · block height · chain track</p>
-          <h3>The NODE hero is a stage</h3>
-          <p>The block height sits at 34 sp over a gradient bar, and under it a four-tile chain track slides one tile
-            and one dash per block, the newest ringed in cyan, so three of the four numbers stay where they were. The
-            strip below reads the phone's temperature, <b>ELECTRUM :50001</b> and <b>ESPLORA :3000</b>, each with a dot
-            that lights while that server listens.</p>
-          <span class="where">NodeScreen.kt · BlockTrack · one tile per block, slid by one tile and one dash</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">SYNC · EXPLORE · their own heroes</p>
-          <h3>Two tabs open on a chain state</h3>
-          <p>SYNC opens on a chain-states hero whose sweep of light plays once when the tab opens, with the AssumeUTXO
-            snapshot as a row that carries its own remove control. EXPLORE opens on chain status — height, difficulty,
-            chain size and the best block — with the lookup fields in place and quick jumps to genesis, block 840,000 and
-            the latest block.</p>
-          <span class="where">SyncScreen.kt · ExploreScreen.kt · the same RPC answers, redrawn</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">SETTINGS · START and STOP</p>
-          <h3>One gradient each, and only the action that applies</h3>
-          <p>SETTINGS holds the network, the sync profile, the saved descriptor and the two loopback wallet servers,
-            each filled surface in one deep blue-to-teal gradient; on the NODE tab the only button is the action that
-            applies, quiet navy with one cyan outline.</p>
-          <span class="where">SettingsScreen.kt · network, sync profile and the two wallet servers</span>
-        </article>
+      <div class="compare" style="margin-top:38px">
+        <div>
+          <p class="kicker">The usual mobile stack</p>
+          <h3>Borrowed validation</h3>
+          <div class="row"><span>Chain validation</span><b>a remote node</b></div>
+          <div class="row"><span>Balance</span><b>the endpoint's answer</b></div>
+          <div class="row"><span>Confirmation</span><b>an explorer's word</b></div>
+          <div class="row"><span>History</span><b>whatever the API keeps</b></div>
+          <div class="row"><span>Your addresses</span><b>sent on every request</b></div>
+        </div>
+        <div class="proof">
+          <p class="kicker">PocketCore</p>
+          <h3>AssumeUTXO now, arithmetic all the way back</h3>
+          <div class="row"><span>Chain validation</span><b>Core 32.1 on this CPU</b></div>
+          <div class="row"><span>Balance</span><b>scantxoutset, own UTXO set</b></div>
+          <div class="row"><span>Confirmation</span><b>a block in the verified chain</b></div>
+          <div class="row"><span>History</span><b>blocks stored on the phone</b></div>
+          <div class="row"><span>Your addresses</span><b>127.0.0.1, never routed</b></div>
+        </div>
       </div>
     </div>
   </section>
@@ -190,9 +145,9 @@
   <section class="sec" id="crypto">
     <div class="wrap">
       <div class="sec-head">
-        <span class="idx">02 / CRYPTOGRAPHY</span>
-        <h2>What the phone verifies</h2>
-        <p>Bitcoin is checked at four layers, plus the two secrets the app keeps — and the phone does all of it.</p>
+        <span class="idx">02 / THE MECHANISM</span>
+        <h2>What the phone verifies, and by which arithmetic</h2>
+        <p>Five consensus layers, a snapshot it has to earn back, and two secrets it keeps — all of it on the device.</p>
       </div>
 
       <div class="spec-grid">
@@ -257,14 +212,105 @@
             user, salt and <code>HMAC-SHA256(salt, password)</code> — never the password itself.</p>
           <span class="where">SecretStore.kt · RpcAuth.kt · never shown, copied or written in the clear</span>
         </article>
+
+        <article class="spec reveal">
+          <p class="sym">AssumeUTXO · the snapshot is a shortcut, not a belief</p>
+          <h3>A commitment, then every block anyway</h3>
+          <p>An AssumeUTXO snapshot carries the hash of the UTXO set at a height compiled into Core. Loading it is
+            fast because the set is not rebuilt — but the assumption is written down, and it is not permanent: Core
+            starts a second chainstate and validates the chain from genesis in the background, block by block, until
+            the snapshot it started from has been re-derived from proof of work. The app shows both states while that
+            runs, so “validated” and “assumed” are never the same word on screen.</p>
+          <span class="where">AssumeUtxo.kt · loadtxoutset · background validation from genesis</span>
+        </article>
+
+        <article class="spec reveal">
+          <p class="sym">Index · built here, proved here</p>
+          <h3>The wallet index is the node's own arithmetic</h3>
+          <p>The Electrum and Esplora servers do not query an explorer: they answer from a scan of this node's
+            validated UTXO set, and every history they return is anchored in the block headers this node checked.
+            The index they build — scripthashes, unspent outputs, the transactions referenced — is sealed with
+            AES-256-GCM under its own Android Keystore entry, and a device-to-device transfer does not carry it.</p>
+          <span class="where">ElectrumIndexStore · the proof the wallet checks is the proof this phone computed</span>
+        </article>
       </div>
+    </div>
+  </section>
+
+  <section class="sec" id="tradeoff">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx">03 / THE TRADE</span>
+        <h2>What a full node costs on a phone</h2>
+        <p>Three axes, and a design that refuses to lie about any of them.</p>
+      </div>
+      <div class="axis">
+        <div>
+          <span class="n">Security</span>
+          <h3>Nothing is delegated</h3>
+          <p>Proof of work, Merkle roots, script execution and every signature are checked by Core's own code. The
+            only trust assumption left is that the C++ compiled here does what the source says — which is why the
+            build record and the source are published beside the APK.</p>
+          <div class="meter" aria-hidden="true"><i style="width:96%"></i></div>
+        </div>
+        <div>
+          <span class="n">Sovereignty</span>
+          <h3>The chain stays on the phone</h3>
+          <p>Blocks, the UTXO set, the wallet index and the RPC credentials live on the device. Both wallet servers
+            bind <span class="mono">127.0.0.1</span> and are off until switched on; the app makes no request of its
+            own, and the daemon's only traffic is Bitcoin P2P.</p>
+          <div class="meter" aria-hidden="true"><i style="width:100%"></i></div>
+        </div>
+        <div>
+          <span class="n">Usability</span>
+          <h3>Measured in days, not seconds</h3>
+          <p>A phone has no fan and a phone's storage is not a server's. Validation from genesis takes days, the
+            default chain is pruned to about 14 GB, and the thermal guard slows the sync down on purpose at 40 °C.
+            That is the honest price of the first two axes.</p>
+          <div class="meter" aria-hidden="true"><i style="width:58%"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="showcase">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx">04 / THE APP</span>
+        <h2>One screen per question the node can answer</h2>
+        <p>Captured from the app's own layout at v1.5.1: the live node, the sync path, the chain itself.</p>
+      </div>
+      <div class="shelf">
+        <figure>
+          <img class="device" src="../assets/img/pocketcore-node-device.webp" width="1410" height="2710" alt="The NODE tab of PocketCore: block height 978,856 with a full blue progress bar, four block tiles, the phone temperature and both loopback servers, START and STOP, the live node pulse with one smooth traffic wave above four debug.log lines, and a peer list with full-colour country flags" loading="lazy" decoding="async">
+          <figcaption>
+            <span class="h">Full Node Telemetry</span>
+            <span class="d">Height and peers from the daemon's own counters, plus the guard that decides how much of the phone it may use.</span>
+          </figcaption>
+        </figure>
+        <figure>
+          <img class="device" src="../assets/img/pocketcore-sync-device.webp" width="1410" height="2710" alt="The SYNC tab of PocketCore: a validated chainstate at 100.00% over 978,856 blocks, an AssumeUTXO snapshot row for mainnet-965000-utxos.dat, CHOOSE .DAT and LOAD SNAPSHOT, an export card and the storage figures" loading="lazy" decoding="async">
+          <figcaption>
+            <span class="h">AssumeUTXO Sync &amp; Verification</span>
+            <span class="d">A snapshot reaches the tip in minutes; validation from genesis keeps running behind it.</span>
+          </figcaption>
+        </figure>
+        <figure>
+          <img class="device" src="../assets/img/pocketcore-explore-device.webp" width="1410" height="2710" alt="The EXPLORE tab of PocketCore: chain status at block 978,856 with a PRUNED badge, difficulty 145.09 T, chain size and validated blocks, the best block hash, VIEW LATEST BLOCK, block and transaction lookup fields and a broadcast field" loading="lazy" decoding="async">
+          <figcaption>
+            <span class="h">Chain State, Read Locally</span>
+            <span class="d">Difficulty and the best block, answered by this node rather than an explorer API.</span>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="shelf-note">Rendered from the app's own layout, v1.5.1 — the figures are example values.</p>
     </div>
   </section>
 
   <section class="sec" id="architecture">
     <div class="wrap">
       <div class="sec-head">
-        <span class="idx">03 / ARCHITECTURE</span>
+        <span class="idx">05 / ARCHITECTURE</span>
         <h2>A thin, honest client</h2>
         <p>The UI has no opinion about validity. Everything it shows is an RPC answer from the daemon.</p>
       </div>
@@ -303,7 +349,7 @@
   <section class="sec" id="electrum">
     <div class="wrap">
       <div class="sec-head">
-        <span class="idx">04 / ELECTRUM SERVER</span>
+        <span class="idx">06 / ELECTRUM SERVER</span>
         <h2>The wallet on this phone, served by this node</h2>
         <p>PocketCore hands the chain it already verified to a wallet app installed beside it — BlueWallet, Sparrow,
           Nunchuk — through a local Electrum server. The switch sits in SETTINGS and is off until you turn it on; the
@@ -400,7 +446,7 @@
   <section class="sec" id="esplora">
     <div class="wrap">
       <div class="sec-head">
-        <span class="idx">05 / ESPLORA SERVER</span>
+        <span class="idx">07 / ESPLORA SERVER</span>
         <h2>The same wallets, served over HTTP</h2>
         <p>A second switch in SETTINGS — <b>Esplora server</b> — serves the wallets that speak Esplora's JSON API
           instead of Electrum's line protocol. The client it was built against is <span class="mono">ldk-node</span>
@@ -491,7 +537,7 @@
   <section class="sec" id="pulse">
     <div class="wrap">
       <div class="sec-head">
-        <span class="idx">06 / LIVE PULSE</span>
+        <span class="idx">08 / LIVE PULSE</span>
         <h2>What the node is doing right now</h2>
         <p>A card between START / STOP and the peer list reads the daemon while it runs: both rates, the log lines
           bitcoind actually wrote, the phone's temperature and what the thermal guard is doing with the network. Every
@@ -566,7 +612,7 @@
   <section class="sec" id="thermal">
     <div class="wrap">
       <div class="sec-head">
-        <span class="idx">07 / HEAT &amp; COST</span>
+        <span class="idx">09 / HEAT &amp; COST</span>
         <h2>A phone that stays usable while it validates</h2>
         <p>A phone node has no fan, and long block verification — a first sync, or the background validation of an
           AssumeUTXO snapshot — heats it until Android throttles the CPU itself. PocketCore watches the phone and
@@ -637,31 +683,17 @@
   <section class="sec" id="screens">
     <div class="wrap">
       <div class="sec-head">
-        <span class="idx">08 / SCREENS</span>
+        <span class="idx">10 / SCREEN PRIVACY</span>
         <h2>Inside the app</h2>
-        <p>Two more device captures: the launch screen, and the status card Android keeps for a node running in the
-          background. Every figure the app draws is an RPC answer from the phone's own node.</p>
-        <p>The window carries <span class="mono">FLAG_SECURE</span> from the very first frame: a screenshot or a screen
-          recording of the app comes out black by default, and the picture Android keeps in the recent-apps thumbnail
-          holds no descriptor, the balance or the peer list — a picture that outlives the app on disk.
-          SETTINGS carries a <b>Hide screens from recent apps</b> switch under Privacy that applies in place, with no
-          restart; the default is on, so a phone whose owner never opens SETTINGS is already protected.</p>
       </div>
-      <div class="shots two">
-        <figure class="shot reveal">
-          <picture>
-            <source srcset="../assets/img/screen-splash.webp" type="image/webp">
-            <img src="../assets/img/screen-splash.png" width="620" height="1343" alt="The PocketCore launch screen: a glowing blue tesseract above the POCKETCORE wordmark and the tagline “Your mobile Bitcoin full node”" loading="lazy" decoding="async">
-          </picture>
-          <figcaption>Splash · device capture</figcaption>
-        </figure>
-        <figure class="shot shot-wide reveal">
-          <picture>
-            <source srcset="../assets/img/screen-notification.webp" type="image/webp">
-            <img src="../assets/img/screen-notification.png" width="782" height="125" alt="The Android status card while the node runs in the background: 31.64% — Block #601,537, Syncing, with a progress bar" loading="lazy" decoding="async">
-          </picture>
-          <figcaption>Notification · running in the background · device capture</figcaption>
-        </figure>
+      <div class="prose">
+        <p>The window carries <span class="mono">FLAG_SECURE</span> from the very first frame: a screenshot or a screen
+          recording of the app comes out black, and the thumbnail Android keeps for the recent-apps switcher holds no
+          descriptor, no balance and no peer list — a picture that would otherwise outlive the app on disk.
+          SETTINGS carries a <b>Hide screens from recent apps</b> switch under Privacy, applied in place with no
+          restart; the default is on, so a phone whose owner never opens SETTINGS is already covered.</p>
+        <p>The foreground service posts a status card with the height and the sync percentage, and the card is the only
+          place the node announces itself while you are in another app.</p>
       </div>
     </div>
   </section>
@@ -669,7 +701,7 @@
   <section class="sec" id="install">
     <div class="wrap">
       <div class="sec-head">
-        <span class="idx">09 / INSTALL</span>
+        <span class="idx">11 / INSTALL</span>
         <h2>Download, check, run</h2>
         <p>One APK, one hash, no account. Build it yourself if you would rather trust your own compiler.</p>
       </div>
@@ -740,8 +772,7 @@
           <h3><span class="badge soon">recipe ready</span></h3>
           <p>The recipe in <span class="mono">docs/fdroid/</span> deletes the prebuilt daemon and rebuilds it from the
             Bitcoin Core 32.1 source inside F-Droid's own builder, which then signs the APK with its key. The
-            submission (<a href="https://gitlab.com/fdroid/fdroiddata/-/merge_requests/58699" rel="noopener">fdroiddata
-            !58699</a>) was closed: F-Droid wants an app maintained for more than three months before it enters the
+            submission was closed: F-Droid wants an app maintained for more than three months before it enters the
             store, so the recipe goes back in once the project has that history. Until then, build from source and
             compare the bundled hash.</p>
         </div>
@@ -752,7 +783,7 @@
   <section class="sec" id="limits">
     <div class="wrap">
       <div class="sec-head">
-        <span class="idx">10 / LIMITS</span>
+        <span class="idx">12 / LIMITS</span>
         <h2>What it does not do</h2>
         <p>A tool that hides its edges cannot be audited.</p>
       </div>
