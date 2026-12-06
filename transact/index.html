@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TransAct — a Lightning bitcoin ⇄ USDT swap with both legs locked first</title>
-<meta name="description" content="TransAct (formerly CleanSwap) swaps Lightning bitcoin for USDT, or USDT for bitcoin, in one HTML file. A SHA-256 hashlock, a real HTLC escrow on Arbitrum, three steps, and a page that reads the chain instead of believing the phone. No key in the app, no custodian.">
+<meta name="description" content="TransAct swaps Lightning bitcoin for USDT, or USDT for bitcoin, in one HTML file. One SHA-256 hashlock locks both legs: paying the invoice reveals the 32-byte preimage that claims the escrow, and a timelock returns each leg if the other never settles. No key in the app, no custodian, no oracle, no bridge.">
 <meta name="author" content="CoreJBH">
 <meta name="theme-color" content="#050C0A">
 <meta name="color-scheme" content="dark">
@@ -51,8 +51,8 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <div class="badge-row">
-          <span class="badge live">v0.7.1 released</span>
-          <span class="badge">renamed from CleanSwap</span>
+          <span class="badge live">v0.7.2 released</span>
+          <span class="badge">no bridge &middot; no oracle</span>
           <span class="badge">Arbitrum Sepolia · One</span>
           <span class="badge">single-file HTML</span>
           <span class="badge">Android 7.0+</span>
@@ -61,14 +61,16 @@
           <img class="app-icon" src="../assets/img/icon-transact.png?v=2026-11-30c" width="76" height="76" alt="TransAct app icon: an emerald arrow and a gold arrow turning around each other on a near-black field" decoding="async">
           <h1 class="wordmark">TransAct</h1>
         </div>
-        <p class="lead" style="margin-top:20px">A non-custodial swap between Lightning bitcoin and USDT. Three steps — the
-          invoice, the USDT address, <span class="mono">Approve</span> — over one SHA-256 hashlock that settles both
-          legs with the same 32-byte secret. The USDT leg is a real HTLC on Arbitrum, and the page believes the
-          contract, never the phone.</p>
+        <p class="lead" style="margin-top:20px">A non-custodial swap between Lightning bitcoin and USDT. One secret
+          <span class="mono">R</span> and its hash <span class="mono">H = SHA-256(R)</span> lock both legs: paying the
+          invoice reveals <span class="mono">R</span>, and <span class="mono">sha256(R) == H</span> is the only key that claims
+          the USDT escrow on Arbitrum, while each leg has a timelock that returns it if the other never settles.
+          Nothing between them is trusted — no custodian, no oracle, no bridge. Three steps: the invoice, the USDT
+          address, <span class="mono">Approve</span> — and the page believes the contract, never the phone.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/CoreJBH/transact/releases/download/v0.7.1/transact-v0.7.1-release.apk" rel="noopener">
+          <a class="btn btn-primary" href="https://github.com/CoreJBH/transact/releases/download/v0.7.2/transact-v0.7.2-vc25.apk" rel="noopener">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
-            Download APK · v0.7.1
+            Download APK · v0.7.2
           </a>
           <a class="btn btn-ghost" href="#install">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8 13 3.6v4.1c0 3-2 5.4-5 6.5-3-1.1-5-3.5-5-6.5V3.6L8 1.8Z"/><path d="m5.9 7.9 1.5 1.5 2.9-3"/></svg>
@@ -169,8 +171,8 @@
       <div class="sec-head">
         <span class="idx">02 / THE ESCROW</span>
         <h2>Two legs, one secret, and who can move first</h2>
-        <p>The contract has no owner, no fee switch and no proxy. It is small enough to read in one sitting — and it
-          keeps the name it was deployed under.</p>
+        <p>The contract has no owner, no fee switch and no proxy. It is small enough to read in one sitting, and it
+          does one thing: swap one token against one preimage.</p>
       </div>
 
       <div class="arch reveal" role="img" aria-label="Diagram: the Lightning leg's invoice payment hash H is the same value the CleanSwapHTLC escrow locks against; the 32-byte secret R that pays the invoice also claims the USDT escrow, and after the timelock the escrow can be refunded.">
@@ -309,9 +311,9 @@
       <div class="two-col">
         <div>
           <ul class="checks steps">
-            <li><b>Download</b> <span class="mono">transact-v0.7.1-release.apk</span> from
-              <a href="https://github.com/CoreJBH/transact/releases/tag/v0.7.1" rel="noopener">Releases</a> — v0.7.1,
-              versionCode 24, <span class="mono">223,251 bytes</span>.</li>
+            <li><b>Download</b> <span class="mono">transact-v0.7.2-vc25.apk</span> from
+              <a href="https://github.com/CoreJBH/transact/releases/tag/v0.7.2" rel="noopener">Releases</a> — v0.7.2,
+              versionCode 25, <span class="mono">227,435 bytes</span>.</li>
             <li><b>Allow “install unknown apps”</b> for the app you open it with, then install. Android 7.0 (API 24)
               or newer. The page is a single HTML file inside the APK; the app needs no Play Services.</li>
             <li><b>Practice first.</b> The mode switch at the top is set to Practice: the chain line says
@@ -321,35 +323,35 @@
               Remix → <span class="mono">Save</span>) or the address your partner gives you in a
               <span class="mono">cleanswap:</span> code.</li>
           </ul>
-          <p class="mono" style="margin-top:22px">v0.7.1 is <span class="mono">com.corejbh.cleanswap</span> — the same
-            package as v0.7.0, so it installs over it as an update of the same app: one launcher entry, the data
+          <p class="mono" style="margin-top:22px">v0.7.2 is <span class="mono">com.corejbh.cleanswap</span> — the same
+            package as 0.7.1, so it installs over it as an update of the same app: one launcher entry, the data
             kept, and a swap that was running when the update arrived is put back on its screen.</p>
-          <p class="mono">The icon is the emerald and gold arrows alone; the launcher label, the header, the title and
-            the store listing say TransAct, and a <span class="mono">cleanswap:</span> code still opens its terms.</p>
+          <p class="mono">The app opens on its own launch screen — the arrows on their tile under a mint glow, the
+            name, and the line that says what it does — drawn over the page, which keeps loading underneath it.</p>
           <p class="mono">This is a prototype. The contract has not been audited — do not escrow real value with it,
             and on Arbitrum One real USDT is real money.</p>
         </div>
 
         <div class="verify">
           <div class="verify-head">
-            <h3>SHA-256 · transact-v0.7.1-release.apk</h3>
+            <h3>SHA-256 · transact-v0.7.2-vc25.apk</h3>
             <button class="copy" type="button" data-copy="apk-sha">copy</button>
           </div>
           <p class="mono" style="margin:0">Check this before you install. If the hash differs, the file is not the
             build that was published.</p>
           <div class="hash">
-            <code id="apk-sha">7b86ec1617859e90cdc4d7bc35588553a60dd6135799fe60d7de75c73649f925</code>
+            <code id="apk-sha">d2729a7fb9137407762cb628c9a10a6a330d8bc5abda29add8b3aa56cdf827dd</code>
           </div>
-          <pre class="cmd wrap"><span class="p">$</span> sha256sum transact-v0.7.1-release.apk
-7b86ec1617859e90cdc4d7bc35588553a60dd6135799fe60d7de75c73649f925</pre>
-          <pre class="cmd wrap"><span class="p">$</span> apksigner verify --print-certs transact-v0.7.1-release.apk
+          <pre class="cmd wrap"><span class="p">$</span> sha256sum transact-v0.7.2-vc25.apk
+d2729a7fb9137407762cb628c9a10a6a330d8bc5abda29add8b3aa56cdf827dd</pre>
+          <pre class="cmd wrap"><span class="p">$</span> apksigner verify --print-certs transact-v0.7.2-vc25.apk
 <span class="p">#</span> signer CN=CleanSwap, O=CoreJBH, C=KR · v2 scheme
 <span class="p">#</span> certificate SHA-256 888a76ed67b3def1ffdf815e5274848bc2f9de9cdf1a8c94b8d8fb29e68d1bc2
-<span class="p">#</span> com.corejbh.cleanswap · versionCode 24 · label TransAct</pre>
+<span class="p">#</span> com.corejbh.cleanswap · versionCode 25 · label TransAct</pre>
           <p class="mono" style="margin:16px 0 0">618 end-to-end assertions in a headless browser, 58 contract tests,
             64 QR matrices, 79 minted invoices and the Android shell's checks pass on this tree before the APK is
-            built. The signing key is the one v0.7.0 was signed with, which is what lets this build update an
-            installed 0.7.0.</p>
+            built. Every build is signed with the same release key, which is what lets this APK update an
+            installed 0.7.1.</p>
         </div>
       </div>
     </div>
@@ -388,12 +390,12 @@
       <nav class="foot-links" aria-label="Footer">
         <a href="../">CoreJBH</a>
         <a href="https://github.com/CoreJBH/transact" rel="noopener">Source</a>
-        <a href="https://github.com/CoreJBH/transact/releases/tag/v0.7.1" rel="noopener">Releases</a>
+        <a href="https://github.com/CoreJBH/transact/releases/tag/v0.7.2" rel="noopener">Releases</a>
         <a href="https://github.com/CoreJBH/transact/issues" rel="noopener">Issues</a>
       </nav>
     </div>
     <div class="foot-note">
-      <span>TransAct v0.7.1 · Arbitrum Sepolia / One · com.corejbh.cleanswap</span>
+      <span>TransAct v0.7.2 · Arbitrum Sepolia / One · com.corejbh.cleanswap</span>
       <span>this page loads nothing from another host · no cookies · no analytics</span>
     </div>
   </div>
