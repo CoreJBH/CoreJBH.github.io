@@ -52,7 +52,7 @@ for ShadowCore and in `index.html` for the rest, and in the list below.
 | ShadowCore | v1.0.1 | <https://github.com/CoreJBH/shadowcore/releases/tag/v1.0.1> |
 | ZeroWallet | v1.2.3 | <https://github.com/CoreJBH/zerowallet/releases/latest> |
 | TransAct | v0.7.1 | <https://github.com/CoreJBH/transact/releases/tag/v0.7.1> |
-| NodePulse | v1.2.1 | <https://github.com/CoreJBH/nodepulse/releases/tag/v1.2.1> |
+| NodePulse | v1.2.2 | <https://github.com/CoreJBH/nodepulse/releases/tag/v1.2.2> |
 
 PocketCore's card downloads the APK straight from
 `releases/latest/download/pocketcore-v1.4.1-vc32.apk`; the Hashes page uses
