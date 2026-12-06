@@ -69,24 +69,9 @@
             Source on GitHub
           </a>
         </div>
-        <p class="hero-note">
-          <span>no trackers</span><span>no cookies</span><span>no external requests</span><span>no accounts</span>
-        </p>
       </div>
     </div>
   </section>
-
-  <div class="wrap">
-    <div class="strip" aria-label="Cryptographic primitives used across the projects">
-      <span><b>SHA-256d</b></span>
-      <span>secp256k1 · ECDSA</span>
-      <span>BIP340 Schnorr</span>
-      <span>BIP324 v2 transport</span>
-      <span>ChaCha20-Poly1305</span>
-      <span>AES-256-GCM</span>
-      <span>HMAC-SHA256</span>
-    </div>
-  </div>
 
   <section class="sec" id="flagship">
     <div class="wrap">
@@ -143,25 +128,11 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="idx">02 / PROJECTS</span>
-        <h2 data-tools-title>Five tools, one rule</h2>
-        <p>Each one does its work on your device. None of them phones home.</p>
+        <h2 data-tools-title>Four more tools, one rule</h2>
+        <p>Each does its arithmetic on your device. None of them phones home.</p>
       </div>
 
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
-        <article class="card proj reveal">
-          <div class="top">
-            <img class="pc-mark" src="assets/img/tesseract-512.png?v=2026-11-22f" data-shadow-src="assets/img/tesseract-shadow.png?v=2026-11-29a" width="42" height="42" alt="" decoding="async">
-            <a class="pname" href="pocketcore/">PocketCore</a>
-          </div>
-          <p class="desc">A real Bitcoin Core full node on Android. Full validation on the phone, wallet-free, RPC, an Electrum server and an Esplora server on loopback only.</p>
-          <span class="meta">Kotlin · Compose · C++ · arm64</span>
-          <div class="card-links">
-            <span class="ver">v1.5.1</span>
-            <a href="pocketcore/">The page</a>
-            <a href="https://github.com/CoreJBH/pocketcore/releases/latest/download/pocketcore-v1.5.1-vc37.apk" rel="noopener">APK <span aria-hidden="true">&#8599;</span></a>
-          </div>
-        </article>
-
+      <div class="grid bento">
         <article class="card proj reveal">
           <div class="top">
             <img src="assets/img/icon-zerowallet.png?v=2026-11-22f" width="42" height="42" alt="" decoding="async">
@@ -208,7 +179,7 @@
             <img src="assets/img/icon-hashes.png?v=2026-11-28a" width="42" height="42" alt="" decoding="async">
             <a class="pname" href="hashes/">Hashes</a>
           </div>
-          <p class="desc">A solo Bitcoin miner in a monochrome CRT terminal: real mainnet headers hashed with the ARMv8 SHA-256 instructions, every digest printed as it is produced.</p>
+          <p class="desc">A solo Bitcoin miner in a CRT terminal: the 80-byte header assembled on the phone, double SHA-256 in the ARMv8 instructions, and every digest read as a 256-bit number against the target expanded from <code class="mono">nBits</code>.</p>
           <span class="meta">Kotlin · Compose · C/NDK · arm64</span>
           <div class="card-links">
             <span class="ver">v1.0.2</span>
@@ -221,33 +192,56 @@
     </div>
   </section>
 
-  <section class="sec" id="principles">
+  <section class="sec" id="architecture">
     <div class="wrap">
       <div class="sec-head">
-        <span class="idx">03 / PRINCIPLES</span>
-        <h2>What the work is held to</h2>
+        <span class="idx">03 / ARCHITECTURE</span>
+        <h2>Cryptographic architecture</h2>
+        <p>Five rules the six projects are held to, whichever chain they touch.</p>
       </div>
-      <div class="principles">
+      <div class="principles five">
         <div class="principle reveal">
           <span class="n">01</span>
-          <h3>Verify, don't trust</h3>
-          <p>No number on a screen is taken from a peer, an API or a vendor. It is computed by code that ships with the app and can be rebuilt from source.</p>
+          <h3>Zero-trust consensus</h3>
+          <p>No header, balance or confirmation is taken from a peer, an RPC endpoint or an API. Proof of work, Merkle
+            roots, scripts and signatures are checked by code that ships in the app.</p>
         </div>
         <div class="principle reveal">
           <span class="n">02</span>
-          <h3>Nothing leaves the device</h3>
-          <p>No analytics, no crash reporting, no advertising IDs, no third-party SDKs. The only network traffic is the one the protocol needs.</p>
+          <h3>Loopback-only isolation</h3>
+          <p>Every server an app runs binds <code class="mono" style="color:#9ddcff">127.0.0.1</code> and starts off.
+            Nothing is exposed to the LAN, and a page in the browser is not a client.</p>
         </div>
         <div class="principle reveal">
           <span class="n">03</span>
-          <h3>Keys are never in the middle</h3>
-          <p>A node stays a node (<code class="mono" style="color:#9ddcff">ENABLE_WALLET=OFF</code>); a wallet keeps its keys on the phone. Nothing is custodial.</p>
+          <h3>Atomic settlement</h3>
+          <p>A swap locks both legs to one SHA-256 hashlock with timelocks around it: the preimage that claims one side
+            is the preimage that pays the other. No custodian, oracle or bridge in the middle.</p>
         </div>
         <div class="principle reveal">
           <span class="n">04</span>
-          <h3>Limits are written down</h3>
-          <p>Build records, hashes and known gaps are published with each release. A tool that hides its edges cannot be audited.</p>
+          <h3>Local-first encryption</h3>
+          <p>Indexes, vaults and channel backups are AES-256-GCM ciphertext under a key held by the Android Keystore —
+            excluded from cloud backup and device transfer, never escrowed.</p>
         </div>
+        <div class="principle reveal">
+          <span class="n">05</span>
+          <h3>Reproducible by record</h3>
+          <p>Each release publishes its build record, the APK's hash and its signer, and the source it came from.
+            Rebuild it and compare, or install it and check the hash first.</p>
+        </div>
+      </div>
+
+      <div class="strip" style="margin-top:44px" aria-label="Cryptographic primitives used across the projects">
+        <span><b>SHA-256d</b></span>
+        <span>secp256k1 · ECDSA</span>
+        <span>BIP340 Schnorr</span>
+        <span>BIP324 v2 transport</span>
+        <span>ChaCha20-Poly1305</span>
+        <span>AES-256-GCM</span>
+        <span>HMAC-SHA256</span>
+        <span>RandomX</span>
+        <span>CLSAG · RingCT</span>
       </div>
     </div>
   </section>
