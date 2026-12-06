@@ -560,8 +560,8 @@
           <h3>The traffic decides how far and how fast, never where</h3>
           <p>Each sample is one second of real traffic, compressed with <code>log1p</code> so a burst does not
             flatten the rest of the window and smoothed with an asymmetric envelope — 0.55 up, 0.14 down — then divided
-            by the window's own peak into one energy figure from 0 to 1. That figure alone moves the water: one curve
-            summed from three sines spans the card edge to edge, breathing 4.5 % while the node runs, rising to about
+            by the window's own peak into one energy figure from 0 to 1. That figure alone moves the water: one smooth
+            curve spans the card edge to edge, breathing 4.5 % while the node runs, rising to about
             35 % at a full window, and lifting 0.15 for 2.6 seconds when this node accepts a block. The phase follows the
             same energy, 0.55 to 1.6 radians a second. A stopped node keeps a frozen 2.2 % ripple with no phase advance
             at all, and the frame loop ends when the tab or the app goes. No figure is drawn from the water: the IN / OUT
