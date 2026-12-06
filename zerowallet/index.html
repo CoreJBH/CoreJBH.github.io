@@ -20,10 +20,10 @@
 <meta property="og:image" content="https://corejbh.github.io/assets/img/icon-zerowallet-512.png">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://corejbh.github.io/zerowallet/">
-<link rel="icon" href="../assets/img/icon-zerowallet-32.png?v=2026-11-30i" sizes="32x32" type="image/png">
-<link rel="icon" href="../assets/img/icon-zerowallet-192.png?v=2026-11-30i" sizes="192x192" type="image/png">
-<link rel="icon" href="../assets/img/icon-zerowallet-512.png?v=2026-11-30i" sizes="512x512" type="image/png">
-<link rel="apple-touch-icon" href="../assets/img/icon-zerowallet-180.png?v=2026-11-30i" sizes="180x180">
+<link rel="icon" href="../assets/img/icon-zerowallet-32.png?v=2026-12-06a" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/img/icon-zerowallet-192.png?v=2026-12-06a" sizes="192x192" type="image/png">
+<link rel="icon" href="../assets/img/icon-zerowallet-512.png?v=2026-12-06a" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/icon-zerowallet-180.png?v=2026-12-06a" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest?v=2026-11-22g">
 <link rel="stylesheet" href="../assets/css/site.css?v=2026-11-30l">
 </head>
@@ -51,23 +51,24 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <div class="badge-row">
-          <span class="badge live">v1.2.3 released</span>
+          <span class="badge live">v1.3.0 released</span>
           <span class="badge">LDK Node 0.7.0</span>
           <span class="badge">arm64-v8a · armeabi-v7a</span>
           <span class="badge">Android 8.0+</span>
         </div>
         <div class="mark-row">
-          <img class="app-icon" src="../assets/img/icon-zerowallet-512.png?v=2026-11-28a" width="76" height="76" alt="ZeroWallet app icon: a white wallet outline with a blue lightning bolt" decoding="async">
+          <img class="app-icon" src="../assets/img/icon-zerowallet-512.png?v=2026-12-06a" width="76" height="76" alt="ZeroWallet app icon: a lightning bolt, ice blue at the head and cobalt at the foot, on a deep navy field" decoding="async">
           <h1 class="wordmark">ZeroWallet</h1>
         </div>
         <p class="lead" style="margin-top:20px">A Lightning and on-chain Bitcoin wallet that runs only on the phone. The node,
-          the wallet and the keys are one app built on LDK Node — no account, no backend, no LSP, no custodian
-          anywhere in the payment path. A channel is opened peer to peer, and the recovery phrase is entered in
-          numbered boxes, not one long field.</p>
+          the wallet and the keys are one app built on LDK Node: no account, no backend, no LSP, no custodian
+          anywhere in the payment path. Channels open peer to peer, the recovery phrase is entered in numbered
+          boxes rather than one long field, and the stored copy is ciphertext a Keystore key the screen lock
+          opens.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/CoreJBH/zerowallet/releases/latest/download/zerowallet-1.2.3-release.apk" rel="noopener">
+          <a class="btn btn-primary" href="https://github.com/CoreJBH/zerowallet/releases/latest/download/zerowallet-v1.3.0-vc25.apk" rel="noopener">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
-            Download APK · v1.2.3
+            Download APK · v1.3.0
           </a>
           <a class="btn btn-ghost" href="#install">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8 13 3.6v4.1c0 3-2 5.4-5 6.5-3-1.1-5-3.5-5-6.5V3.6L8 1.8Z"/><path d="m5.9 7.9 1.5 1.5 2.9-3"/></svg>
@@ -288,15 +289,15 @@
       <div class="two-col">
         <div>
           <ul class="checks steps">
-            <li><b>Download</b> <span class="mono">zerowallet-1.2.3-release.apk</span> from
-              <a href="https://github.com/CoreJBH/zerowallet/releases/latest" rel="noopener">Releases</a> — v1.2.3,
-              versionCode 24, <span class="mono">47,511,375 bytes</span>.</li>
+            <li><b>Download</b> <span class="mono">zerowallet-v1.3.0-vc25.apk</span> from
+              <a href="https://github.com/CoreJBH/zerowallet/releases/latest" rel="noopener">Releases</a> — v1.3.0,
+              versionCode 25, <span class="mono">47,615,871 bytes</span>.</li>
             <li><b>Allow “install unknown apps”</b> for the app you open it with, then install. Android 8.0 (API 26)
               or newer, <span class="mono">arm64-v8a</span> or <span class="mono">armeabi-v7a</span>.</li>
             <li><b>Create a wallet</b> on 12 or 24 words and write the phrase down. It is sealed with a key bound to
               the phone's lock, so removing that lock makes the stored copy unreadable — the words are the way back.</li>
             <li><b>Coming from 1.1.x?</b> That build was debug-signed and carries another package id, so it cannot be
-              updated in place. Write the recovery phrase down, install 1.2.3, restore from the words or from a
+              updated in place. Write the recovery phrase down, install 1.3.0, restore from the words or from a
               <span class="mono">.zwbackup</span>, and only then uninstall the old one.</li>
           </ul>
           <p class="mono" style="margin-top:22px">Channel funds need an on-chain reserve of about 1% of the channel
@@ -306,23 +307,23 @@
 
         <div class="verify">
           <div class="verify-head">
-            <h3>SHA-256 · zerowallet-1.2.3-release.apk</h3>
+            <h3>SHA-256 · zerowallet-v1.3.0-vc25.apk</h3>
             <button class="copy" type="button" data-copy="apk-sha">copy</button>
           </div>
           <p class="mono" style="margin:0">Check this before you install. If the hash differs, the file is not the
             build that was published.</p>
           <div class="hash">
-            <code id="apk-sha">9258b70abb8d89cd526ca44a19e29227c56fb7048460a1ea3957d0893f5d50f7</code>
+            <code id="apk-sha">79601ff263eb3033247b0961856fce062eb1b99beaea9a945253a0e417cfbb13</code>
           </div>
-          <pre class="cmd wrap"><span class="p">$</span> sha256sum zerowallet-1.2.3-release.apk
-9258b70abb8d89cd526ca44a19e29227c56fb7048460a1ea3957d0893f5d50f7</pre>
-          <pre class="cmd"><span class="p">$</span> apksigner verify --print-certs zerowallet-1.2.3-release.apk
+          <pre class="cmd wrap"><span class="p">$</span> sha256sum zerowallet-v1.3.0-vc25.apk
+79601ff263eb3033247b0961856fce062eb1b99beaea9a945253a0e417cfbb13</pre>
+          <pre class="cmd"><span class="p">$</span> apksigner verify --print-certs zerowallet-v1.3.0-vc25.apk
 <span class="p">#</span> certificate SHA-256 64:58:AE:51:18:0A:19:F0:…:8F:3B:A7
-<span class="p">#</span> com.corejbh.zerowallet · versionCode 24</pre>
+<span class="p">#</span> com.corejbh.zerowallet · versionCode 25</pre>
           <p class="mono" style="margin:16px 0 0">The APK is built by the repository's CI from a signed
             <span class="mono">assembleRelease</span> run, with 380 unit tests passing on both the debug and the
             release variant before it is attached. It is signed with the same release key as every build since 1.2.0,
-            so 1.2.3 installs over 1.2.2 and keeps the wallet.</p>
+            so 1.3.0 installs over 1.2.3 and keeps the wallet.</p>
         </div>
       </div>
     </div>
@@ -341,7 +342,7 @@
         <div class="limit"><h3>Not a hosted wallet</h3><p>Nobody recovers a channel for you and no service keeps a copy. Backups exist when you save one, from the phone, yourself.</p></div>
         <div class="limit"><h3>Inbound Lightning needs reachability</h3><p>A phone behind carrier NAT cannot accept inbound connections without port forwarding, which is most of what BOLT12 and receiving a first channel needs.</p></div>
         <div class="limit"><h3>Testnet3, not Testnet4</h3><p>ldk-node 0.7.0 exposes Testnet3; the wallet offers mainnet, signet and testnet3 only.</p></div>
-        <div class="limit"><h3>A wallet at 1.2.3</h3><p>Self-custody software under active development: keep only amounts you are willing to lose while the peer-to-peer flows get mileage.</p></div>
+        <div class="limit"><h3>A wallet at 1.3.0</h3><p>Self-custody software under active development: keep only amounts you are willing to lose while the peer-to-peer flows get mileage.</p></div>
       </div>
     </div>
   </section>
@@ -366,7 +367,7 @@
       </nav>
     </div>
     <div class="foot-note">
-      <span>ZeroWallet v1.2.3 · LDK Node 0.7.0 · com.corejbh.zerowallet</span>
+      <span>ZeroWallet v1.3.0 · LDK Node 0.7.0 · com.corejbh.zerowallet</span>
       <span>this page loads nothing from another host · no cookies · no analytics</span>
     </div>
   </div>
