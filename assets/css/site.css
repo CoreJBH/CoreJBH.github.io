@@ -2609,6 +2609,7 @@ h2 { font-weight: 700; }
 @media (max-width: 900px) { .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .shelf { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
 .shelf.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.shelf.two img.device { max-width: 420px; }
 @media (max-width: 720px) { .shelf.two { grid-template-columns: minmax(0, 1fr); } }
 
 .shelf figure {
@@ -2620,7 +2621,7 @@ h2 { font-weight: 700; }
 }
 .shelf img.device {
   width: 100%;
-  max-width: 320px;
+  max-width: 340px;
   height: auto;
   border: 0;
   border-radius: 0;
