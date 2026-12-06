@@ -597,10 +597,10 @@
           <h3>Every peer's own rate</h3>
           <p>Each row of the peer list shows its own down/up rate and a dot that lights while that peer is moving
             bytes — and goes out by itself when the sampler stops, so a stale sample never makes a peer look busy.
-            The flag is painted on a canvas: a 20×14 dp rectangle in the app's three blues, with the shapes that make a
-            country readable at that size — bands, a Nordic cross with its fimbriation, a crescent, a checkered shield, a
-            canton — for 24 countries, and the two letters in cyan on navy for a country it cannot draw, because a
-            made-up flag would be a lie about where a peer is. Two lines a row, the country name beside the address, and
+            The flag is drawn in the app, not pasted from an emoji font: a 20×14 dp rectangle with the shapes that make
+            a country readable at that size — bands, a Nordic cross with its fimbriation, a crescent, a checkered shield,
+            a canton — from a table that covers 250 countries and territories. A code it cannot place gets its two
+            letters instead, because a made-up flag would be a lie about where a peer is. Two lines a row, the country name beside the address, and
             the round-trip figure eases between samples. The country table is bundled inside the APK, so no address is sent to a GeoIP
             service.</p>
           <span class="where">NodeScreen.kt · Flags.kt · GeoIp.kt table, bundled in the APK</span>
@@ -790,7 +790,7 @@
       <div class="limits">
         <div class="limit"><h3>Release-signed, not reproducible</h3><p>The APK is signed with the release key, but it is not byte-for-byte reproducible — a build timestamp and the signing block differ. Rebuild it if you need a binary you fully trust.</p></div>
         <div class="limit"><h3>ARM64 only</h3><p>Built for <span class="mono">arm64-v8a</span> phones. x86 and 32-bit ARM devices are not supported.</p></div>
-        <div class="limit"><h3>Flags cover 24 countries</h3><p>KR, US, JP, DE, GB, CH, TW, HR, NO, FR, NL, CA, SG, AU, FI, SE, CN, RU, IN, BR, PL, IT, ES and VN are drawn on the canvas; a peer from anywhere else gets its two letters in cyan on navy instead of a flag made up for it. A screen reader skips the drawing itself — the row still prints the code and the country name beside the address.</p></div>
+        <div class="limit"><h3>Flags are drawings, not photographs</h3><p>Each flag is painted from a small set of shapes at 20×14 dp, which reads at that size but is not an accurate national flag; a code the bundled table cannot place gets its two letters instead of a flag made up for it. A screen reader skips the drawing — the row still prints the code and the country name beside the address.</p></div>
         <div class="limit"><h3>Not a wallet</h3><p><span class="mono">ENABLE_WALLET=OFF</span>. PocketCore never creates, stores or accepts private keys, seed phrases or WIF strings.</p></div>
         <div class="limit"><h3>The wallet servers are open on the phone</h3><p>Loopback only, but unauthenticated, as an Electrum and an Esplora server are: any app on the phone can ask whether a scripthash it already guessed is watched and read that balance. Neither index can be enumerated, so the exposure is a yes/no about an address somebody already had. The Esplora port also refuses a request whose <span class="mono">Host</span> or <span class="mono">Origin</span> is not loopback, so a page in the phone's browser cannot read it — a native app on the phone still can.</p></div>
         <div class="limit"><h3>Pruned lookups</h3><p>On a pruned node, old block bodies are gone. Those lookups show the verified header, not the full block.</p></div>
