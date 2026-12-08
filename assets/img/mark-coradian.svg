@@ -1,13 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Coradian mark: a tesseract in the app's cyan">
   <!-- the same tesseract as favicon.svg, drawn in the app's own palette: the
-       front card's #00D8EB for the outer frame, the back card's #168296 for the
-       inner cube so it sits a step deeper, and #0FB5C9 on the edges between
-       them. No blur filter here — the lines stay crisp at 28 px, and the only
-       light around the mark is the faint drop-shadow the page adds. -->
-  <g fill="none" stroke="#00d8eb" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+       app's neon #00E5FF for the outer frame, a slightly lighter #2CEBFF on the
+       edges between the cards, and a vivid #66F2FF on the inner cube so it sits
+       a step brighter than the frame. No blur filter here — the lines stay crisp
+       at 28 px, and the only light around the mark is the drop-shadow the page
+       adds. -->
+  <g fill="none" stroke="#00e5ff" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
     <path d="M24 3 42 13.5 42 34.5 24 45 6 34.5 6 13.5Z"/>
-    <path d="M24 15.2 31.5 19.5 31.5 28.5 24 32.8 16.5 28.5 16.5 19.5Z" stroke="#168296"/>
-    <path d="M24 3v12.2M42 13.5 31.5 19.5M42 34.5 31.5 28.5M6 34.5 16.5 28.5M6 13.5 16.5 19.5" stroke="#0fb5c9" stroke-width="1.7"/>
+    <path d="M24 15.2 31.5 19.5 31.5 28.5 24 32.8 16.5 28.5 16.5 19.5Z" stroke="#66f2ff"/>
+    <path d="M24 3v12.2M42 13.5 31.5 19.5M42 34.5 31.5 28.5M6 34.5 16.5 28.5M6 13.5 16.5 19.5" stroke="#2cebff" stroke-width="1.7"/>
     <path d="M24 15.2 24 3M24 32.8v12.2"/>
   </g>
 </svg>
