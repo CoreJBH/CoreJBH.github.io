@@ -140,7 +140,8 @@
             <div><dt>engines</dt><dd>llama.cpp · whisper.cpp</dd></div>
           </dl>
           <p class="mono" style="color:var(--muted);font-size:11.5px;letter-spacing:.06em;margin-top:18px">
-            both engines are vendored under app/src/main/cpp, with their licences in the APK
+            both engines are vendored under app/src/main/cpp, with their licences in the APK — the two native libraries
+            are 1.93 MB and 0.90 MB of the 5.37 MB
           </p>
         </div>
 
@@ -187,6 +188,10 @@ vault moves with it</span></pre>
             actually has, with the reason the top row won printed beside its star. The default is
             <span class="mono">Qwen3.5-2B-Q4_K_M</span>, about 1.2 GB, and a <span class="mono">.gguf</span> you already
             have can be imported instead.</p>
+          <p>The look changed with it: pure <span class="mono">#000000</span>, one cyan for every letter and every line,
+            no grids or statistics bar, one line of welcome text under the cube and a slim pill at the bottom. The
+            launcher icon is the v1.0.0 dual-card mark redrawn at 82%, so it sits at the same weight as the sibling
+            apps.</p>
         </div>
         <figure class="shot" style="max-width:330px">
           <img src="../assets/img/coradian-v1.1-drawer.webp?v=2026-12-09b" width="824" height="1830" alt="The Coradian v1.1.0 drawer, drawn from the app's own layout: a 292dp panel headed CORADIAN with a close glyph, two lit pills reading AI 켜짐 and Qwen3.5-2B-Q4_K_M, a rounded search field, a folder tree with Research and Journal expanded over Bitcoin Research, Cypherpunk Manifesto and 2026-12-08, then Welcome to Coradian and Markdown Syntax at the root, and six line icons along the bottom" loading="lazy" decoding="async">
@@ -413,9 +418,10 @@ vault moves with it</span></pre>
         <div class="card">
           <p class="kicker">PERMISSION</p>
           <h3>android.permission.INTERNET</h3>
-          <p>The only permission in the manifest. No storage, location, camera, contacts or microphone permission, and
-            system backup is disabled. The socket is used by the model shop and the <span class="mono">Web</span>
-            switch and nothing else: no account, no analytics, no telemetry, and the app writes no logs.</p>
+          <p>One permission is asked of you: <span class="mono">INTERNET</span>. No storage, location, camera, contacts
+            or microphone permission, and system backup is disabled. The socket is used by the model shop and the
+            <span class="mono">Web</span> switch and nothing else: no account, no analytics, no telemetry, and the app
+            writes no logs.</p>
         </div>
         <div class="card">
           <p class="kicker">WHAT LEAVES</p>
@@ -510,7 +516,7 @@ vault moves with it</span></pre>
           <pre class="cmd wrap"><span class="p">$</span> sha256sum coradian-v1.1.0.apk
 f59eacb1fe04a53c3760a0c6e700b1b2fdfad1b19ed5a84a7e8bc5d99f7d19a2</pre>
           <pre class="cmd wrap"><span class="p">$</span> apksigner verify --print-certs coradian-v1.1.0.apk
-<span class="p">#</span> signer CN=Coradian, O=Coradian, C=KR · v2 scheme · RSA 4096
+<span class="p">#</span> signer CN=Coradian, OU=Mobile, O=Coradian, L=Gumi, C=KR · v2 scheme · RSA 4096
 <span class="p">#</span> certificate SHA-256 1a5e1aec517513901bbee5683f7ae4bc500ca7e3567c95bf9eacdfa8a6d59e6e
 <span class="p">#</span> com.corejbh.coradian · versionCode 2 · label Coradian</pre>
           <p class="mono" style="margin:16px 0 0">190 JVM unit tests pass on this tree — the Markdown parser and its
