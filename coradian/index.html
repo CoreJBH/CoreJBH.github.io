@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coradian — a Markdown vault with an on-device agent</title>
-<meta name="description" content="Coradian keeps every note as a plain .md file under filesDir/vault/, with [[WikiLinks]], #tags and backlinks. v1.1.1 puts llama.cpp on the engine that reads Qwen3.5 — the 1.2 GB Qwen3.5-2B file v1.1.0 downloaded and could not load now loads — while whisper.cpp transcribes voice memos and .docx/.hwpx/.pdf text is read locally. One permission — INTERNET — for a model you chose and an optional DuckDuckGo lookup; note text never leaves the phone.">
+<meta name="description" content="Coradian keeps every note as a plain .md file under filesDir/vault/, with [[WikiLinks]], #tags and backlinks. In v1.1.2 the llama.cpp model on the phone answers instead of thinking out loud — the reasoning block is closed at the prompt and filtered from the stream — while whisper.cpp transcribes voice memos and .docx/.hwpx/.pdf text is read locally. One permission — INTERNET — for a model you chose and an optional DuckDuckGo lookup; note text never leaves the phone.">
 <meta name="author" content="CoreJBH">
 <meta name="theme-color" content="#05080F">
 <meta name="color-scheme" content="dark">
@@ -15,9 +15,9 @@
 <meta name="apple-mobile-web-app-title" content="CoreJBH">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Coradian — a Markdown vault with an on-device agent">
-<meta property="og:description" content="Notes are .md files in filesDir/vault/, and in v1.1.1 a llama.cpp model on the phone reads and writes them. One permission: INTERNET, for a model you chose and an optional web search.">
+<meta property="og:description" content="Notes are .md files in filesDir/vault/, and a llama.cpp model on the phone reads and writes them — in v1.1.2 it answers instead of thinking out loud. One permission: INTERNET, for a model you chose and an optional web search.">
 <meta property="og:url" content="https://corejbh.github.io/coradian/">
-<meta property="og:image" content="https://corejbh.github.io/assets/img/og-coradian.png?v=2026-12-09c">
+<meta property="og:image" content="https://corejbh.github.io/assets/img/og-coradian.png?v=2026-12-09d">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://corejbh.github.io/coradian/">
 <link rel="icon" href="../assets/img/icon-coradian-32.png?v=2026-12-08a" sizes="32x32" type="image/png">
@@ -54,9 +54,9 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <div class="badge-row">
-          <span class="badge live">v1.1.1 released</span>
+          <span class="badge live">v1.1.2 released</span>
           <span class="badge">on-device agent</span>
-          <span class="badge">200 unit tests &middot; 0 lint errors</span>
+          <span class="badge">220 unit tests &middot; 0 lint errors</span>
           <span class="badge">Android 8.0+ &middot; arm64-v8a</span>
           <span class="badge">7.62 MB</span>
           <span class="badge">MIT</span>
@@ -66,16 +66,17 @@
           <h1 class="wordmark">Coradian</h1>
         </div>
         <p class="lead" style="margin-top:20px">A notes app whose notes are files, with an agent that runs on the phone beside them.
-          Every note is a real Markdown file under <span class="mono">filesDir/vault/</span>, and in v1.1.1 a
+          Every note is a real Markdown file under <span class="mono">filesDir/vault/</span>, and a
           <span class="mono">llama.cpp</span> model on the CPU reads that folder (the Qwen3.5-2B file v1.1.0
-          downloaded and could not load is the one this build loads), answers from it, and can write a note back as an
+          downloaded and could not load is the one this build loads), answers from it — in v1.1.2 in the language you
+          asked in, rather than spending the turn reasoning in English — and can write a note back as an
           ordinary <span class="mono">.md</span> file. The APK asks for one permission —
           <span class="mono">INTERNET</span> — which pays for a model you chose to download and a DuckDuckGo lookup while
           <span class="mono">Web</span> is on. The notes themselves never leave the phone.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/CoreJBH/coradian/releases/download/v1.1.1/coradian-v1.1.1.apk" rel="noopener">
+          <a class="btn btn-primary" href="https://github.com/CoreJBH/coradian/releases/download/v1.1.2/coradian-v1.1.2.apk" rel="noopener">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
-            Download APK · v1.1.1
+            Download APK · v1.1.2
           </a>
           <a class="btn btn-ghost" href="#install">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8 13 3.6v4.1c0 3-2 5.4-5 6.5-3-1.1-5-3.5-5-6.5V3.6L8 1.8Z"/><path d="m5.9 7.9 1.5 1.5 2.9-3"/></svg>
@@ -89,8 +90,8 @@
       </div>
 
       <figure class="hero-shot">
-        <img src="../assets/img/coradian-v1.1-home.webp?v=2026-12-09c" width="824" height="1830" alt="The Coradian v1.1.1 home screen, drawn from the app's own layout: a hairline top bar with a sidebar glyph on the left and a refresh, a plus and a menu on the right, a cyan 4D hypercube wireframe in the middle of a pure black field, the line 무엇을 도와드릴까요? below it in mono cyan, and a slim input pill at the bottom holding the hint 질문하거나 노트를 검색하세요, a paperclip, a microphone and a send arrow" decoding="async">
-        <figcaption>The v1.1.1 home · drawn from the app's layout</figcaption>
+        <img src="../assets/img/coradian-v1.1-home.webp?v=2026-12-09d" width="824" height="1830" alt="The Coradian v1.1.2 home screen, drawn from the app's own layout: a hairline top bar with a sidebar glyph on the left and a refresh, a plus and a menu on the right, a slim cyan 4D hypercube line drawing at the centre of a pure black field, the line 무엇을 도와드릴까요? below it in mono cyan, and a slim input pill at the bottom holding the hint 질문하거나 노트를 검색하세요, a paperclip, a microphone and a send arrow" decoding="async">
+        <figcaption>The v1.1.2 home · a 108dp line drawing · drawn from the app's layout</figcaption>
       </figure>
     </div>
   </section>
@@ -121,12 +122,12 @@
           yourself. Creating a note writes a file, renaming one renames its file and rewrites the links that pointed at
           its title, deleting one deletes it, and saving replaces the file in a single atomic step — so a note is never
           half-written, and nothing can drift from what is on disk because nothing else holds a copy.</p>
-        <p>Opening the vault reads the folder. v1.1.1 starts with an empty vault — the home screen is a blank canvas,
+        <p>Opening the vault reads the folder. The app starts with an empty vault — the home screen is a blank canvas,
           so nothing is written for you and the first note is yours. A vault that already exists is never touched: the
           four samples v1.0.0 seeded stay exactly where they were, and an upgraded vault appears at the root of the new
           drawer. Search is an AND over the words you type, tested against each note's title, path and body, with the
           number of notes left beside the field. There is no account screen, because there is no account.</p>
-        <p>The drawer is a view of that tree, and in v1.1.1 its order is yours: drag a note by the handle at its right
+        <p>The drawer is a view of that tree, and its order is yours: drag a note by the handle at its right
           edge within its folder, or a folder within its parent, and the drawer keeps the order — in the app's own
           preferences, per folder, never in the notes. Anything the saved order does not mention falls in
           alphabetically after it, so a note cannot vanish from the list by being new. It is a view and not a file:
@@ -137,11 +138,11 @@
         <div>
           <dl class="facts">
             <div><dt>package</dt><dd>com.corejbh.coradian</dd></div>
-            <div><dt>version</dt><dd>1.1.1 · versionCode 3</dd></div>
+            <div><dt>version</dt><dd>1.1.2 · versionCode 4</dd></div>
             <div><dt>Android</dt><dd>8.0+ (API 26)</dd></div>
             <div><dt>built against</dt><dd>API 36 (Android 16)</dd></div>
             <div><dt>vault</dt><dd>filesDir/vault/*.md</dd></div>
-            <div><dt>APK</dt><dd>7,994,124 bytes</dd></div>
+            <div><dt>APK</dt><dd>7,994,128 bytes</dd></div>
             <div><dt>ABI</dt><dd>arm64-v8a only</dd></div>
             <div><dt>engines</dt><dd>llama.cpp · whisper.cpp</dd></div>
           </dl>
@@ -196,6 +197,24 @@ vault moves with it</span></pre>
             put on the phone is the file that loads, and there is nothing to download again. A failure that remains now
             names its cause: an empty file, a saved web page, an architecture this build cannot read, a model too large
             for the phone's memory — and the engine's own words are appended to the generic one.</p>
+          <p>v1.1.2 is about the answer that engine gives. Qwen3.5 opens every turn with a reasoning block, and
+            <span class="mono">llama.cpp</span> applies a GGUF template through
+            <span class="mono">llama_chat_apply_template</span>, which reads a Qwen3.5 template as plain ChatML and so
+            never asks it for <span class="mono">enable_thinking=false</span>. On the phone the question
+            <span class="mono">회사 비밀번호좀</span> spent 42 seconds and the whole 512-token budget inside that block
+            and reached neither a tool call nor a Korean word. This build closes the block before the model writes a
+            single token: the assistant header is followed by the empty, already-closed block Qwen's own template
+            writes when thinking is off, so generation starts on the tool call or on the answer. Which models get it
+            comes from the GGUF header — <span class="mono">qwen3</span>, <span class="mono">qwen35</span>,
+            <span class="mono">qwen3next</span>, <span class="mono">qwen3moe</span>,
+            <span class="mono">qwen3vl</span> — not from a list of file names that could drift.</p>
+          <p><span class="mono">ThinkFilter</span> is the second line of defence behind the prompt: it drops
+            <span class="mono">&lt;think&gt; … &lt;/think&gt;</span> while the tokens are still arriving, holds back a
+            tag split across pieces, and drops a block that never closes instead of printing half a thought. A turn now
+            has <span class="mono">1024</span> tokens instead of 512 — room for a tool call and its reply in one go —
+            and a turn that ends without visible text says so in one line
+            (<span class="mono">모델이 답을 쓰지 못하고 끝났습니다…</span>) instead of leaving a blank bubble. The empty
+            turn, the filter and the prefill each have unit tests.</p>
           <p>What it can do is a fixed, small set of tools over the vault and the web. The model proposes the call, the
             app runs it and hands back the result, and each call appears in the conversation as one quiet line rather
             than a panel. A note the model writes is a normal file: it opens in the editor, renames, moves and deletes
@@ -206,26 +225,44 @@ vault moves with it</span></pre>
             have can be imported instead.</p>
           <p>The look is the release's other half: pure <span class="mono">#000000</span>, one cyan for every letter and
             every line, no grids or statistics bar, one line of welcome text under the mark and a slim pill at the
-            bottom. v1.1.1 redraws the mark as what it always claimed to be — sixteen corners, thirty-two struts, a
+            bottom. v1.1.1 redrew the mark as what it always claimed to be — sixteen corners, thirty-two struts, a
             rotation in x–w with a slow y–w drift, <span class="mono">d4 = 2.8</span> and
-            <span class="mono">d3 = 4.0</span>, ~1.9 dp of <span class="mono">#00E5FF</span> far and
-            <span class="mono">#2CEBFF</span> near. The old projection collapsed those sixteen corners into four once a
-            revolution and drew a flat square with an X through it; a unit test now sweeps a full turn and refuses any
-            angle that does. It drifts at 0.26 rad/s while idle and 0.34 rad/s while a model answers — the mark says
-            “working” with a breath of glow, not by spinning — and the splash is the app's own icon, fading into a home
-            screen whose cube is already drawing underneath it. The launcher icon is the v1.0.0 dual-card mark redrawn
-            at 82%, so it sits at the same weight as the sibling apps.</p>
+            <span class="mono">d3 = 4.0</span>, <span class="mono">#00E5FF</span> far and
+            <span class="mono">#2CEBFF</span> near — and v1.1.2 makes it a line: <span class="mono">108.dp</span>
+            instead of 176, a <span class="mono">1.05.dp</span> pen instead of 1.9, the halo at 0.03 and the glow
+            passes turned down, so on <span class="mono">#000000</span> it reads as a drawing rather than a lit cage.
+            The same projection, at <span class="mono">26.dp</span> with a <span class="mono">0.85.dp</span> pen and no
+            halo, turns in the assistant row beside <span class="mono">생각 중</span> while the model has the question
+            and has not spoken; a <span class="mono">22.dp</span> one turns under the streaming answer with
+            <span class="mono">답변 중</span>. The three dots are gone. A model that is actually loading says
+            <span class="mono">모델 불러오는 중</span> for that moment, and the welcome line is printed once, not
+            twice. The old projection collapsed those sixteen corners into four once a revolution and drew a flat square
+            with an X through it; a unit test sweeps a full turn and refuses any angle that does. It drifts at
+            0.26 rad/s while idle and 0.34 rad/s while a model answers — the mark says “working” with a breath of
+            glow, not by spinning — and the splash is the app's own icon, fading into a home screen whose cube is
+            already drawing underneath it. The launcher icon is the v1.0.0 dual-card mark redrawn at 82%, so it sits at
+            the same weight as the sibling apps.</p>
           <p>Small things moved with it: the welcome line types itself once per launch, a new note opens in the editor
             rather than the preview, and the input pill is just an input — the <span class="mono">웹 켜짐</span> switch
             moved into Settings, where <span class="mono">Web</span> is still on by default.</p>
         </div>
         <figure class="shot" style="max-width:330px">
-          <img src="../assets/img/coradian-v1.1-drawer.webp?v=2026-12-09c" width="824" height="1830" alt="The Coradian v1.1.1 drawer, drawn from the app's own layout: a 292dp panel headed CORADIAN with a close glyph, two lit pills reading AI 켜짐 and Qwen3.5-2B-Q4_K_M, a rounded search field hinted 제목과 내용 검색, a folder tree with Research and Journal expanded over Bitcoin Research, Cypherpunk Manifesto and 2026-12-08, then Welcome to Coradian and Markdown Syntax at the root, a six-dot grip handle on every row, and five line icons along the bottom" loading="lazy" decoding="async">
+          <img src="../assets/img/coradian-v1.1-drawer.webp?v=2026-12-09d" width="824" height="1830" alt="The Coradian v1.1.2 drawer, drawn from the app's own layout: a 292dp panel headed CORADIAN with a close glyph, two lit pills reading AI 켜짐 and Qwen3.5-2B-Q4_K_M, a rounded search field hinted 제목과 내용 검색, a folder tree with Research and Journal expanded over Bitcoin Research, Cypherpunk Manifesto and 2026-12-08, then Welcome to Coradian and Markdown Syntax at the root, a six-dot grip handle on every row, and five line icons along the bottom" loading="lazy" decoding="async">
           <figcaption>The drawer · drawn from the app's layout</figcaption>
         </figure>
       </div>
 
       <div class="spec-grid" style="margin-top:30px">
+        <article class="spec reveal">
+          <p class="sym">ThinkingMode · ThinkFilter</p>
+          <h3>An answer, not a thought</h3>
+          <p>The prompt ends with a closed, empty reasoning block, so a Qwen3-family model starts on the answer; the
+            filter then drops anything between <span class="mono">&lt;think&gt;</span> and
+            <span class="mono">&lt;/think&gt;</span> while it streams — split tags included — and discards a block that
+            never closes. Neither the raw tags nor a turn's worth of English reasoning reaches the bubble.</p>
+          <span class="where">ai/ThinkingMode.kt · ai/ThinkFilter.kt</span>
+        </article>
+
         <article class="spec reveal">
           <p class="sym">search_notes(query)</p>
           <h3>A substring, not a vector</h3>
@@ -262,14 +299,18 @@ vault moves with it</span></pre>
         </article>
 
         <article class="spec reveal">
-          <p class="sym">llama.cpp v1.1.1</p>
+          <p class="sym">llama.cpp · qwen35</p>
           <h3>An engine that reads the file</h3>
           <p><span class="mono">Qwen3.5-2B-Q4_K_M</span> is a GGUF v3 of 320 tensors declaring
-            <span class="mono">general.architecture = qwen35</span>, and v1.1.1's engine is the one that knows that
-            name. The header — the magic and the architecture — is parsed out of a 256 KiB window before a gigabyte is
+            <span class="mono">general.architecture = qwen35</span>, and the engine has known that name since app
+            v1.1.1 (llama.cpp <span class="mono">1.1.1</span>). The header — the magic and the architecture — is parsed
+            out of a 256 KiB window before a gigabyte is
             mapped, a download is checked before it is renamed into place (no HTML, no short body, the first four bytes
             <span class="mono">GGUF</span>), and the JNI ABI marker is at 3 so a stale <span class="mono">.so</span> is
-            caught instead of crashing at the first question.</p>
+            caught instead of crashing at the first question. Since v1.1.2 the native engines also rebuild whenever
+            their sources change: <span class="mono">ExternalProject_Add</span> for both JNI wrappers runs with
+            <span class="mono">BUILD_ALWAYS ON</span>, so a stamp file can no longer hand the build the previous
+            <span class="mono">libcoradian_*.so</span>.</p>
           <span class="where">app/src/main/cpp/llama · ai/LlamaBridge.kt · ai/ModelStore.kt</span>
         </article>
 
@@ -304,10 +345,31 @@ vault moves with it</span></pre>
       </div>
 
       <p class="mono" style="color:var(--muted);font-size:11.5px;letter-spacing:.06em;margin-top:26px;line-height:1.9">
-        both stills on this page are drawings of the v1.1.1 layout, measured from the Compose sources — not captures of
+        the three stills on this page are drawings of the v1.1.2 layout, measured from the Compose sources — not captures of
         an installed build. The mark on the home screen is the tesseract of <span class="mono">Tesseract.kt</span>
-        projected at one angle of its drift, not a screenshot of a phone.
+        projected at one angle of its drift, at the size and pen the welcome screen draws it with —
+        <span class="mono">108.dp</span>, <span class="mono">1.05.dp</span> — not a screenshot of a phone.
       </p>
+
+      <div class="two-col" style="margin-top:38px">
+        <figure class="shot" style="max-width:330px">
+          <img src="../assets/img/coradian-v1.1-chat.webp?v=2026-12-09d" width="824" height="1830" alt="The Coradian v1.1.2 conversation, drawn from the app's own layout: the question 내 노트에 비트코인 얘기 있어? in a bordered bubble on the right, one quiet tool line reading 노트 검색 중 · ok under a search glyph, the answer in mono cyan with its 12.4s · Qwen3.5-2B-Q4_K_M line under it, a second question 그 노트 요약해줘, then a streaming answer with a small 22dp hypercube turning beside the word 답변 중, and a stop square in the input pill" loading="lazy" decoding="async">
+          <figcaption>The conversation · a tool line, an answer, and the small mark</figcaption>
+        </figure>
+        <div class="prose">
+          <p>What the release changes is easiest to see in a conversation. The question goes out, the model asks for a
+            tool, the line <span class="mono">노트 검색 중 · ok</span> is the whole of the tool's report, and the answer
+            arrives in Korean — no <span class="mono">&lt;think&gt;</span>, no English reasoning, no wall of tags.
+            Under a streaming answer a <span class="mono">22.dp</span> hypercube turns beside
+            <span class="mono">답변 중</span>, where the three dots used to sit; before the first token the same row is
+            a <span class="mono">26.dp</span> mark beside <span class="mono">생각 중</span>. Both are the same
+            sixteen-corner projection as the welcome mark, with a <span class="mono">0.85.dp</span> pen and the halo
+            switched off, because a halo the size of a fingertip is only blur.</p>
+          <p>Nothing in that still is a capture of a phone: the layout, the type sizes and the mark's geometry are
+            measured from the Compose sources and drawn, as the rest of the page's images are. The elapsed
+            <span class="mono">12.4s</span> is the one number there that is a placeholder.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -448,7 +510,7 @@ vault moves with it</span></pre>
       <div class="sec-head">
         <span class="idx">05 / THE NETWORK</span>
         <h2>One permission, and what it pays for</h2>
-        <p>v1.0.0 declared no <span class="mono">INTERNET</span> permission at all. v1.1.0 added it and v1.1.1 keeps
+        <p>v1.0.0 declared no <span class="mono">INTERNET</span> permission at all. v1.1.0 added it and v1.1.2 keeps
           it, for two jobs, both of which you start — and the notes stay where they were.</p>
       </div>
 
@@ -518,18 +580,17 @@ vault moves with it</span></pre>
       <div class="two-col">
         <div>
           <ul class="checks steps">
-            <li><b>Download</b> <span class="mono">coradian-v1.1.1.apk</span> from
-              <a href="https://github.com/CoreJBH/coradian/releases/tag/v1.1.1" rel="noopener">Releases</a> — v1.1.1,
-              versionCode 3, <span class="mono">7,994,124 bytes</span>.</li>
+            <li><b>Download</b> <span class="mono">coradian-v1.1.2.apk</span> from
+              <a href="https://github.com/CoreJBH/coradian/releases/tag/v1.1.2" rel="noopener">Releases</a> — v1.1.2,
+              versionCode 4, <span class="mono">7,994,128 bytes</span>.</li>
             <li><b>Allow “install unknown apps”</b> for the app you open it with, then install. Android 8.0 (API 26)
               or newer, <span class="mono">arm64-v8a</span> only — there is no x86_64 build, so it will not install on
               an Intel Chromebook or an x86 emulator.</li>
-            <li><b>Upgrading from v1.1.0</b> needs no uninstall — nor from v1.0.0: the APK is signed with the same
-              release key, so it installs over the old one. The vault is untouched (same folder, same
-              <span class="mono">.md</span> files, same links), and the 1.2 GB
-              <span class="mono">Qwen3.5-2B-Q4_K_M</span> that v1.1.0 downloaded and could not load is the file this
-              build reads, so there is nothing to download again. A flat v1.0.0 vault appears at the root of the
-              drawer, and an order the drawer already saved is left as it was.</li>
+            <li><b>Upgrading from v1.1.1</b> needs no uninstall — nor from v1.1.0 or v1.0.0: the APK is signed with the
+              same release key, so it installs over the old one. The vault is untouched (same folder, same
+              <span class="mono">.md</span> files, same links) and the 1.2 GB
+              <span class="mono">Qwen3.5-2B-Q4_K_M</span> already on the phone is the model it runs, so there is
+              nothing to download again. An order the drawer already saved is left as it was.</li>
             <li><b>The APK carries no model</b> — both engines are inside the 7.62 MB, but the weights are not. The
               model shop downloads one you choose (the default is about 1.2 GB), or you import a
               <span class="mono">.gguf</span> you already have.</li>
@@ -547,27 +608,28 @@ vault moves with it</span></pre>
 
         <div class="verify">
           <div class="verify-head">
-            <h3>SHA-256 · coradian-v1.1.1.apk</h3>
+            <h3>SHA-256 · coradian-v1.1.2.apk</h3>
             <button class="copy" type="button" data-copy="apk-sha">copy</button>
           </div>
           <p class="mono" style="margin:0">Check this before you install. If the hash differs, the file is not the
             build that was published.</p>
           <div class="hash">
-            <code id="apk-sha">7f6d3929e2501b9858f9f04ee55f4efce1241af96747bc77baf20703ee52113a</code>
+            <code id="apk-sha">f9fd609959220e21b45dd174109aaab47f7604d3cd96e8194e22ef03bcd38493</code>
           </div>
-          <pre class="cmd wrap"><span class="p">$</span> sha256sum coradian-v1.1.1.apk
-7f6d3929e2501b9858f9f04ee55f4efce1241af96747bc77baf20703ee52113a</pre>
-          <pre class="cmd wrap"><span class="p">$</span> apksigner verify --print-certs coradian-v1.1.1.apk
+          <pre class="cmd wrap"><span class="p">$</span> sha256sum coradian-v1.1.2.apk
+f9fd609959220e21b45dd174109aaab47f7604d3cd96e8194e22ef03bcd38493</pre>
+          <pre class="cmd wrap"><span class="p">$</span> apksigner verify --print-certs coradian-v1.1.2.apk
 <span class="p">#</span> signer CN=Coradian, OU=Mobile, O=Coradian, L=Gumi, C=KR · v2 scheme · RSA 4096
 <span class="p">#</span> certificate SHA-256 1a5e1aec517513901bbee5683f7ae4bc500ca7e3567c95bf9eacdfa8a6d59e6e
-<span class="p">#</span> com.corejbh.coradian · versionCode 3 · label Coradian</pre>
-          <p class="mono" style="margin:16px 0 0">200 JVM unit tests pass on this tree — the Markdown parser and its
+<span class="p">#</span> com.corejbh.coradian · versionCode 4 · label Coradian</pre>
+          <p class="mono" style="margin:16px 0 0">220 JVM unit tests pass on this tree — the Markdown parser and its
             inline runs, <span class="mono">[[WikiLink]]</span> and <span class="mono">#tag</span> extraction, the
             backlink index, the tesseract's silhouette over a full turn, the drawer's saved order, vault file CRUD
             including the rename rewrite, the ZIP round trip with its path-traversal rejection, the tool-call parser,
-            the model ranking and the Office and PDF readers — and <span class="mono">:app:lintDebug</span> reports 0
-            errors before the APK is built. It is signed with the Coradian release key, never the debug key: the build
-            stops rather than produce an unsigned artifact.</p>
+            the thinking prefill and the streaming filter, the model ranking and the Office and PDF readers — and
+            <span class="mono">:app:lintDebug</span> reports 0 errors (24 warnings) before the APK is built. It is
+            signed with the Coradian release key, never the debug key: the build stops rather than produce an unsigned
+            artifact.</p>
         </div>
       </div>
     </div>
@@ -582,7 +644,7 @@ vault moves with it</span></pre>
           every day.</p>
       </div>
       <div class="limits">
-        <div class="limit"><h3>The stills are drawings</h3><p>Every image on this page is measured from the v1.1.1 Compose sources and drawn from them — no phone was held up to a camera for this release. Layout, colour and the tesseract's geometry come from the code; how warm the phone gets and how long the first token takes are not on this page, because nothing here measured them.</p></div>
+        <div class="limit"><h3>The stills are drawings</h3><p>Every image on this page is measured from the v1.1.2 Compose sources and drawn from them — no phone was held up to a camera for this release. Layout, colour and the tesseract's geometry come from the code; how warm the phone gets and how long the first token takes are not on this page, because nothing here measured them. The chat still's 12.4s line is a placeholder number.</p></div>
         <div class="limit"><h3>arm64-v8a only</h3><p>There is no x86_64 build, so the app does not install on an x86 emulator or an Intel Chromebook. The native engines are the reason.</p></div>
         <div class="limit"><h3>A small model, answering</h3><p>A 2B model at <span class="mono">Q4_K_M</span> is a phone-sized model: it is useful over notes it just read and unreliable outside them. The tools are what keep it honest, and the limits are why it needs them.</p></div>
         <div class="limit"><h3>No semantic search</h3><p><span class="mono">search_notes</span> is a case-insensitive substring match. Paraphrase that shares no word with the note will not find it.</p></div>
@@ -609,12 +671,12 @@ vault moves with it</span></pre>
       <nav class="foot-links" aria-label="Footer">
         <a href="../">CoreJBH</a>
         <a href="https://github.com/CoreJBH/coradian" rel="noopener">Source</a>
-        <a href="https://github.com/CoreJBH/coradian/releases/tag/v1.1.1" rel="noopener">Releases</a>
+        <a href="https://github.com/CoreJBH/coradian/releases/tag/v1.1.2" rel="noopener">Releases</a>
         <a href="https://github.com/CoreJBH/coradian/issues" rel="noopener">Issues</a>
       </nav>
     </div>
     <div class="foot-note">
-      <span>Coradian v1.1.1 · com.corejbh.coradian · Android 8.0+</span>
+      <span>Coradian v1.1.2 · com.corejbh.coradian · Android 8.0+</span>
       <span>this page loads nothing from another host · no cookies · no analytics</span>
     </div>
   </div>
