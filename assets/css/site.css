@@ -1828,7 +1828,9 @@ body.theme-coradian .site-head::before {
   background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.55) 18%, rgba(0, 229, 255, 0.55) 82%, transparent);
   opacity: 0.6;
 }
-body.theme-coradian .brand .brand-mark { filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.4)); }
+body.theme-coradian .brand .brand-mark {
+  filter: hue-rotate(-24deg) saturate(1.45) brightness(1.14) drop-shadow(0 0 10px rgba(0, 229, 255, 0.5));
+}
 body.theme-coradian .site-nav .gh:hover { color: #a8f6ff; }
 
 /* the wordmark takes the cyan gradient */
@@ -1992,7 +1994,9 @@ body.theme-coradian ul.checks.steps li::before {
 }
 
 /* footer */
-body.theme-coradian .foot-brand .brand-mark { filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.35)); }
+body.theme-coradian .foot-brand .brand-mark {
+  filter: hue-rotate(-24deg) saturate(1.45) brightness(1.14) drop-shadow(0 0 10px rgba(0, 229, 255, 0.4));
+}
 body.theme-coradian .foot-note { color: #6f8b9e; }
 
 /* ---------------------------------------------- the Hashes page theme
