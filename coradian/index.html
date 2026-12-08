@@ -25,7 +25,7 @@
 <link rel="icon" href="../assets/img/icon-coradian.png?v=2026-12-08a" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/icon-coradian-180.png?v=2026-12-08a" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest?v=2026-11-22g">
-<link rel="stylesheet" href="../assets/css/site.css?v=2026-12-08c">
+<link rel="stylesheet" href="../assets/css/site.css?v=2026-12-09a">
 </head>
 <body class="theme-coradian">
 <a class="skip" href="#main">Skip to content</a>
@@ -33,13 +33,14 @@
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="../" aria-label="CoreJBH home">
-      <img class="brand-mark" src="../assets/img/tesseract-mark.png?v=2026-11-22f" width="30" height="30" alt="" decoding="async">
+      <img class="brand-mark" src="../assets/img/mark-coradian.svg?v=2026-12-09a" width="30" height="30" alt="" decoding="async">
       <span class="word">CORE<span class="dot">JBH</span></span>
     </a>
     <nav class="site-nav" aria-label="Main">
       <a href="#vault">Vault</a>
       <a href="#links">Links</a>
       <a href="#offline" class="opt">Offline</a>
+      <a href="#next">Next</a>
       <a href="#install">Install</a>
       <a class="gh" href="https://github.com/CoreJBH/coradian" rel="noopener">GitHub &#8599;</a>
     </nav>
@@ -48,7 +49,7 @@
 
 <main id="main">
 
-  <section class="hero app-hero hero-solo">
+  <section class="hero app-hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <div class="badge-row">
@@ -83,6 +84,11 @@
           <span>no account</span><span>no sync</span><span>no network permission</span><span>files you can copy</span>
         </p>
       </div>
+
+      <figure class="hero-shot">
+        <img src="../assets/img/coradian-vault-device.webp?v=2026-12-09a" width="945" height="1862" alt="The Coradian vault on an Android handset running v1.0.0: a LOCAL VAULT header reading 04 NOTES and 3 KB over the word CORADIAN, a search field, the counts 04 NOTES · 08 LINKS · 11 TAGS and an OFFLINE marker, the #all #offline #bitcoin #cryptography tag chips, and four note cards — Bitcoin Research, Cypherpunk Manifesto, Markdown Syntax and Welcome to Coradian — each with its in and out link counts and its tags, with a cyan plus button at the bottom right" decoding="async">
+        <figcaption>On a phone · v1.0.0</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -365,13 +371,56 @@ e90f5b85a3c2da19e0735442ffc7aa7f6f45a7f1e244692876c53605647b58e4</pre>
     </div>
   </section>
 
+  <section class="sec" id="next">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx">NEXT &middot; V1.1.0 DESIGN PREVIEW</span>
+        <h2>Where 1.1.0 is being drawn</h2>
+        <p>Two design previews of the next build — an AI tab on the phone, an empty black screen and a drawer, over the same folder of files.</p>
+      </div>
+
+      <div class="shots two" style="justify-items:center">
+        <figure class="shot" style="max-width:380px">
+          <img src="../assets/img/coradian-v1.1-launch-preview.gif?v=2026-12-09a" width="420" height="880" alt="Design preview, not a build: the Coradian splash on black, then an empty #000000 screen with a slowly turning tesseract wireframe, a welcome line in Korean and a message field with a Web ON switch" loading="lazy" decoding="async">
+          <figcaption>Preview · splash &rarr; the AI screen</figcaption>
+        </figure>
+        <figure class="shot" style="max-width:380px">
+          <img src="../assets/img/coradian-v1.1-flow-preview.gif?v=2026-12-09a" width="420" height="880" alt="Design preview, not a build: a question typed in Korean, an answer built from the vault as three bullet points and a link to one note, then a drawer sliding in from the left with a folder and two .md notes, then the force graph with six labelled nodes around a centre note" loading="lazy" decoding="async">
+          <figcaption>Preview · an answer, the drawer, the graph</figcaption>
+        </figure>
+      </div>
+
+      <div class="two-col" style="margin-top:34px">
+        <div class="prose">
+          <p>These are drawings of a direction, made before any of it exists in code. <strong>Nothing in them ships in
+            v1.0.0</strong>: the released build has no AI screen, no drawer and no model to download, and the APK on this
+            page still declares no <span class="mono">android.permission.INTERNET</span>.</p>
+          <p>The vault underneath is the part that does not change — the same <span class="mono">.md</span> files in
+            <span class="mono">filesDir/vault/</span>, the same <span class="mono">[[WikiLinks]]</span> and backlinks. What
+            1.1.0 does with them, and what it reads, belongs in that release's notes rather than in a GIF.</p>
+        </div>
+        <div>
+          <ul class="checks">
+            <li><b>AI tab</b> <span>design only &middot; v1.1.0</span></li>
+            <li><b>empty screen, left drawer</b> <span>design only &middot; v1.1.0</span></li>
+            <li><b>vault, links, graph</b> <span>shipped &middot; v1.0.0</span></li>
+            <li><b>no INTERNET permission</b> <span>shipped &middot; v1.0.0</span></li>
+          </ul>
+          <p class="mono" style="color:var(--muted);font-size:11.5px;letter-spacing:.06em;margin-top:22px">
+            both captures were drawn for this page · neither is an installed build
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <img class="brand-mark" src="../assets/img/tesseract-mark.png?v=2026-11-22f" width="30" height="30" alt="" decoding="async">
+        <img class="brand-mark" src="../assets/img/mark-coradian.svg?v=2026-12-09a" width="30" height="30" alt="" decoding="async">
         <div>
           <div class="word">CORE<span class="dot" style="color:var(--cyan)">JBH</span></div>
           <p class="tagline">Coradian · verify, don't trust.</p>
