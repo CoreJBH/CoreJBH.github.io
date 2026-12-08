@@ -1,6 +1,6 @@
 # CoreJBH.github.io
 
-Static site for **CoreJBH**, **PocketCore**, **Hashes** and **ShadowCore**, served by GitHub Pages at
+Static site for **CoreJBH**, **PocketCore**, **Coradian**, **Hashes** and **ShadowCore**, served by GitHub Pages at
 <https://corejbh.github.io/>.
 
 No build step, no framework, no external host. Every page, stylesheet, script and
@@ -14,6 +14,7 @@ pocketcore/privacy/index.html  Privacy policy (canonical)
 pocketcore/privacy.html        alias that redirects to the policy
 hashes/index.html              Hashes landing page
 hashes/privacy/index.html      Hashes privacy policy
+coradian/index.html            Coradian landing page
 shadowcore/index.html          ShadowCore landing page
 shadowcore/privacy/index.html  ShadowCore privacy policy
 transact/index.html            TransAct landing page (CleanSwap until v0.7.0)
@@ -33,21 +34,25 @@ nodepulse/entities.json        the verified entity table NodePulse adopts when i
 .nojekyll                      serve files as-is, no Jekyll processing
 ```
 
-## The six projects
+## The seven projects
 
-The home page names five in PascalCase — PocketCore, ZeroWallet, TransAct,
-NodePulse and Hashes — and shows the version each one ships. ShadowCore is the
-sixth and is not on the page at all: `assets/js/site.js` builds its teaser, its
+The home page names six in PascalCase — PocketCore, ZeroWallet, TransAct,
+NodePulse, Hashes and Coradian — and shows the version each one ships. ShadowCore is the
+seventh and is not on the page at all: `assets/js/site.js` builds its teaser, its
 project tile and its footer link when the easter egg opens, and removes them
-when it closes, so a plain load of `/` shows five tools and no mention of the
+when it closes, so a plain load of `/` shows six tools and no mention of the
 other. Five quick taps on the header brand (or the hero tesseract, or the
 flagship mark, or typing `shadow`) opens it; `[ EXIT SHADOW MODE ]` or a reload
 puts the page back. When a release goes out, change the version in `site.js`
 for ShadowCore and in `index.html` for the rest, and in the list below.
 
+Coradian gets the wide tile under the 2×2 (`.grid.bento .proj.wide`), so the
+five project tiles still end on a grid rule instead of an orphan card.
+
 | Project | Version shown | Release link |
 | --- | --- | --- |
 | PocketCore | v1.4.1-vc32 | <https://github.com/CoreJBH/pocketcore/releases/latest> |
+| Coradian | v1.0.0 | <https://github.com/CoreJBH/coradian/releases/tag/v1.0.0> |
 | Hashes | v1.0.2 | <https://github.com/CoreJBH/hashes/releases/latest> |
 | ShadowCore | v1.0.1 | <https://github.com/CoreJBH/shadowcore/releases/tag/v1.0.1> |
 | ZeroWallet | v1.2.3 | <https://github.com/CoreJBH/zerowallet/releases/latest> |
@@ -81,6 +86,7 @@ site changes.
 | `/zerowallet/` | `theme-zerowallet` | deep obsidian `#050811` with midnight navy and steel blue `#3b5998` / `#5b7db1` / `#7c98c8` |
 | `/transact/`, `/cleanswap/` | `theme-transact` | obsidian green with the mint and gold arrows |
 | `/shadowcore/`, `/shadowcore/privacy/` | `theme-shadowcore` | near-black with Monero orange |
+| `/coradian/` | `theme-coradian` | the app's own field: `#05080f` ground, `#00e5ff` neon cyan, teal `#168296`, slate hairlines |
 
 Each themed page also takes its own app icon as favicon (32/192/512 and a 180
 touch icon), its own `theme-color`, and a hue-shifted label mark in the header
@@ -164,6 +170,13 @@ The repository is the site: commit to `main` and GitHub Pages publishes it
 - Hashes `v1.0.2` (versionCode 3), `hashes-v1.0.2-arm64-release.apk`, 2,677,695 bytes,
   SHA-256 `d2be72591bae597e193253f1d88631ead67f23b614fcd109daa159a73dc5b97d`, copied from the release's
   `SHA256SUMS.txt`; the demo GIF (`assets/img/hashes-demo.gif`) shows an example payout address, never a real one
+- Coradian `v1.0.0` (versionCode 1, versionName `1.0.0`), `coradian-v1.0.0.apk`, 1,337,225 bytes,
+  SHA-256 `e90f5b85a3c2da19e0735442ffc7aa7f6f45a7f1e244692876c53605647b58e4`,
+  signer certificate SHA-256 `1a5e1aec517513901bbee5683f7ae4bc500ca7e3567c95bf9eacdfa8a6d59e6e`
+  (`CN=Coradian, O=Coradian, C=KR`, RSA 4096, APK Signature Scheme v2), `com.corejbh.coradian`,
+  Android 8.0+ (API 26), built against API 36, universal APK (the only native library is
+  androidx's path helper); the compiled manifest declares no `android.permission.INTERNET`, and
+  `/coradian/` and the home page card must carry this asset name and version
 - ShadowCore `v1.0.1` (versionCode 2, versionName `1.0.1`), `shadowcore-v1.0.1-arm64-release.apk`,
   34,379,511 bytes, SHA-256 `94f1345df9f68216d251f9d00fe85b2c66e46cb470817226992b0ecd155fea60`,
   signer certificate SHA-256 `0bcfdef6741d10c6eedf17240f78f8bfad44c0351bd7f96db3196df223cfcaa2`

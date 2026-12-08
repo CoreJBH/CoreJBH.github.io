@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CoreJBH — Verify, don't trust</title>
-<meta name="description" content="CoreJBH is independent Bitcoin engineering: PocketCore, a real Bitcoin Core full node for Android, Hashes, a solo miner with a CRT terminal, plus ZeroWallet, TransAct and NodePulse. No accounts, no telemetry, no servers you have to trust.">
+<meta name="description" content="CoreJBH is independent Bitcoin engineering: PocketCore, a real Bitcoin Core full node for Android, Hashes, a solo miner with a CRT terminal, plus ZeroWallet, TransAct, NodePulse and Coradian, an offline Markdown vault. No accounts, no telemetry, no servers you have to trust.">
 <meta name="author" content="CoreJBH">
 <meta name="theme-color" content="#030B27">
 <meta name="color-scheme" content="dark">
@@ -25,7 +25,7 @@
 <link rel="icon" href="assets/img/icon-512.png?v=2026-11-22f" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2026-11-22f" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest?v=2026-11-22g">
-<link rel="stylesheet" href="assets/css/site.css?v=2026-11-30h">
+<link rel="stylesheet" href="assets/css/site.css?v=2026-12-08a">
 </head>
 <body>
 <div class="shadow-veil" aria-hidden="true"></div>
@@ -128,7 +128,7 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="idx">02 / PROJECTS</span>
-        <h2 data-tools-title>Four more tools, one rule</h2>
+        <h2 data-tools-title>Five more tools, one rule</h2>
         <p>Each does its arithmetic on your device. None of them phones home.</p>
       </div>
 
@@ -188,6 +188,27 @@
           </div>
         </article>
 
+        <article class="card proj wide reveal">
+          <div class="wide-copy">
+            <div class="top">
+              <img src="assets/img/icon-coradian.png?v=2026-12-08a" width="42" height="42" alt="" decoding="async">
+              <a class="pname" href="coradian/">Coradian</a>
+            </div>
+            <p class="desc">An offline Markdown vault where a note is a file: <code class="mono">[[WikiLinks]]</code>, backlinks, <code class="mono">#tags</code> and a deterministic force graph, all computed over <code class="mono">filesDir/vault/</code>. The APK declares no INTERNET permission, and nothing leaves the phone except what you hand to the share sheet.</p>
+            <span class="meta">Kotlin · Compose · 100% offline</span>
+            <div class="card-links">
+              <span class="ver">v1.0.0</span>
+              <a href="coradian/">The page</a>
+              <a href="https://github.com/CoreJBH/coradian/releases/download/v1.0.0/coradian-v1.0.0.apk" rel="noopener">APK <span aria-hidden="true">&#8599;</span></a>
+            </div>
+          </div>
+          <pre class="note-file" aria-label="A note as it sits on disk: a title, a line of prose, a wiki link and a tag"><b># Bitcoin Research</b>
+a reading trail, kept as a thinking tool
+
+<b>[[Cypherpunk Manifesto]]</b>  <span class="d">#research</span>
+<span class="d">2 links out · 1 backlink</span></pre>
+        </article>
+
       </div>
     </div>
   </section>
@@ -197,7 +218,7 @@
       <div class="sec-head">
         <span class="idx">03 / ARCHITECTURE</span>
         <h2>Cryptographic architecture</h2>
-        <p>Five rules the six projects are held to, whichever chain they touch.</p>
+        <p>Five rules the seven projects are held to, whichever chain they touch.</p>
       </div>
       <div class="principles five">
         <div class="principle reveal">
@@ -298,6 +319,6 @@
 <div class="shadow-flash" aria-hidden="true"></div>
 <button class="shadow-exit" type="button" aria-label="Leave Shadow mode">[ EXIT SHADOW MODE ]</button>
 
-<script src="assets/js/site.js?v=2026-11-30h" defer></script>
+<script src="assets/js/site.js?v=2026-12-08a" defer></script>
 </body>
 </html>
