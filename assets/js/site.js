@@ -53,7 +53,7 @@
    turn the page into ShadowCore. The card, its project tile and its footer
    link do not exist in the page: they are built here, inside the mode, and
    taken away again when it closes. Nothing is stored and nothing is fetched,
-   so a reload leaves the home page as five tools with no sign of the sixth. */
+   so a reload leaves the home page as six tools with no sign of the seventh. */
 (function () {
   "use strict";
 
@@ -64,7 +64,7 @@
   var TAPS = 5;          // taps in a burst
   var TAP_GAP = 700;     // ms allowed between two taps of the same burst
   var titleDefault = projectsTitle.textContent;
-  var titleOpen = "Six tools, one rule";
+  var titleOpen = "Seven tools, one rule";
   var exitChip = document.querySelector(".shadow-exit");
   var marks = Array.prototype.slice.call(document.querySelectorAll("img.pc-mark[data-shadow-src]"));
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

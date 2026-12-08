@@ -1771,6 +1771,230 @@ body.theme-transact .emerald { color: #35e0b4; }
 /* footer */
 body.theme-transact .foot-note { color: #86a09a; }
 
+/* ---------------------------------------------- the Coradian page theme
+   /coradian/ is painted in the app's own palette instead of the label's blue:
+   the near-black field the vault is drawn on, one neon cyan, a dimmer teal as
+   the second cyan, and slate hairlines. Scoped to body.theme-coradian, so every
+   other page keeps the stylesheet it had; only the colours the shared
+   components hardcode are restated here. */
+
+body.theme-coradian {
+  --bg: #05080f;
+  --bg-deep: #070c14;
+  --panel: #090e1a;
+  --panel-2: #0c1424;
+  --line: #16283c;
+  --line-soft: #0d1a28;
+  --ink: #dcebf6;
+  --ink-dim: #a9c1d3;
+  --muted: #7493a8;
+  --cyan: #00e5ff;
+  --sky: #7defff;
+  --violet: #168296;
+  --good: #35d6a4;
+  --coradian-teal: #168296;
+  background-color: var(--bg);
+}
+
+/* ambient light: one cyan wash behind the vault, a dimmer teal at the edge */
+body.theme-coradian::before {
+  background:
+    radial-gradient(900px 620px at 76% -6%, rgba(0, 229, 255, 0.12), transparent 62%),
+    radial-gradient(760px 560px at 4% 2%, rgba(22, 130, 150, 0.12), transparent 60%),
+    radial-gradient(1100px 900px at 50% 118%, rgba(4, 10, 20, 0.92), transparent 70%),
+    linear-gradient(180deg, #05080f 0%, #070c14 48%, #05080f 100%);
+}
+body.theme-coradian::after {
+  background-image:
+    linear-gradient(to right, rgba(0, 229, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 229, 255, 0.045) 1px, transparent 1px);
+}
+
+body.theme-coradian a:hover { color: #a8f6ff; }
+body.theme-coradian ::selection { background: rgba(0, 229, 255, 0.28); color: #fff; }
+body.theme-coradian .skip { background: var(--cyan); color: #001a1f; }
+body.theme-coradian .skip:focus { color: #001a1f; }
+
+/* header: the same bar, under a cyan hairline */
+body.theme-coradian .site-head {
+  background: rgba(5, 8, 15, 0.82);
+  border-bottom-color: rgba(22, 40, 60, 0.9);
+}
+body.theme-coradian .site-head::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.55) 18%, rgba(0, 229, 255, 0.55) 82%, transparent);
+  opacity: 0.6;
+}
+body.theme-coradian .brand .brand-mark { filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.4)); }
+body.theme-coradian .site-nav .gh:hover { color: #a8f6ff; }
+
+/* the wordmark takes the cyan gradient */
+body.theme-coradian .wordmark {
+  background: linear-gradient(96deg, #ffffff 8%, #c4f7ff 52%, #00e5ff 94%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* badges: slate, with the release one lit in cyan */
+body.theme-coradian .badge { background: rgba(12, 20, 36, 0.85); }
+body.theme-coradian .badge.live {
+  border-color: rgba(0, 229, 255, 0.46);
+  color: #9df1ff;
+  background: rgba(0, 229, 255, 0.08);
+}
+body.theme-coradian .badge.live::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px rgba(0, 229, 255, 0.9);
+  vertical-align: 1px;
+}
+
+/* buttons: the toned gradient, read in the app's cyan rather than the label's blue */
+body.theme-coradian .btn-primary {
+  background: linear-gradient(180deg, #0e7f95, #075465);
+  border-color: rgba(125, 239, 255, 0.4);
+  color: #eafcff;
+}
+body.theme-coradian .btn-primary:hover {
+  background: linear-gradient(180deg, #1295ad, #086579);
+  border-color: rgba(125, 239, 255, 0.62);
+  color: #fff;
+}
+body.theme-coradian .btn-ghost {
+  background: rgba(12, 20, 36, 0.7);
+  color: var(--ink);
+}
+body.theme-coradian .btn-ghost:hover {
+  border-color: rgba(0, 229, 255, 0.5);
+  background: rgba(9, 28, 38, 0.75);
+}
+body.theme-coradian .btn-link:hover { color: #a8f6ff; }
+
+/* the at-a-glance strip and the hero note */
+body.theme-coradian .strip { color: #7f98ab; }
+body.theme-coradian .strip b { color: var(--sky); }
+body.theme-coradian .hero-note span::before { background: var(--cyan); box-shadow: 0 0 8px rgba(0, 229, 255, 0.85); }
+
+/* the app mark in the hero: a cyan ring on the app's own black */
+body.theme-coradian .mark-row .app-icon {
+  border-color: rgba(0, 229, 255, 0.4);
+  box-shadow: 0 0 44px rgba(0, 229, 255, 0.26), 0 10px 30px rgba(0, 0, 0, 0.7);
+  background: #05080f;
+}
+
+/* cards, specs, facts */
+body.theme-coradian .card {
+  background: linear-gradient(180deg, rgba(12, 20, 36, 0.94), rgba(6, 12, 22, 0.94));
+}
+body.theme-coradian .card:hover {
+  border-color: rgba(0, 229, 255, 0.4);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(0, 229, 255, 0.07);
+}
+body.theme-coradian .spec {
+  background: linear-gradient(180deg, rgba(11, 19, 33, 0.96), rgba(5, 11, 20, 0.96));
+}
+body.theme-coradian .spec .where { color: #7f98ab; }
+body.theme-coradian .facts { background: var(--line-soft); }
+body.theme-coradian .facts div { background: rgba(7, 13, 23, 0.96); }
+body.theme-coradian .facts dt { color: #7f98ab; }
+
+/* the vault diagram */
+body.theme-coradian .arch {
+  background: linear-gradient(180deg, rgba(9, 16, 27, 0.92), rgba(5, 8, 15, 0.96));
+}
+body.theme-coradian .arch .layer { background: rgba(12, 21, 34, 0.72); }
+body.theme-coradian .arch .layer.core {
+  border-color: rgba(0, 229, 255, 0.4);
+  box-shadow: inset 0 0 44px rgba(0, 229, 255, 0.1);
+}
+body.theme-coradian .arch .down { color: #4f7285; }
+body.theme-coradian .arch .chip { color: var(--sky); }
+
+/* a note set against the way apps with an account work */
+body.theme-coradian .compare > div {
+  background: linear-gradient(180deg, rgba(9, 16, 27, 0.8), rgba(5, 10, 18, 0.8));
+}
+body.theme-coradian .compare .proof {
+  border-color: rgba(0, 229, 255, 0.3);
+  background:
+    radial-gradient(420px 200px at 100% 0%, rgba(0, 229, 255, 0.1), transparent 70%),
+    linear-gradient(180deg, rgba(8, 22, 30, 0.9), rgba(5, 12, 20, 0.9));
+}
+body.theme-coradian .compare .row { color: #7f98ab; }
+body.theme-coradian .compare .row b { color: var(--ink); }
+
+/* the verify block and its hash boxes */
+body.theme-coradian .verify {
+  border-color: rgba(0, 229, 255, 0.24);
+  background:
+    radial-gradient(600px 320px at 100% 0%, rgba(0, 229, 255, 0.1), transparent 65%),
+    linear-gradient(180deg, rgba(9, 17, 28, 0.96), rgba(5, 9, 16, 0.96));
+}
+body.theme-coradian .hash {
+  background: #050b13;
+  color: #a6f2ff;
+}
+body.theme-coradian .hash code { color: #a6f2ff; }
+body.theme-coradian .copy { background: rgba(12, 20, 36, 0.9); }
+body.theme-coradian .copy:hover { border-color: rgba(0, 229, 255, 0.6); color: #fff; }
+body.theme-coradian pre.cmd {
+  background: #050b13;
+  color: #cfe6f4;
+}
+body.theme-coradian pre.cmd .p { color: #4a6f85; }
+
+/* the folder and the note: mono blocks that are a file, not a screenshot */
+body.theme-coradian .file {
+  margin: 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(3, 8, 15, 0.75);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.85;
+  color: var(--muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+body.theme-coradian .file b { color: var(--ink); font-weight: 500; }
+body.theme-coradian .file .c { color: var(--sky); }
+body.theme-coradian .file .t { color: var(--cyan); }
+body.theme-coradian .file .d { color: #5c7d92; }
+
+/* what it does not do: a teal edge, dimmer than the warnings on other pages */
+body.theme-coradian .limit {
+  border-left-color: rgba(22, 130, 150, 0.9);
+  background: rgba(8, 14, 24, 0.75);
+}
+
+/* the places the shared components hardcode the old cyan */
+body.theme-coradian .spec::before {
+  background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.5), transparent);
+}
+body.theme-coradian ul.checks li::before {
+  background: var(--cyan);
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.8);
+}
+body.theme-coradian ul.checks.steps li::before {
+  background: rgba(0, 229, 255, 0.1);
+  border-color: rgba(0, 229, 255, 0.4);
+  color: var(--cyan);
+}
+
+/* footer */
+body.theme-coradian .foot-brand .brand-mark { filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.35)); }
+body.theme-coradian .foot-note { color: #6f8b9e; }
+
 /* ---------------------------------------------- the Hashes page theme
    /hashes/ and /hashes/privacy/ are painted as the app's own terminal: a
    near-black green ground, one neon CRT green, a monospace that carries the
@@ -2665,3 +2889,32 @@ h2 { font-weight: 700; }
   gap: 18px;
 }
 @media (max-width: 760px) { .grid.bento { grid-template-columns: minmax(0, 1fr); } }
+
+/* the newest tool takes the full width under the 2×2: its copy on the left, a
+   note as it sits on disk on the right, so five tiles still end on a rule */
+.grid.bento .proj.wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 8px 30px;
+  align-items: center;
+}
+.grid.bento .proj.wide .wide-copy { min-width: 0; }
+.grid.bento .proj.wide .note-file {
+  margin: 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  background: rgba(3, 8, 18, 0.6);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.85;
+  color: var(--muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.grid.bento .proj.wide .note-file b { color: var(--sky); font-weight: 500; }
+.grid.bento .proj.wide .note-file .d { color: #55728c; }
+@media (max-width: 760px) {
+  .grid.bento .proj.wide { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
