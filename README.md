@@ -46,8 +46,9 @@ flagship mark, or typing `shadow`) opens it; `[ EXIT SHADOW MODE ]` or a reload
 puts the page back. When a release goes out, change the version in `site.js`
 for ShadowCore and in `index.html` for the rest, and in the list below.
 
-Coradian gets the wide tile under the 2×2 (`.grid.bento .proj.wide`), so the
-five project tiles still end on a grid rule instead of an orphan card.
+Coradian is one more tile in the same 2×2 grid and the same card as the rest:
+same icon, name, description, meta and version links — no wider tile, no extra
+preview inside a card.
 
 | Project | Version shown | Release link |
 | --- | --- | --- |

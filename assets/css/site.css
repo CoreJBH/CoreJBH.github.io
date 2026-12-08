@@ -2889,32 +2889,3 @@ h2 { font-weight: 700; }
   gap: 18px;
 }
 @media (max-width: 760px) { .grid.bento { grid-template-columns: minmax(0, 1fr); } }
-
-/* the newest tool takes the full width under the 2×2: its copy on the left, a
-   note as it sits on disk on the right, so five tiles still end on a rule */
-.grid.bento .proj.wide {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 8px 30px;
-  align-items: center;
-}
-.grid.bento .proj.wide .wide-copy { min-width: 0; }
-.grid.bento .proj.wide .note-file {
-  margin: 0;
-  padding: 16px 18px;
-  border: 1px solid var(--line-soft);
-  border-radius: var(--radius-sm);
-  background: rgba(3, 8, 18, 0.6);
-  font-family: var(--mono);
-  font-size: 11.5px;
-  line-height: 1.85;
-  color: var(--muted);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.grid.bento .proj.wide .note-file b { color: var(--sky); font-weight: 500; }
-.grid.bento .proj.wide .note-file .d { color: #55728c; }
-@media (max-width: 760px) {
-  .grid.bento .proj.wide { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-}
