@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CoreJBH — Verify, don't trust</title>
-<meta name="description" content="CoreJBH is independent Bitcoin engineering: PocketCore, a real Bitcoin Core full node for Android, Hashes, a solo miner with a CRT terminal, plus ZeroWallet, TransAct, NodePulse and Coradian, an offline Markdown vault. No accounts, no telemetry, no servers you have to trust.">
+<meta name="description" content="CoreJBH is independent Bitcoin engineering: PocketCore, a real Bitcoin Core full node for Android, Hashes, a solo miner with a CRT terminal, plus ZeroWallet, TransAct, NodePulse and Coradian, a Markdown vault with an agent that runs on the phone. No accounts, no telemetry, no servers you have to trust.">
 <meta name="author" content="CoreJBH">
 <meta name="theme-color" content="#030B27">
 <meta name="color-scheme" content="dark">
@@ -193,12 +193,12 @@
             <img src="assets/img/icon-coradian.png?v=2026-12-08a" width="42" height="42" alt="" decoding="async">
             <a class="pname" href="coradian/">Coradian</a>
           </div>
-          <p class="desc">An offline Markdown vault where a note is a file: <code class="mono">[[WikiLinks]]</code>, backlinks, <code class="mono">#tags</code> and a deterministic force graph, all computed over <code class="mono">filesDir/vault/</code>. The APK declares no INTERNET permission, and nothing leaves the phone except what you hand to the share sheet.</p>
-          <span class="meta">Kotlin · Compose · 100% offline</span>
+          <p class="desc">A Markdown vault where a note is a file — <code class="mono">[[WikiLinks]]</code>, backlinks, <code class="mono">#tags</code> and a deterministic force graph over <code class="mono">filesDir/vault/</code> — with an agent beside it: a <code class="mono">llama.cpp</code> model on the phone reads and writes those notes, <code class="mono">whisper.cpp</code> transcribes voice memos, and one permission, INTERNET, buys a model you chose and an optional web search. Note text never leaves the phone.</p>
+          <span class="meta">Kotlin · Compose · llama.cpp · arm64-v8a</span>
           <div class="card-links">
-            <span class="ver">v1.0.0</span>
+            <span class="ver">v1.1.0</span>
             <a href="coradian/">The page</a>
-            <a href="https://github.com/CoreJBH/coradian/releases/download/v1.0.0/coradian-v1.0.0.apk" rel="noopener">APK <span aria-hidden="true">&#8599;</span></a>
+            <a href="https://github.com/CoreJBH/coradian/releases/download/v1.1.0/coradian-v1.1.0.apk" rel="noopener">APK <span aria-hidden="true">&#8599;</span></a>
           </div>
         </article>
 

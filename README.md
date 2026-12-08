@@ -53,7 +53,7 @@ preview inside a card.
 | Project | Version shown | Release link |
 | --- | --- | --- |
 | PocketCore | v1.4.1-vc32 | <https://github.com/CoreJBH/pocketcore/releases/latest> |
-| Coradian | v1.0.0 | <https://github.com/CoreJBH/coradian/releases/tag/v1.0.0> |
+| Coradian | v1.1.0 | <https://github.com/CoreJBH/coradian/releases/tag/v1.1.0> |
 | Hashes | v1.0.2 | <https://github.com/CoreJBH/hashes/releases/latest> |
 | ShadowCore | v1.0.1 | <https://github.com/CoreJBH/shadowcore/releases/tag/v1.0.1> |
 | ZeroWallet | v1.2.3 | <https://github.com/CoreJBH/zerowallet/releases/latest> |
@@ -171,13 +171,17 @@ The repository is the site: commit to `main` and GitHub Pages publishes it
 - Hashes `v1.0.2` (versionCode 3), `hashes-v1.0.2-arm64-release.apk`, 2,677,695 bytes,
   SHA-256 `d2be72591bae597e193253f1d88631ead67f23b614fcd109daa159a73dc5b97d`, copied from the release's
   `SHA256SUMS.txt`; the demo GIF (`assets/img/hashes-demo.gif`) shows an example payout address, never a real one
-- Coradian `v1.0.0` (versionCode 1, versionName `1.0.0`), `coradian-v1.0.0.apk`, 1,337,225 bytes,
-  SHA-256 `e90f5b85a3c2da19e0735442ffc7aa7f6f45a7f1e244692876c53605647b58e4`,
+- Coradian `v1.1.0` (versionCode 2, versionName `1.1.0`), `coradian-v1.1.0.apk`, 5,634,832 bytes,
+  SHA-256 `f59eacb1fe04a53c3760a0c6e700b1b2fdfad1b19ed5a84a7e8bc5d99f7d19a2`,
   signer certificate SHA-256 `1a5e1aec517513901bbee5683f7ae4bc500ca7e3567c95bf9eacdfa8a6d59e6e`
-  (`CN=Coradian, O=Coradian, C=KR`, RSA 4096, APK Signature Scheme v2), `com.corejbh.coradian`,
-  Android 8.0+ (API 26), built against API 36, universal APK (the only native library is
-  androidx's path helper); the compiled manifest declares no `android.permission.INTERNET`, and
-  `/coradian/` and the home page card must carry this asset name and version
+  (`CN=Coradian, O=Coradian, C=KR`, RSA 4096, APK Signature Scheme v2, the same key as v1.0.0), `com.corejbh.coradian`,
+  Android 8.0+ (API 26), built against API 36, `arm64-v8a` only (llama.cpp and whisper.cpp vendored under
+  `app/src/main/cpp`); 190 unit tests, 0 lint errors; the compiled manifest declares one permission,
+  `android.permission.INTERNET`, used for a Hugging Face GGUF download and the DuckDuckGo lookup while `Web` is on,
+  and `/coradian/` and the home page card must carry this asset name and version
+- the `/coradian/` stills (`coradian-v1.1-home.webp`, `coradian-v1.1-drawer.webp`) are **layout renders,
+  not device captures**: they are measured from the v1.1.0 Compose sources, and the release notes say the
+  native runtime has not been run on a physical phone, so the page says so under the images
 - ShadowCore `v1.0.1` (versionCode 2, versionName `1.0.1`), `shadowcore-v1.0.1-arm64-release.apk`,
   34,379,511 bytes, SHA-256 `94f1345df9f68216d251f9d00fe85b2c66e46cb470817226992b0ecd155fea60`,
   signer certificate SHA-256 `0bcfdef6741d10c6eedf17240f78f8bfad44c0351bd7f96db3196df223cfcaa2`

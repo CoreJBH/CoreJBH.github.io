@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coradian — an offline Markdown vault where a note is a file</title>
-<meta name="description" content="Coradian is an offline Markdown vault for Android. Every note is a plain .md file in the app's private storage, with [[WikiLinks]], backlinks, #tags and a deterministic force graph. No account, no sync, no INTERNET permission, no analytics.">
+<title>Coradian — a Markdown vault with an on-device agent</title>
+<meta name="description" content="Coradian keeps every note as a plain .md file under filesDir/vault/, with [[WikiLinks]], #tags, backlinks and a deterministic force graph. v1.1.0 adds an agent that runs on the phone's CPU: llama.cpp with Qwen3.5-2B reads and writes those notes, whisper.cpp transcribes voice memos, and .docx/.hwpx/.pdf text is read locally. One permission — INTERNET — for a model you chose and an optional DuckDuckGo lookup; note text never leaves the phone.">
 <meta name="author" content="CoreJBH">
 <meta name="theme-color" content="#05080F">
 <meta name="color-scheme" content="dark">
@@ -14,10 +14,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="CoreJBH">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Coradian — an offline Markdown vault">
-<meta property="og:description" content="A note is a .md file, and the file is yours: [[WikiLinks]], backlinks, tags and a force graph over a folder the app never uploads. The APK declares no INTERNET permission.">
+<meta property="og:title" content="Coradian — a Markdown vault with an on-device agent">
+<meta property="og:description" content="Notes are .md files in filesDir/vault/, and in v1.1.0 a llama.cpp model on the phone reads and writes them. One permission: INTERNET, for a model you chose and an optional web search.">
 <meta property="og:url" content="https://corejbh.github.io/coradian/">
-<meta property="og:image" content="https://corejbh.github.io/assets/img/og-coradian.png?v=2026-12-08a">
+<meta property="og:image" content="https://corejbh.github.io/assets/img/og-coradian.png?v=2026-12-09b">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://corejbh.github.io/coradian/">
 <link rel="icon" href="../assets/img/icon-coradian-32.png?v=2026-12-08a" sizes="32x32" type="image/png">
@@ -38,9 +38,10 @@
     </a>
     <nav class="site-nav" aria-label="Main">
       <a href="#vault">Vault</a>
-      <a href="#links">Links</a>
-      <a href="#offline" class="opt">Offline</a>
-      <a href="#next">Next</a>
+      <a href="#agent">Agent</a>
+      <a href="#links" class="opt">Links</a>
+      <a href="#documents" class="opt">Documents</a>
+      <a href="#network">Network</a>
       <a href="#install">Install</a>
       <a class="gh" href="https://github.com/CoreJBH/coradian" rel="noopener">GitHub &#8599;</a>
     </nav>
@@ -53,26 +54,27 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <div class="badge-row">
-          <span class="badge live">v1.0.0 released</span>
-          <span class="badge">no INTERNET permission</span>
-          <span class="badge">55 unit tests &middot; 0 lint errors</span>
-          <span class="badge">Android 8.0+</span>
-          <span class="badge">1.27 MB</span>
+          <span class="badge live">v1.1.0 released</span>
+          <span class="badge">on-device agent</span>
+          <span class="badge">190 unit tests &middot; 0 lint errors</span>
+          <span class="badge">Android 8.0+ &middot; arm64-v8a</span>
+          <span class="badge">5.37 MB</span>
           <span class="badge">MIT</span>
         </div>
         <div class="mark-row">
           <img class="app-icon" src="../assets/img/icon-coradian.png?v=2026-12-08a" width="76" height="76" alt="Coradian app icon: two cyan cards, one behind the other, on a near-black field" decoding="async">
           <h1 class="wordmark">Coradian</h1>
         </div>
-        <p class="lead" style="margin-top:20px">A notes app that never learned to talk to a network. Every note is a real
-          Markdown file under <span class="mono">filesDir/vault/</span>, and search, tags, backlinks, the graph and
-          export are views of those files — not a database that could disagree with them. The APK declares no
-          <span class="mono">android.permission.INTERNET</span>, so being offline is the operating system's rule here,
-          not a switch in a settings screen.</p>
+        <p class="lead" style="margin-top:20px">A notes app whose notes are files, with an agent that runs on the phone beside them.
+          Every note is a real Markdown file under <span class="mono">filesDir/vault/</span>, and in v1.1.0 a
+          <span class="mono">llama.cpp</span> model on the CPU reads that folder, answers from it, and can write a note
+          back as an ordinary <span class="mono">.md</span> file. The APK asks for one permission —
+          <span class="mono">INTERNET</span> — which pays for a model you chose to download and a DuckDuckGo lookup while
+          <span class="mono">Web</span> is on. The notes themselves never leave the phone.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/CoreJBH/coradian/releases/download/v1.0.0/coradian-v1.0.0.apk" rel="noopener">
+          <a class="btn btn-primary" href="https://github.com/CoreJBH/coradian/releases/download/v1.1.0/coradian-v1.1.0.apk" rel="noopener">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
-            Download APK · v1.0.0
+            Download APK · v1.1.0
           </a>
           <a class="btn btn-ghost" href="#install">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8 13 3.6v4.1c0 3-2 5.4-5 6.5-3-1.1-5-3.5-5-6.5V3.6L8 1.8Z"/><path d="m5.9 7.9 1.5 1.5 2.9-3"/></svg>
@@ -81,13 +83,13 @@
           <a class="btn btn-link" href="https://github.com/CoreJBH/coradian" rel="noopener">Source &#8599;</a>
         </div>
         <p class="hero-note">
-          <span>no account</span><span>no sync</span><span>no network permission</span><span>files you can copy</span>
+          <span>no account</span><span>notes stay in the vault</span><span>one permission: INTERNET</span><span>files you can copy</span>
         </p>
       </div>
 
       <figure class="hero-shot">
-        <img src="../assets/img/coradian-vault-device.webp?v=2026-12-09a" width="945" height="1862" alt="The Coradian vault on an Android handset running v1.0.0: a LOCAL VAULT header reading 04 NOTES and 3 KB over the word CORADIAN, a search field, the counts 04 NOTES · 08 LINKS · 11 TAGS and an OFFLINE marker, the #all #offline #bitcoin #cryptography tag chips, and four note cards — Bitcoin Research, Cypherpunk Manifesto, Markdown Syntax and Welcome to Coradian — each with its in and out link counts and its tags, with a cyan plus button at the bottom right" decoding="async">
-        <figcaption>On a phone · v1.0.0</figcaption>
+        <img src="../assets/img/coradian-v1.1-home.webp?v=2026-12-09b" width="824" height="1830" alt="The Coradian v1.1.0 home screen, drawn from the app's own layout: a hairline top bar with a sidebar glyph on the left and a plus and a menu on the right, a cyan 4D tesseract wireframe in the middle of a pure black field, the line 무엇을 도와드릴까요? below it in mono cyan, and a slim input pill at the bottom holding the hint 질문하거나 노트를 검색하세요, a lit 웹 켜짐 switch, a paperclip, a microphone and a send arrow" decoding="async">
+        <figcaption>The v1.1.0 home · drawn from the app's layout</figcaption>
       </figure>
     </div>
   </section>
@@ -96,9 +98,10 @@
     <div class="strip" aria-label="At a glance">
       <span><b>plain .md files</b></span>
       <span>[[WikiLinks]] · #tags · backlinks</span>
-      <span>deterministic force graph</span>
-      <span>ZIP export · ZIP or .md import</span>
-      <span>Kotlin · Compose · no Play Services</span>
+      <span>llama.cpp agent · Qwen3.5-2B</span>
+      <span>5 tools over the vault</span>
+      <span>whisper.cpp voice notes</span>
+      <span>Kotlin · Compose · arm64-v8a</span>
     </div>
   </div>
 
@@ -113,62 +116,159 @@
 
       <div class="prose">
         <span class="q">The file on the phone is the source of truth.</span>
-        <p>A note is one <span class="mono">.md</span> file in the app's private storage. Creating a note writes a file,
-          renaming one renames its file, deleting one deletes it, and saving replaces the file in a single atomic step —
-          so a note is never half-written, and nothing can drift from what is on disk because nothing else holds a copy.</p>
-        <p>Opening the vault reads the folder. Four sample notes are seeded once on first launch and never again, the
-          list is sorted newest-modified first, and the header counts what it found —
-          <span class="mono">04 NOTES · 07 LINKS · 03 TAGS</span>, with <span class="mono">OFFLINE</span> beside them.
-          Search is an AND over the words you type, tested against each note's title and body; a tag chip filters that
-          same list. There is no account screen, because there is no account.</p>
+        <p>A note is one <span class="mono">.md</span> file in the app's private storage, in a folder tree you shape
+          yourself. Creating a note writes a file, renaming one renames its file and rewrites the links that pointed at
+          its title, deleting one deletes it, and saving replaces the file in a single atomic step — so a note is never
+          half-written, and nothing can drift from what is on disk because nothing else holds a copy.</p>
+        <p>Opening the vault reads the folder. v1.1.0 starts with an empty vault — the home screen is a blank canvas,
+          so nothing is written for you and the first note is yours. A vault that already exists is never touched: the
+          four samples v1.0.0 seeded stay exactly where they were, and an upgraded vault appears at the root of the new
+          drawer. Search is an AND over the words you type, tested against each note's title, path and body, with the
+          number of notes left beside the field. There is no account screen, because there is no account.</p>
       </div>
 
       <div class="two-col" style="margin-top:34px">
         <div>
           <dl class="facts">
             <div><dt>package</dt><dd>com.corejbh.coradian</dd></div>
-            <div><dt>version</dt><dd>1.0.0 · versionCode 1</dd></div>
+            <div><dt>version</dt><dd>1.1.0 · versionCode 2</dd></div>
             <div><dt>Android</dt><dd>8.0+ (API 26)</dd></div>
             <div><dt>built against</dt><dd>API 36 (Android 16)</dd></div>
             <div><dt>vault</dt><dd>filesDir/vault/*.md</dd></div>
-            <div><dt>APK</dt><dd>1,337,225 bytes</dd></div>
+            <div><dt>APK</dt><dd>5,634,832 bytes</dd></div>
+            <div><dt>ABI</dt><dd>arm64-v8a only</dd></div>
+            <div><dt>engines</dt><dd>llama.cpp · whisper.cpp</dd></div>
           </dl>
           <p class="mono" style="color:var(--muted);font-size:11.5px;letter-spacing:.06em;margin-top:18px">
-            one ABI-independent build · the only native library is androidx's path helper,
-            for arm64-v8a, armeabi-v7a, x86 and x86_64
+            both engines are vendored under app/src/main/cpp, with their licences in the APK
           </p>
         </div>
 
         <div class="card">
           <p class="kicker">The vault on disk</p>
-          <pre class="file" aria-label="The vault folder after first launch: four Markdown files"><b>vault/</b>
+          <pre class="file" aria-label="A vault folder: a Research folder holding two notes, and two notes at the root"><b>vault/</b>
+├── <span class="t">Research/</span>
+│   ├── <span class="t">Bitcoin Research.md</span>
+│   └── <span class="t">Cypherpunk Manifesto.md</span>
 ├── <span class="t">Welcome to Coradian.md</span>
-├── <span class="t">Cypherpunk Manifesto.md</span>
-├── <span class="t">Bitcoin Research.md</span>
 └── <span class="t">Markdown Syntax.md</span>
 
 <span class="d">no database, no sidecar index, no cache
-of the text — these four files are
-the whole vault on the first morning</span></pre>
+of the text — move the folder and the
+vault moves with it</span></pre>
           <p class="mono" style="font-size:11px;color:var(--muted);margin:14px 0 0;letter-spacing:.04em">
-            the vault as the system stores it · four linked notes, written once
+            the vault as the system stores it · the drawer is a view of this tree
           </p>
         </div>
       </div>
     </div>
   </section>
 
+  <section class="sec" id="agent">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx">02 / THE AGENT</span>
+        <h2>A model on the CPU, five tools over the vault</h2>
+        <p>Nothing is loaded while you browse notes. The first question loads the model; the drawer's
+          <span class="mono">AI OFF</span> frees it again.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="prose">
+          <p>The agent is <span class="mono">llama.cpp</span> compiled into the APK, running a GGUF model on the phone's
+            own cores — no inference server, no API key, no per-token bill. It is called only when you ask something:
+            the cube on the home screen turns while a model is actually generating, and it is the whole status
+            indicator.</p>
+          <p>What it can do is a fixed, small set of tools over the vault and the web. The model proposes the call, the
+            app runs it and hands back the result, and each call appears in the conversation as one quiet line rather
+            than a panel. A note the model writes is a normal file: it opens in the editor, renames, moves and deletes
+            like any other.</p>
+          <p>The model itself comes from the shop — Hugging Face GGUF repositories ranked against the memory the phone
+            actually has, with the reason the top row won printed beside its star. The default is
+            <span class="mono">Qwen3.5-2B-Q4_K_M</span>, about 1.2 GB, and a <span class="mono">.gguf</span> you already
+            have can be imported instead.</p>
+        </div>
+        <figure class="shot" style="max-width:330px">
+          <img src="../assets/img/coradian-v1.1-drawer.webp?v=2026-12-09b" width="824" height="1830" alt="The Coradian v1.1.0 drawer, drawn from the app's own layout: a 292dp panel headed CORADIAN with a close glyph, two lit pills reading AI 켜짐 and Qwen3.5-2B-Q4_K_M, a rounded search field, a folder tree with Research and Journal expanded over Bitcoin Research, Cypherpunk Manifesto and 2026-12-08, then Welcome to Coradian and Markdown Syntax at the root, and six line icons along the bottom" loading="lazy" decoding="async">
+          <figcaption>The drawer · drawn from the app's layout</figcaption>
+        </figure>
+      </div>
+
+      <div class="spec-grid" style="margin-top:30px">
+        <article class="spec reveal">
+          <p class="sym">search_notes(query)</p>
+          <h3>A substring, not a vector</h3>
+          <p>The tool reads the vault and returns the notes whose title or body contains the query,
+            case-insensitively, with their paths. It is deliberately plain: no embedding index, no server round trip,
+            and the model is told what it got so it can say what it could not find.</p>
+          <span class="where">ai/AgentTools.kt · searchNotes()</span>
+        </article>
+
+        <article class="spec reveal">
+          <p class="sym">read_note(path)</p>
+          <h3>One file, whole</h3>
+          <p>The note's Markdown comes back as it is on disk — headings, links, tags and all — so the answer is built
+            from the text you wrote rather than from a summary the app cached somewhere else.</p>
+          <span class="where">ai/AgentTools.kt · readNote()</span>
+        </article>
+
+        <article class="spec reveal">
+          <p class="sym">create_note · append_note</p>
+          <h3>A note it writes is a note</h3>
+          <p>The two writing tools take a title and body, or a path and a paragraph. What they produce is an ordinary
+            <span class="mono">.md</span> file in the folder tree: the drawer lists it, the editor opens it, and you can
+            rename or delete it without the app noticing.</p>
+          <span class="where">ai/AgentTools.kt · createNote() · appendNote()</span>
+        </article>
+
+        <article class="spec reveal">
+          <p class="sym">web_search(query)</p>
+          <h3>A switch around one GET</h3>
+          <p>DuckDuckGo's no-JavaScript endpoint, up to five hits, no cookie jar and no history kept. Only the query
+            string is sent — the tool never receives note text, titles or paths. With <span class="mono">Web</span> off
+            it refuses to run and says so.</p>
+          <span class="where">ai/WebSearch.kt · html.duckduckgo.com</span>
+        </article>
+
+        <article class="spec reveal">
+          <p class="sym">Model shop</p>
+          <h3>Ranked against the RAM you have</h3>
+          <p>The shop scores GGUF repositories on a fit for the device: free memory first, then a
+            <span class="mono">Q4_K_M</span> quantisation, Korean/Japanese/English support, parameter count and recency.
+            The top row carries <span class="mono">★ RECOMMENDED</span> and the reasons it won, and downloads with
+            progress.</p>
+          <span class="where">ai/ModelCatalog.kt · Hugging Face API</span>
+        </article>
+
+        <article class="spec reveal">
+          <p class="sym">AI OFF</p>
+          <h3>Freed, not paused</h3>
+          <p>Turning the agent off unloads the model and returns the home screen to the note list — no prompt, no cube,
+            just the vault. A conversation lives in memory and ends with the app; there is no chat history to sync,
+            because there is nothing to sync it to.</p>
+          <span class="where">ui/HomeScreen.kt · ai/AiEngine.kt</span>
+        </article>
+      </div>
+
+      <p class="mono" style="color:var(--muted);font-size:11.5px;letter-spacing:.06em;margin-top:26px;line-height:1.9">
+        both stills on this page are drawings of the v1.1.0 layout, measured from the Compose sources — not captures of
+        an installed build. The release notes say the native runtime has not been run on a physical phone yet, so there
+        is no device capture to publish.
+      </p>
+    </div>
+  </section>
+
   <section class="sec" id="links">
     <div class="wrap">
       <div class="sec-head">
-        <span class="idx">02 / THE LINKS</span>
+        <span class="idx">03 / THE LINKS</span>
         <h2>A link is a title, resolved without a network</h2>
         <p>There is no link table to keep in step with the text: the graph is rebuilt from the files whenever the vault
           is read.</p>
       </div>
 
       <div class="arch reveal" role="img" aria-label="Diagram: the .md files in the vault are parsed by the app's own Markdown and WikiLink parser, the link index built from them feeds the note screen's backlinks, the vault screen's tags and search, and the force-directed graph.">
-        <div class="layer"><span class="lbl">filesDir/vault/*.md</span><span class="note">one file per note, nothing else</span><span class="chip">.md</span></div>
+        <div class="layer"><span class="lbl">filesDir/vault/**/*.md</span><span class="note">one file per note, any folder depth</span><span class="chip">.md</span></div>
         <div class="down">&#9660; &nbsp; read on open, parsed here &nbsp; &#9660;</div>
         <div class="layer core"><span class="lbl">WikiLinks.targetsIn() &rarr; LinkIndex.build()</span><span class="note">title first, file name second · a self-link is not an edge · duplicates resolve to the first note in vault order</span></div>
         <div class="down">&#9660; &nbsp; three views of one index &nbsp; &#9660;</div>
@@ -221,8 +321,7 @@ the whole vault on the first morning</span></pre>
           <p>Nodes repel each other, every link is a spring, and the whole field is pulled gently to the centre. The
             start is a circle with a seeded jitter and the simulation is 320 iterations off the main thread, so a vault
             settles into the same constellation each time instead of reshuffling what you learned. Drag to pan, pinch
-            between 0.35&times; and 4.5&times;, tap within 34 dp to open the nearest note, double-tap to reset. Labels
-            appear at 20 notes or fewer, or past 0.75&times;.</p>
+            between 0.35&times; and 4.5&times;, tap within 34 dp to open the nearest note, double-tap to reset.</p>
           <span class="where">graph/ForceLayout.kt · seed 20261208L · ui/GraphScreen.kt</span>
         </article>
 
@@ -239,37 +338,99 @@ the whole vault on the first morning</span></pre>
     </div>
   </section>
 
-  <section class="sec" id="offline">
+  <section class="sec" id="documents">
     <div class="wrap">
       <div class="sec-head">
-        <span class="idx">03 / OFFLINE</span>
-        <h2>There is no network permission to lose</h2>
-        <p>The app's About sheet says it in five lines. This is the rest of it.</p>
+        <span class="idx">04 / DOCUMENTS &amp; VOICE</span>
+        <h2>What you already have, read on the phone</h2>
+        <p>A note is not always something you typed in the app. Documents and voice memos are read locally too — the
+          readers are code in the APK, not a conversion service.</p>
+      </div>
+
+      <div class="spec-grid">
+        <article class="spec reveal">
+          <p class="sym">.md · .txt · .csv · code</p>
+          <h3>Read as UTF-8</h3>
+          <p>Text notes and source files open as they are, so a folder of Markdown exported from elsewhere — or a
+            snippet you keep beside your notes — needs no import step to become part of the vault.</p>
+          <span class="where">docs/DocumentReader.kt · UTF-8</span>
+        </article>
+
+        <article class="spec reveal">
+          <p class="sym">.docx · .xlsx · .pptx · .hwpx</p>
+          <h3>Office files, unzipped here</h3>
+          <p>All four are ZIP containers around XML, so the app opens the package with
+            <span class="mono">ZipInputStream</span> and pulls the text out with <span class="mono">XmlPullParser</span>:
+            paragraph runs in Word, cell values in Excel, slide text in PowerPoint, and the Korean
+            <span class="mono">.hwpx</span> format's contents.</p>
+          <span class="where">docs/OfficeXml.kt</span>
+        </article>
+
+        <article class="spec reveal">
+          <p class="sym">.pdf</p>
+          <h3>The text layer, including Korean</h3>
+          <p>A built-in extractor reads the text layer of a PDF, following <span class="mono">ToUnicode</span> CMaps so
+            the Hangul and kana that a simple extractor turns into garbage come out as letters. A scanned page, an
+            encrypted file or a font with no such map comes back empty — and the app says the document has no readable
+            text instead of inventing one.</p>
+          <span class="where">docs/PdfTextExtractor.kt</span>
+        </article>
+
+        <article class="spec reveal">
+          <p class="sym">Voice · whisper.cpp</p>
+          <h3>A memo becomes a note</h3>
+          <p>Pick an <span class="mono">.m4a</span>, <span class="mono">.mp3</span> or <span class="mono">.wav</span>;
+            it is decoded with the platform's <span class="mono">MediaExtractor</span>/<span class="mono">MediaCodec</span>
+            to 16 kHz mono float, transcribed on the device, summarised by the local model and saved as a note. If
+            summarising fails the transcript is kept anyway.</p>
+          <span class="where">voice/AudioDecoder.kt · ai/WhisperBridge.kt</span>
+        </article>
+      </div>
+
+      <div class="two-col" style="margin-top:30px">
+        <p class="mono" style="color:var(--muted);font-size:12px;line-height:1.9;margin:0">
+          A document is refused above 32 MB, and text is truncated at 60,000 characters with a note that it was cut —
+          one huge file cannot quietly become the whole conversation. Nothing here needs a conversion server, a
+          subscription or a Google Play Services download.
+        </p>
+        <p class="mono" style="color:var(--muted);font-size:12px;line-height:1.9;margin:0">
+          The interface, the assistant's language and the tool descriptions ship in English, 한국어 and 日本語.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="network">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx">05 / THE NETWORK</span>
+        <h2>One permission, and what it pays for</h2>
+        <p>v1.0.0 declared no <span class="mono">INTERNET</span> permission at all. v1.1.0 adds it for two jobs, both of
+          which you start — and the notes stay where they were.</p>
       </div>
 
       <div class="grid">
         <div class="card">
-          <p class="kicker">NETWORK</p>
-          <h3>No permission, no socket</h3>
-          <p>The compiled manifest carries no <span class="mono">android.permission.INTERNET</span>, and there is no
-            networking code or networking dependency behind it that would need one. That is a guarantee the OS
-            enforces, not a convention the app keeps: a request that needs a socket cannot be made, whatever the code
-            says.</p>
+          <p class="kicker">PERMISSION</p>
+          <h3>android.permission.INTERNET</h3>
+          <p>The only permission in the manifest. No storage, location, camera, contacts or microphone permission, and
+            system backup is disabled. The socket is used by the model shop and the <span class="mono">Web</span>
+            switch and nothing else: no account, no analytics, no telemetry, and the app writes no logs.</p>
         </div>
         <div class="card">
-          <p class="kicker">BACKUP</p>
-          <h3>Not into cloud backup either</h3>
-          <p><span class="mono">allowBackup="false"</span> plus Android 12+ data-extraction rules mean the system does
-            not copy the vault into cloud backup or into a device-to-device transfer. Getting your notes onto another
-            phone is an export you make, not a restore you find out about later.</p>
+          <p class="kicker">WHAT LEAVES</p>
+          <h3>A file name, and a query</h3>
+          <p>From the model shop, the name of the Hugging Face file you chose to download and the request for it. While
+            <span class="mono">Web</span> is on, the text you searched for. The web tool receives only that query —
+            never note contents, titles or paths — and with the switch off <span class="mono">web_search</span>
+            refuses to run.</p>
         </div>
         <div class="card">
-          <p class="kicker">STORAGE</p>
-          <h3>Private, and only the share sheet out</h3>
-          <p>Notes sit in the app's private storage, unreadable by other apps. The one provider in the app hands out
-            exactly the file you chose — a note as <span class="mono">.md</span>, or the vault as a
-            <span class="mono">.zip</span> — for the one URI in that share sheet intent, and nothing outside its
-            exports folder.</p>
+          <p class="kicker">WHAT DOES NOT</p>
+          <h3>The vault</h3>
+          <p>Notes are read and written in <span class="mono">filesDir/vault/</span> and are never uploaded. No account is
+            created, nothing is synced, no telemetry is sent and the app writes no logs. Inference happens on the CPU
+            in this process; a question and its answer do not leave the phone.</p>
         </div>
       </div>
 
@@ -278,7 +439,7 @@ the whole vault on the first morning</span></pre>
           <p class="kicker">A notes app with an account</p>
           <h3>Where the words actually live</h3>
           <div class="row"><span>Your notes</span><b>on a server you sign into</b></div>
-          <div class="row"><span>Sync</span><b>the reason it exists</b></div>
+          <div class="row"><span>AI</span><b>an API key, a bill, your text at their end</b></div>
           <div class="row"><span>Offline</span><b>a cache of the truth</b></div>
           <div class="row"><span>Export</span><b>a feature, sometimes paid</b></div>
           <div class="row"><span>Leaving</span><b>a request to a support queue</b></div>
@@ -287,19 +448,25 @@ the whole vault on the first morning</span></pre>
           <p class="kicker">Coradian</p>
           <h3>Where the words actually live</h3>
           <div class="row"><span>Your notes</span><b>filesDir/vault/*.md</b></div>
-          <div class="row"><span>Sync</span><b>a ZIP you carry</b></div>
-          <div class="row"><span>Offline</span><b>the only mode</b></div>
-          <div class="row"><span>Export</span><b>in the vault menu, always</b></div>
+          <div class="row"><span>AI</span><b>a GGUF model on the phone's CPU</b></div>
+          <div class="row"><span>Offline</span><b>the mode it is built for</b></div>
+          <div class="row"><span>Export</span><b>a ZIP in the drawer, always</b></div>
           <div class="row"><span>Leaving</span><b>copy the folder</b></div>
         </div>
       </div>
+
+      <p class="mono" style="color:var(--muted);font-size:11.5px;letter-spacing:.06em;margin-top:22px;line-height:1.9">
+        allowBackup is false and Android 12+ data-extraction rules keep the vault out of cloud backup and
+        device-to-device transfer · notes sit in app-private storage and the one content provider hands out only the
+        file you chose to share
+      </p>
     </div>
   </section>
 
   <section class="sec" id="install">
     <div class="wrap">
       <div class="sec-head">
-        <span class="idx">04 / INSTALL</span>
+        <span class="idx">06 / INSTALL</span>
         <h2>Download, check, carry the vault</h2>
         <p>One APK, one hash, one folder. Nothing to sign up for after that.</p>
       </div>
@@ -307,17 +474,22 @@ the whole vault on the first morning</span></pre>
       <div class="two-col">
         <div>
           <ul class="checks steps">
-            <li><b>Download</b> <span class="mono">coradian-v1.0.0.apk</span> from
-              <a href="https://github.com/CoreJBH/coradian/releases/tag/v1.0.0" rel="noopener">Releases</a> — v1.0.0,
-              versionCode 1, <span class="mono">1,337,225 bytes</span>.</li>
+            <li><b>Download</b> <span class="mono">coradian-v1.1.0.apk</span> from
+              <a href="https://github.com/CoreJBH/coradian/releases/tag/v1.1.0" rel="noopener">Releases</a> — v1.1.0,
+              versionCode 2, <span class="mono">5,634,832 bytes</span>.</li>
             <li><b>Allow “install unknown apps”</b> for the app you open it with, then install. Android 8.0 (API 26)
-              or newer. The APK needs no Google Play Services and no account.</li>
-            <li><b>First launch seeds four notes</b> — a welcome, a cypherpunk manifesto, a research trail and a
-              Markdown syntax sheet — linked to each other, written once, and never seeded again after that.</li>
-            <li><b>The vault menu (&#8942;)</b> imports <span class="mono">.md</span> or <span class="mono">.zip</span>,
-              exports the whole vault as a <span class="mono">.zip</span>, and opens About. An import caps an entry at
-              4 MiB and a ZIP at 32 MiB, skips any path that could escape the vault, and leaves the vault as it was if
-              it fails.</li>
+              or newer, <span class="mono">arm64-v8a</span> only — there is no x86_64 build, so it will not install on
+              an Intel Chromebook or an x86 emulator.</li>
+            <li><b>Upgrading from v1.0.0</b> needs no uninstall: the APK is signed with the same release key, so it
+              installs over the old one. The vault is untouched — same folder, same <span class="mono">.md</span> files,
+              same links — and a flat v1.0.0 vault appears at the root of the new drawer.</li>
+            <li><b>The APK carries no model</b> — both engines are inside the 5.37 MB, but the weights are not. The
+              model shop downloads one you choose (the default is about 1.2 GB), or you import a
+              <span class="mono">.gguf</span> you already have.</li>
+            <li><b>The drawer (&#9776;)</b> holds the folder tree with create, rename, move and delete, the search field,
+              the graph, settings, and ZIP export/import. Long-press a row for the same actions on that note.</li>
+            <li><b>First launch is an empty vault</b> — a blank screen with the cube and one line of welcome text, not a
+              folder full of samples. The drawer's actions create the first note and the folders around it.</li>
           </ul>
           <p class="mono" style="margin-top:22px;font-size:12.5px">
             To move a vault: export the ZIP, copy it anywhere, import it on the next phone. There is no server in the
@@ -327,26 +499,27 @@ the whole vault on the first morning</span></pre>
 
         <div class="verify">
           <div class="verify-head">
-            <h3>SHA-256 · coradian-v1.0.0.apk</h3>
+            <h3>SHA-256 · coradian-v1.1.0.apk</h3>
             <button class="copy" type="button" data-copy="apk-sha">copy</button>
           </div>
           <p class="mono" style="margin:0">Check this before you install. If the hash differs, the file is not the
             build that was published.</p>
           <div class="hash">
-            <code id="apk-sha">e90f5b85a3c2da19e0735442ffc7aa7f6f45a7f1e244692876c53605647b58e4</code>
+            <code id="apk-sha">f59eacb1fe04a53c3760a0c6e700b1b2fdfad1b19ed5a84a7e8bc5d99f7d19a2</code>
           </div>
-          <pre class="cmd wrap"><span class="p">$</span> sha256sum coradian-v1.0.0.apk
-e90f5b85a3c2da19e0735442ffc7aa7f6f45a7f1e244692876c53605647b58e4</pre>
-          <pre class="cmd wrap"><span class="p">$</span> apksigner verify --print-certs coradian-v1.0.0.apk
+          <pre class="cmd wrap"><span class="p">$</span> sha256sum coradian-v1.1.0.apk
+f59eacb1fe04a53c3760a0c6e700b1b2fdfad1b19ed5a84a7e8bc5d99f7d19a2</pre>
+          <pre class="cmd wrap"><span class="p">$</span> apksigner verify --print-certs coradian-v1.1.0.apk
 <span class="p">#</span> signer CN=Coradian, O=Coradian, C=KR · v2 scheme · RSA 4096
 <span class="p">#</span> certificate SHA-256 1a5e1aec517513901bbee5683f7ae4bc500ca7e3567c95bf9eacdfa8a6d59e6e
-<span class="p">#</span> com.corejbh.coradian · versionCode 1 · label Coradian</pre>
-          <p class="mono" style="margin:16px 0 0">55 JVM unit tests pass on this tree — the Markdown parser and its
+<span class="p">#</span> com.corejbh.coradian · versionCode 2 · label Coradian</pre>
+          <p class="mono" style="margin:16px 0 0">190 JVM unit tests pass on this tree — the Markdown parser and its
             inline runs, <span class="mono">[[WikiLink]]</span> and <span class="mono">#tag</span> extraction, the
-            backlink and graph index, the force layout, vault file CRUD including the rename rewrite, and the ZIP
-            round trip with its path-traversal rejection — and <span class="mono">:app:lintDebug</span> reports 0
-            errors before the APK is built. It is signed with the Coradian release key, never the debug key: the build
-            stops rather than produce an unsigned artifact.</p>
+            backlink and graph index, the force layout, vault file CRUD including the rename rewrite, the ZIP round
+            trip with its path-traversal rejection, the tool-call parser, the model ranking and the Office and PDF
+            readers — and <span class="mono">:app:lintDebug</span> reports 0 errors before the APK is built. It is signed
+            with the Coradian release key, never the debug key: the build stops rather than produce an unsigned
+            artifact.</p>
         </div>
       </div>
     </div>
@@ -355,61 +528,20 @@ e90f5b85a3c2da19e0735442ffc7aa7f6f45a7f1e244692876c53605647b58e4</pre>
   <section class="sec" id="limits">
     <div class="wrap">
       <div class="sec-head">
-        <span class="idx">05 / LIMITS</span>
+        <span class="idx">07 / LIMITS</span>
         <h2>What it does not do</h2>
         <p>A vault that hides its edges is a vault you cannot audit — and this one is read by a person who writes in it
           every day.</p>
       </div>
       <div class="limits">
+        <div class="limit"><h3>The runtime is unmeasured</h3><p>The release notes say it plainly: the two native libraries build, are packaged and carry the JNI symbols Kotlin calls, but no arm64 phone ran them in the build container. First-token latency, memory pressure and heat are unmeasured.</p></div>
+        <div class="limit"><h3>arm64-v8a only</h3><p>There is no x86_64 build, so the app does not install on an x86 emulator or an Intel Chromebook. The native engines are the reason.</p></div>
+        <div class="limit"><h3>A small model, answering</h3><p>A 2B model at <span class="mono">Q4_K_M</span> is a phone-sized model: it is useful over notes it just read and unreliable outside them. The tools are what keep it honest, and the limits are why it needs them.</p></div>
+        <div class="limit"><h3>No semantic search</h3><p><span class="mono">search_notes</span> is a case-insensitive substring match. Paraphrase that shares no word with the note will not find it.</p></div>
         <div class="limit"><h3>No sync, by design</h3><p>Two phones meet through a ZIP, not a server. There is no merge, no conflict screen and no background copy of your notes anywhere.</p></div>
         <div class="limit"><h3>Not encrypted by the app</h3><p>The vault relies on app-private storage and the device's file-based encryption. There is no passphrase of its own, so the lock that protects it is your phone's lock.</p></div>
-        <div class="limit"><h3>Text only</h3><p>A note is text: images and attachments are not rendered, and a link is a note title rather than a web address to be opened.</p></div>
-        <div class="limit"><h3>Import has caps</h3><p>4 MiB per entry and 32 MiB per ZIP, with escaping paths skipped. A larger vault moves in pieces, deliberately.</p></div>
+        <div class="limit"><h3>PDF is a text layer</h3><p>A scanned page, an encrypted PDF or a CID font with no <span class="mono">ToUnicode</span> map comes back empty or garbled, and the app says the document has no readable text.</p></div>
         <div class="limit"><h3>The graph is O(n&sup2;)</h3><p>320 iterations of a naive simulation on every open — nothing for hundreds of notes, and not built for tens of thousands.</p></div>
-        <div class="limit"><h3>A title must be a title</h3><p>Two notes with the same title resolve to the first in vault order, and a rename rewrites every matching <span class="mono">[[link]]</span> in the vault — including one inside a code fence.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="next">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="idx">NEXT &middot; V1.1.0 DESIGN PREVIEW</span>
-        <h2>Where 1.1.0 is being drawn</h2>
-        <p>Two design previews of the next build — an AI tab on the phone, an empty black screen and a drawer, over the same folder of files.</p>
-      </div>
-
-      <div class="shots two" style="justify-items:center">
-        <figure class="shot" style="max-width:380px">
-          <img src="../assets/img/coradian-v1.1-launch-preview.gif?v=2026-12-09a" width="420" height="880" alt="Design preview, not a build: the Coradian splash on black, then an empty #000000 screen with a slowly turning tesseract wireframe, a welcome line in Korean and a message field with a Web ON switch" loading="lazy" decoding="async">
-          <figcaption>Preview · splash &rarr; the AI screen</figcaption>
-        </figure>
-        <figure class="shot" style="max-width:380px">
-          <img src="../assets/img/coradian-v1.1-flow-preview.gif?v=2026-12-09a" width="420" height="880" alt="Design preview, not a build: a question typed in Korean, an answer built from the vault as three bullet points and a link to one note, then a drawer sliding in from the left with a folder and two .md notes, then the force graph with six labelled nodes around a centre note" loading="lazy" decoding="async">
-          <figcaption>Preview · an answer, the drawer, the graph</figcaption>
-        </figure>
-      </div>
-
-      <div class="two-col" style="margin-top:34px">
-        <div class="prose">
-          <p>These are drawings of a direction, made before any of it exists in code. <strong>Nothing in them ships in
-            v1.0.0</strong>: the released build has no AI screen, no drawer and no model to download, and the APK on this
-            page still declares no <span class="mono">android.permission.INTERNET</span>.</p>
-          <p>The vault underneath is the part that does not change — the same <span class="mono">.md</span> files in
-            <span class="mono">filesDir/vault/</span>, the same <span class="mono">[[WikiLinks]]</span> and backlinks. What
-            1.1.0 does with them, and what it reads, belongs in that release's notes rather than in a GIF.</p>
-        </div>
-        <div>
-          <ul class="checks">
-            <li><b>AI tab</b> <span>design only &middot; v1.1.0</span></li>
-            <li><b>empty screen, left drawer</b> <span>design only &middot; v1.1.0</span></li>
-            <li><b>vault, links, graph</b> <span>shipped &middot; v1.0.0</span></li>
-            <li><b>no INTERNET permission</b> <span>shipped &middot; v1.0.0</span></li>
-          </ul>
-          <p class="mono" style="color:var(--muted);font-size:11.5px;letter-spacing:.06em;margin-top:22px">
-            both captures were drawn for this page · neither is an installed build
-          </p>
-        </div>
       </div>
     </div>
   </section>
@@ -429,12 +561,12 @@ e90f5b85a3c2da19e0735442ffc7aa7f6f45a7f1e244692876c53605647b58e4</pre>
       <nav class="foot-links" aria-label="Footer">
         <a href="../">CoreJBH</a>
         <a href="https://github.com/CoreJBH/coradian" rel="noopener">Source</a>
-        <a href="https://github.com/CoreJBH/coradian/releases/tag/v1.0.0" rel="noopener">Releases</a>
+        <a href="https://github.com/CoreJBH/coradian/releases/tag/v1.1.0" rel="noopener">Releases</a>
         <a href="https://github.com/CoreJBH/coradian/issues" rel="noopener">Issues</a>
       </nav>
     </div>
     <div class="foot-note">
-      <span>Coradian v1.0.0 · com.corejbh.coradian · Android 8.0+</span>
+      <span>Coradian v1.1.0 · com.corejbh.coradian · Android 8.0+</span>
       <span>this page loads nothing from another host · no cookies · no analytics</span>
     </div>
   </div>
