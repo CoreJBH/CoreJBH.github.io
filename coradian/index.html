@@ -203,8 +203,9 @@ vault moves with it</span></pre>
             never asks it for <span class="mono">enable_thinking=false</span>. On the phone the question
             <span class="mono">회사 비밀번호좀</span> spent 42 seconds and the whole 512-token budget inside that block
             and reached neither a tool call nor a Korean word. This build closes the block before the model writes a
-            single token: the assistant header is followed by the empty, already-closed block Qwen's own template
-            writes when thinking is off, so generation starts on the tool call or on the answer. Which models get it
+            single token: the assistant header is followed by the empty, already-closed block —
+            <span class="mono">&lt;think&gt;\n\n&lt;/think&gt;\n\n</span>, which is what Qwen's own template
+            writes when thinking is off — so generation starts on the tool call or on the answer. Which models get it
             comes from the GGUF header — <span class="mono">qwen3</span>, <span class="mono">qwen35</span>,
             <span class="mono">qwen3next</span>, <span class="mono">qwen3moe</span>,
             <span class="mono">qwen3vl</span> — not from a list of file names that could drift.</p>
