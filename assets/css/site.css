@@ -1859,10 +1859,11 @@ body.theme-coradian .site-head::before {
 }
 /* the mark is assets/img/mark-coradian.svg, already drawn in the app's cyan;
    the page adds only enough glow to lift it off the near-black header. The
-   shadow is a 3px wash at low alpha — a 9px halo went white on a phone screen
-   and read as a bright blob rather than the app's line-work */
+   shadow sits between the two earlier tries: a 9px halo went white on a phone
+   screen and read as a bright blob, while a 3px wash at 0.28 left the mark too
+   dim — 5px at 0.48 is the middle that reads as line-work with a halo */
 body.theme-coradian .brand .brand-mark {
-  filter: drop-shadow(0 0 3px rgba(0, 216, 235, 0.28));
+  filter: drop-shadow(0 0 5px rgba(0, 229, 255, 0.48));
 }
 body.theme-coradian .site-nav .gh:hover { color: #a8f6ff; }
 
@@ -2047,7 +2048,7 @@ body.theme-coradian #next ul.checks li span {
 
 /* footer */
 body.theme-coradian .foot-brand .brand-mark {
-  filter: drop-shadow(0 0 3px rgba(0, 216, 235, 0.22));
+  filter: drop-shadow(0 0 4px rgba(0, 229, 255, 0.36));
 }
 body.theme-coradian .foot-note { color: #6f8b9e; }
 
