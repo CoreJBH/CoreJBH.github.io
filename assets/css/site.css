@@ -1857,11 +1857,12 @@ body.theme-coradian .site-head::before {
   background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.55) 18%, rgba(0, 229, 255, 0.55) 82%, transparent);
   opacity: 0.6;
 }
-/* the mark is assets/img/mark-coradian.svg, drawn in the same sky cyan as the
-   wordmark; only the halo is added here, so no hue rotation can drift it back
-   toward the teal the label blue turns into */
+/* the mark is assets/img/mark-coradian.svg, already drawn in the app's cyan;
+   the page adds only enough glow to lift it off the near-black header. The
+   shadow is a 3px wash at low alpha — a 9px halo went white on a phone screen
+   and read as a bright blob rather than the app's line-work */
 body.theme-coradian .brand .brand-mark {
-  filter: drop-shadow(0 0 9px rgba(79, 212, 255, 0.6)) drop-shadow(0 0 2px rgba(79, 212, 255, 0.35));
+  filter: drop-shadow(0 0 3px rgba(0, 216, 235, 0.28));
 }
 body.theme-coradian .site-nav .gh:hover { color: #a8f6ff; }
 
@@ -2046,7 +2047,7 @@ body.theme-coradian #next ul.checks li span {
 
 /* footer */
 body.theme-coradian .foot-brand .brand-mark {
-  filter: drop-shadow(0 0 9px rgba(79, 212, 255, 0.45));
+  filter: drop-shadow(0 0 3px rgba(0, 216, 235, 0.22));
 }
 body.theme-coradian .foot-note { color: #6f8b9e; }
 
