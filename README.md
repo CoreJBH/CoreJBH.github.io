@@ -53,7 +53,7 @@ preview inside a card.
 | Project | Version shown | Release link |
 | --- | --- | --- |
 | PocketCore | v1.4.1-vc32 | <https://github.com/CoreJBH/pocketcore/releases/latest> |
-| Coradian | v1.1.7 | <https://github.com/CoreJBH/coradian/releases/tag/v1.1.7> |
+| Coradian | v1.1.8 | <https://github.com/CoreJBH/coradian/releases/tag/v1.1.8> |
 | Hashes | v1.0.2 | <https://github.com/CoreJBH/hashes/releases/latest> |
 | ShadowCore | v1.0.1 | <https://github.com/CoreJBH/shadowcore/releases/tag/v1.0.1> |
 | ZeroWallet | v1.2.3 | <https://github.com/CoreJBH/zerowallet/releases/latest> |
@@ -171,36 +171,38 @@ The repository is the site: commit to `main` and GitHub Pages publishes it
 - Hashes `v1.0.2` (versionCode 3), `hashes-v1.0.2-arm64-release.apk`, 2,677,695 bytes,
   SHA-256 `d2be72591bae597e193253f1d88631ead67f23b614fcd109daa159a73dc5b97d`, copied from the release's
   `SHA256SUMS.txt`; the demo GIF (`assets/img/hashes-demo.gif`) shows an example payout address, never a real one
-- Coradian `v1.1.7` (versionCode 9, versionName `1.1.7`), `coradian-v1.1.7.apk`, 28,326,672 bytes,
-  SHA-256 `81af7d7ab3734dfd2070dbc9d566e415d1d3b6d5ba0d8fc3cc8df757f25161ab`,
+- Coradian `v1.1.8` (versionCode 10, versionName `1.1.8`), `coradian-v1.1.8.apk`, 28,326,672 bytes,
+  SHA-256 `02f17a457f9561d57c3acf032732863bad2a72e794e2f4a1e62b367643dcf1ac`,
   signer certificate SHA-256 `1a5e1aec517513901bbee5683f7ae4bc500ca7e3567c95bf9eacdfa8a6d59e6e`
-  (`CN=Coradian, O=Coradian, C=KR`, RSA 4096, APK Signature Scheme v2, the same key as v1.0.0 and v1.1.0–v1.1.6), `com.corejbh.coradian`,
+  (`CN=Coradian, O=Coradian, C=KR`, RSA 4096, APK Signature Scheme v2, the same key as v1.0.0 and v1.1.0–v1.1.7), `com.corejbh.coradian`,
   Android 8.0+ (API 26), built against API 36, `arm64-v8a` only (llama.cpp 1.1.1 with `GGML_VULKAN=ON` and whisper.cpp vendored under
-  `app/src/main/cpp`); 279 unit tests, 0 lint errors (25 warnings); v1.1.7 fixes the line the settings screen reads —
-  `nativeGpuDevice()` in `coradian_llama.cpp` accepted a device only as `GGML_BACKEND_DEVICE_TYPE_GPU`, while ggml-vulkan reports a
-  phone's integrated GPU (every Adreno, Mali and Xclipse) as `GGML_BACKEND_DEVICE_TYPE_IGPU`, so the loop matched nothing, returned `""`,
-  and Settings said `No Vulkan GPU — running on the CPU` on a phone whose GPU was registered. Both types are accepted now, and the name
-  shown is `ggml_backend_dev_description()` (`Adreno (TM) 730`) with the backend's device name as the fallback; the three Vulkan
-  safe-math variables, the empty device list at `n_gpu_layers = 0`, the JNI ABI (4), the vault, the agent and the arm64-only packaging
-  are unchanged from v1.1.6. On the Galaxy device it was tried on, GPU acceleration on and a question asked closes the app — a
-  native crash in the offload path v1.1.6 never reached — while GPU acceleration off answers on the CPU, up to six threads and a
-  phone that gets warm; the crash and the CPU thread count are the `v1.1.8` work, and `/coradian/` says exactly that (no claim
-  that the GPU path works). The compiled manifest declares one permission,
+  `app/src/main/cpp`); 279 unit tests, 0 lint errors (25 warnings); v1.1.8 is the answer to the phone v1.1.7 crashed on —
+  `nativeGpuDevice()`, `nativeLoad()`, `nativeGenerate()` and `nativeFree()` each now sit inside `catch (const std::exception &)`
+  plus `catch (...)`, so the `vk::SystemError` the Adreno throws out of `createComputePipeline()` no longer crosses the JNI boundary
+  and calls `std::terminate()`: a failed load records its words in `g_last_problem` (Settings shows them through `nativeLastError()`),
+  frees the partial model and returns `0`, which `AiEngine.load()` already treats as "load again on the CPU", and a failed decode
+  returns `DECODE_FAILED` with its busy flag and sampler chain released by scope guards. A model that loads and fails its first
+  `llama_decode` is reloaded without GPU layers by `reloadOnCpu()` (not `unload()`, which would cancel the asking turn) and the round
+  runs again, once per turn, with Settings reading `GPU failed — running on the CPU`. `GGML_VK_DISABLE_FUSION=1` joins the three
+  safe-math variables, `GPU_LAYERS` is 8 instead of 99, `cparams.offload_kqv` is false, and `CPU_THREADS_MAX = 4` replaces the
+  `(availableProcessors() - 1).coerceIn(2, 6)` ceiling that pinned every big core. That the GPU path now completes a turn on an Adreno,
+  and how warm the phone gets, were **not observed** — no arm64 device was available to the build — and `/coradian/` says exactly that
+  (it claims the caught failure mode, not a working GPU turn). The compiled manifest declares one permission,
   `android.permission.INTERNET`, used for a Hugging Face GGUF download and the DuckDuckGo lookup while `Web` is on,
   and `/coradian/` and the home page card must carry this asset name and version
-- the APK's `libcoradian_llama.so` is 24,620,960 bytes and `libcoradian_whisper.so` 899,808 bytes, which is why
+- the APK's `libcoradian_llama.so` is 24,624,264 bytes (v1.1.7: 24,620,960) and `libcoradian_whisper.so` 899,808 bytes, which is why
   v1.1.4 is 27.01 MB against v1.1.3's 7.64 MB: the Vulkan backend and its build-time compiled shaders travel in
-  the engine library. v1.1.7 rebuilds the engine library (+176 bytes, 24,620,784 → 24,620,960) and ships the same two
-  libraries and the same total size. The page's facts block, its native-library note
+  the engine library. v1.1.8 rebuilds the engine library — it carries the new strings `GGML_VK_DISABLE_FUSION`,
+  `Vulkan load failed: ` and `Vulkan decode failed: ` — and ships the same two libraries and the same total size. The page's facts block, its native-library note
   and the install section all carry these sizes
 - the `/coradian/` stills (`coradian-v1.1-home.webp`, `coradian-v1.1-drawer.webp`, `coradian-v1.1-chat.webp`) are
-  **layout renders, not device captures**: they are measured from the v1.1.2 Compose sources — unchanged through v1.1.7 — the 108dp, 1.05dp
+  **layout renders, not device captures**: they are measured from the v1.1.2 Compose sources — unchanged through v1.1.8 — the 108dp, 1.05dp
   welcome tesseract, the top bar's `↻`, the input pill without the `웹 켜짐` switch, the drawer's grip handles and
   its five footer glyphs, the 26dp `생각 중` / 22dp `답변 중` marks in the conversation, and the tesseract of
   `Tesseract.kt` at one angle of its drift — and the page says so under the images. Nothing on the page shows a
   graph: v1.1.1 removed the graph screen
 - `coradian/index.html` renders are generated by `coradian_preview_v11/render_v112.py` (stills) and
-  `coradian_preview_v11/og_v117.py` (the 1200×630 card); both write straight into `assets/img/`
+  `coradian_preview_v11/og_v118.py` (the 1200×630 card); both write straight into `assets/img/`
 - ShadowCore `v1.0.1` (versionCode 2, versionName `1.0.1`), `shadowcore-v1.0.1-arm64-release.apk`,
   34,379,511 bytes, SHA-256 `94f1345df9f68216d251f9d00fe85b2c66e46cb470817226992b0ecd155fea60`,
   signer certificate SHA-256 `0bcfdef6741d10c6eedf17240f78f8bfad44c0351bd7f96db3196df223cfcaa2`
