@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coradian — a Markdown vault with an on-device agent</title>
-<meta name="description" content="Coradian keeps every note as a plain .md file under filesDir/vault/, with [[WikiLinks]], #tags and backlinks. v1.1.10 puts a Fast switch in the chat bar: on, one turn is capped at 384 tokens with a one-or-two-sentence instruction, the vault excerpt shrinks to a short page, the DuckDuckGo lookup is left out and the engine may take six threads; off, the app answers as v1.1.9 did, on four. The vault is searched and the matching notes are put in front of the model, whisper.cpp transcribes voice memos and .docx/.hwpx/.pdf text is read locally. One permission — INTERNET — for a model you chose and an optional DuckDuckGo lookup; note text never leaves the phone.">
+<meta name="description" content="Coradian keeps every note as a plain .md file under filesDir/vault/, with [[WikiLinks]], #tags and backlinks. v1.1.11 is the launch mark: drawAppMark() drew the back card from x 36 while the launcher icon draws it from x 30, so the second card's left strip was missing; the mark now centres on what it paints, x 30–78 and y 25–83 — 48 × 58, the launcher icon's own ratio — at 132 dp. v1.1.10's Fast switch is still in the chat bar: on, one turn is capped at 384 tokens, the vault excerpt shrinks, the web lookup is left out and the engine may take six threads. The vault is searched and the matching notes are put in front of the model, whisper.cpp transcribes voice memos and .docx/.hwpx/.pdf text is read locally. One permission — INTERNET — for a model you chose and an optional DuckDuckGo lookup; note text never leaves the phone.">
 <meta name="author" content="CoreJBH">
 <meta name="theme-color" content="#05080F">
 <meta name="color-scheme" content="dark">
@@ -15,9 +15,9 @@
 <meta name="apple-mobile-web-app-title" content="CoreJBH">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Coradian — a Markdown vault with an on-device agent">
-<meta property="og:description" content="Notes are .md files in filesDir/vault/, and a llama.cpp model reads and writes them — v1.1.10 puts a Fast switch in the chat bar: on, a turn is capped at 384 tokens, the vault excerpt shrinks, the web lookup is left out and the engine may take six threads; off, four threads and a full answer, as v1.1.9 shipped. The vault is searched so the matching notes sit in front of the model before it answers. One permission: INTERNET, for a model you chose and an optional web search.">
+<meta property="og:description" content="Notes are .md files in filesDir/vault/, and a llama.cpp model reads and writes them. v1.1.11 fixes the launch: the splash drew the back card from x 36 while the launcher icon draws it from x 30, so the second card had lost its left strip and the mark was centred on the gap's box; it is now 30–78 × 25–83, 48 × 58, the launcher icon's own ratio. v1.1.10's Fast switch is still in the chat bar: on, a turn is capped at 384 tokens, the vault excerpt shrinks, the web lookup is left out and the engine may take six threads. The vault is searched so the matching notes sit in front of the model before it answers. One permission: INTERNET, for a model you chose and an optional web search.">
 <meta property="og:url" content="https://corejbh.github.io/coradian/">
-<meta property="og:image" content="https://corejbh.github.io/assets/img/og-coradian.png?v=2026-12-10a">
+<meta property="og:image" content="https://corejbh.github.io/assets/img/og-coradian.png?v=2026-12-10b">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://corejbh.github.io/coradian/">
 <link rel="icon" href="../assets/img/icon-coradian-32.png?v=2026-12-08a" sizes="32x32" type="image/png">
@@ -54,10 +54,10 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <div class="badge-row">
-          <span class="badge live">v1.1.10 released</span>
+          <span class="badge live">v1.1.11 released</span>
           <span class="badge">on-device agent</span>
           <span class="badge">CPU only &middot; four threads, six in Fast</span>
-          <span class="badge">287 unit tests &middot; 0 lint errors</span>
+          <span class="badge">296 unit tests &middot; 0 lint errors</span>
           <span class="badge">Android 8.0+ &middot; arm64-v8a</span>
           <span class="badge">7.64 MB</span>
           <span class="badge">MIT</span>
@@ -75,13 +75,16 @@
           file that holds it, and it can write a note back as an ordinary <span class="mono">.md</span> file. v1.1.10 adds one
           control: a <span class="mono">Fast</span> switch in the chat bar that makes the next answer cheaper — 384 tokens
           instead of 1,024, a shorter vault excerpt, no web lookup, and up to six threads instead of four. Off, nothing about
-          the app has changed. The APK asks for one
+          the app has changed. v1.1.11 adds no control at all: it fixes the mark the launch shows — the back card was drawn
+          from x 36 while the launcher icon draws it from x 30, so the second card's left strip was gone, and the mark was
+          centred on the gap's 44.4 × 60.2 box rather than the 48 × 58 it paints. It is now x 30–78, y 25–83 at 132 dp, the
+          launcher icon's own rectangle. The APK asks for one
           permission — <span class="mono">INTERNET</span> — which pays for a model you chose to download and a DuckDuckGo lookup while
           <span class="mono">Web</span> is on. The notes themselves never leave the phone.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/CoreJBH/coradian/releases/download/v1.1.10/coradian-v1.1.10.apk" rel="noopener">
+          <a class="btn btn-primary" href="https://github.com/CoreJBH/coradian/releases/download/v1.1.11/coradian-v1.1.11.apk" rel="noopener">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
-            Download APK · v1.1.10
+            Download APK · v1.1.11
           </a>
           <a class="btn btn-ghost" href="#install">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8 13 3.6v4.1c0 3-2 5.4-5 6.5-3-1.1-5-3.5-5-6.5V3.6L8 1.8Z"/><path d="m5.9 7.9 1.5 1.5 2.9-3"/></svg>
@@ -144,7 +147,7 @@
         <div>
           <dl class="facts">
             <div><dt>package</dt><dd>com.corejbh.coradian</dd></div>
-            <div><dt>version</dt><dd>1.1.10 · versionCode 12</dd></div>
+            <div><dt>version</dt><dd>1.1.11 · versionCode 13</dd></div>
             <div><dt>Android</dt><dd>8.0+ (API 26)</dd></div>
             <div><dt>built against</dt><dd>API 36 (Android 16)</dd></div>
             <div><dt>vault</dt><dd>filesDir/vault/*.md</dd></div>
@@ -154,7 +157,8 @@
           </dl>
           <p class="mono" style="color:var(--muted);font-size:11.5px;letter-spacing:.06em;margin-top:18px">
             both engines are vendored under app/src/main/cpp, with their licences in the APK — the two native libraries
-            are 4.11 MB (4,308,096 bytes, the one v1.1.10 rebuilt for <span class="mono">nativeSetThreads</span>) and
+            are 4.11 MB (4,308,096 bytes, the one v1.1.10 rebuilt for <span class="mono">nativeSetThreads</span> and v1.1.11
+            did not touch) and
             0.86 MB of the 7.64 MB. The Vulkan backend, the compute shaders its build compiled and the 18 MB of Vulkan
             and SPIR-V headers it needed went with v1.1.9, which is the 19.37 MB this APK lost to v1.1.8's 27.01 MB
           </p>
@@ -460,6 +464,30 @@ vault moves with it</span></pre>
             <span class="mono">ThinkingMode</span> prefill and <span class="mono">ThinkFilter</span>, the three-round tool
             loop and <span class="mono">CPU_THREADS_MAX = 4</span> as the default path are as v1.1.9 had them. The
             numbers: 287 unit tests, the same 0 lint errors (25 warnings).</p>
+          <p>v1.1.11 is the mark the launch shows. <span class="mono">drawAppMark()</span> read the vector's
+            <span class="mono">M36,25</span> as the back card's left edge, but in
+            <span class="mono">ic_launcher_foreground.xml</span> that point is the start of the top-left corner arc on a
+            rectangle whose left edge is <span class="mono">x 30</span>: the card was drawn 34 wide instead of 40, and
+            the six-unit strip that shows behind the front card — the whole of the layered look at splash size — was
+            gone, so the splash showed one flat card with a thin lid on top of it. It was also centred on the gap's
+            rectangle, <span class="mono">44.4 × 60.2</span>, rather than on what the three shapes paint,
+            <span class="mono">48 × 58</span>, which left the mark slightly small and off-centre inside its box. The
+            shapes and the box are named constants on <span class="mono">AppMark</span> now — back
+            <span class="mono">30–70 × 25–75, r 6</span>, gap <span class="mono">35.8–80.2 × 30.8–85.2, r 7</span>,
+            front <span class="mono">38–78 × 33–83, r 6</span>, and <span class="mono">LEFT 30</span>,
+            <span class="mono">TOP 25</span>, <span class="mono">RIGHT 78</span>,
+            <span class="mono">BOTTOM 83</span>, <span class="mono">WIDTH 48</span>,
+            <span class="mono">HEIGHT 58</span>, <span class="mono">ASPECT 48/58</span> — and
+            <span class="mono">drawAppMark()</span> reads them instead of carrying its own copies, so the Kotlin and
+            the vector cannot drift apart the way they did. <span class="mono">AppMark.frame(width, height)</span> is
+            the whole placement as a pure function: the largest uniform scale that fits, centred. At the splash's
+            132 dp the box is 109.2 dp wide — 218 px at 2x — instead of 97.4 dp (195 px), and the drawn height is the
+            full 132 dp instead of 128.8 dp, which is the same box <span class="mono">tools/generate-icons.py</span>
+            has always used for the legacy PNGs (<span class="mono">BACK_CARD = (30, 25, 70, 75, 6)</span>). Nothing
+            else moved: versionCode 13, and the APK is the same 8,010,512 bytes as v1.1.10 with the same two native
+            libraries, because the change is Kotlin in the dex and not an engine rebuild. The numbers: 296 unit tests
+            (v1.1.10's 287 and nine in <span class="mono">ui/AppMarkTest.kt</span>), the same 0 lint errors
+            (25 warnings).</p>
           <p>What it can do is a fixed, small set of tools over the vault and the web. The model proposes the call, the
             app runs it and hands back the result, and each call appears in the conversation as one quiet line rather
             than a panel. A note the model writes is a normal file: it opens in the editor, renames, moves and deletes
@@ -497,7 +525,38 @@ vault moves with it</span></pre>
         </figure>
       </div>
 
+      <figure class="shot" style="max-width:640px;margin:34px auto 0">
+        <img src="../assets/img/coradian-v1.1.11-splash.png?v=2026-12-10a" width="1038" height="716" alt="Two enlargements of the same region of the Coradian splash, rendered at 412 × 915 dp and 2x: on the left the v1.1.10 mark — a cyan front card with a thin teal lid above it, the back card's left edge missing; on the right the v1.1.11 mark — a teal back card whose wide left and top edge shows behind the same cyan front card" loading="lazy" decoding="async">
+        <figcaption>The launch mark, before and after · rendered from drawAppMark()'s numbers at 132 dp, 2x</figcaption>
+      </figure>
+
       <div class="spec-grid" style="margin-top:30px">
+        <article class="spec reveal">
+          <p class="sym">AppMark · 30–78 × 25–83</p>
+          <h3>The splash is the launcher icon</h3>
+          <p>The back card is <span class="mono">x 30–70, y 25–75, r 6</span>, the gap
+            <span class="mono">35.8–80.2 × 30.8–85.2, r 7</span> cut out of it, the front card
+            <span class="mono">38–78 × 33–83, r 6</span> — the three shapes
+            <span class="mono">ic_launcher_foreground.xml</span> draws on its 108 × 108 canvas, named once on
+            <span class="mono">AppMark</span> and read by <span class="mono">drawAppMark()</span>. The tight box is
+            what they paint, <span class="mono">48 × 58</span>; the gap's larger rectangle only removes pixels, so it
+            is not in the box. At the splash's <span class="mono">132.dp</span> the mark is 109.2 dp wide and the full
+            132 dp tall, centred on the screen's own column — the icon the launcher shows, drawn by the same numbers.</p>
+          <span class="where">ui/SplashScreen.kt · AppMark · drawAppMark() · res/drawable/ic_launcher_foreground.xml</span>
+        </article>
+
+        <article class="spec reveal">
+          <p class="sym">AppMarkTest · 9 tests</p>
+          <h3>A box measured, not eyeballed</h3>
+          <p>Nine JVM tests on <span class="mono">AppMark.frame()</span> and the shapes: the box is still the tight box
+            of all three, the back card keeps the <span class="mono">x 30</span> it is drawn with, the gap never
+            enlarges the box, the aspect is <span class="mono">48 × 58</span>, a tall canvas and a wide one each fill
+            one axis and centre the other, nothing the mark draws lands outside the canvas at 132 dp at any density,
+            one axis is always filled exactly, and the proportions hold at every canvas size. A card moved without the
+            box following fails the build rather than shipping small.</p>
+          <span class="where">ui/AppMarkTest.kt · AppMark.frame(width, height)</span>
+        </article>
+
         <article class="spec reveal">
           <p class="sym">FastToggle &middot; 26 dp</p>
           <h3>A mode of the next answer, not a setting</h3>
@@ -585,7 +644,8 @@ vault moves with it</span></pre>
           <h3>A stale engine library is caught, not asked</h3>
           <p>The marker moves with the signatures: <span class="mono">nativeLoad()</span> no longer takes the layer
             count and <span class="mono">nativeGpuDevice()</span> is gone since 5, and v1.1.10 adds
-            <span class="mono">nativeSetThreads()</span>, so it is 6. A v1.1.9
+            <span class="mono">nativeSetThreads()</span>, so it is 6 — and v1.1.11 touches no native code, so it stays
+            6 with the same library. A v1.1.9
             <span class="mono">libcoradian_llama.so</span> left beside v1.1.10 Kotlin is reported as an ABI mismatch at
             startup instead of crashing at the first question or being handed arguments it does not expect.</p>
           <span class="where">app/src/main/cpp/coradian_abi.c · ai/LlamaBridge.kt · COARDIAN_ABI = 6</span>
@@ -748,7 +808,10 @@ vault moves with it</span></pre>
             <span class="mono">nativeLoad</span> stopped taking the layer count at 5 and the bridge gained
             <span class="mono">nativeSetThreads</span> — so a stale
             <span class="mono">.so</span> beside a newer app is caught rather than asked for a number or a call it does
-            not have.</p>
+            not have. v1.1.11 changes neither the bridge nor a native source, and its APK carries the identical
+            <span class="mono">libcoradian_llama.so</span> (4,308,096 bytes, SHA-256
+            <span class="mono">b86f8761ec3ace8db19149c71275ed9ebe2d5f5b7f69533831e8988d915ec6bc</span>) beside the same
+            whisper library.</p>
           <span class="where">app/src/main/cpp/llama · ai/LlamaBridge.kt · ai/ModelStore.kt</span>
         </article>
 
@@ -788,7 +851,11 @@ vault moves with it</span></pre>
         because all of them predate it — and none is a capture of an installed build. The two that move were rendered
         frame by frame at v1.1.9: the launch at 25 frames a second, the drawer and the conversation at the same rate, with
         the mark turning at the 0.26 rad/s <span class="mono">Tesseract.kt</span> drifts at and the welcome line typed at
-        the 28ms a character the screen uses. The mark in the hero is the tesseract of
+        the 28ms a character the screen uses. The launch's app mark was drawn from the launcher vector — the back card
+        from <span class="mono">x 30</span>, which is the rectangle v1.1.11 makes the splash use — but inside a
+        50.2 × 60.2 box, before the fix existed, so that frame is neither a capture of v1.1.10's splash nor a
+        pixel-exact render of v1.1.11's; the before-and-after figure further up is the one drawn from both sets of
+        numbers. The mark in the hero is the tesseract of
         <span class="mono">Tesseract.kt</span>, <span class="mono">108.dp</span> at a <span class="mono">1.05.dp</span>
         pen, not a screenshot of a phone. The two that move are drawn in the app's English strings
         (<span class="mono">Strings.kt</span>, the <span class="mono">EN</span> table); the conversation still below is
@@ -954,7 +1021,7 @@ vault moves with it</span></pre>
       <div class="sec-head">
         <span class="idx">05 / THE NETWORK</span>
         <h2>One permission, and what it pays for</h2>
-        <p>v1.0.0 declared no <span class="mono">INTERNET</span> permission at all. v1.1.0 added it and v1.1.10 keeps
+        <p>v1.0.0 declared no <span class="mono">INTERNET</span> permission at all. v1.1.0 added it and v1.1.11 keeps
           it, for two jobs, both of which you start — and the notes stay where they were.</p>
       </div>
 
@@ -1024,18 +1091,23 @@ vault moves with it</span></pre>
       <div class="two-col">
         <div>
           <ul class="checks steps">
-            <li><b>Download</b> <span class="mono">coradian-v1.1.10.apk</span> from
-              <a href="https://github.com/CoreJBH/coradian/releases/tag/v1.1.10" rel="noopener">Releases</a> — v1.1.10,
-              versionCode 12, <span class="mono">8,010,512 bytes</span>.</li>
+            <li><b>Download</b> <span class="mono">coradian-v1.1.11.apk</span> from
+              <a href="https://github.com/CoreJBH/coradian/releases/tag/v1.1.11" rel="noopener">Releases</a> — v1.1.11,
+              versionCode 13, <span class="mono">8,010,512 bytes</span>.</li>
             <li><b>Allow “install unknown apps”</b> for the app you open it with, then install. Android 8.0 (API 26)
               or newer, <span class="mono">arm64-v8a</span> only — there is no x86_64 build, so it will not install on
               an Intel Chromebook or an x86 emulator.</li>
-            <li><b>Upgrading from v1.1.9</b> needs no uninstall — nor from v1.1.8, v1.1.7, v1.1.6, v1.1.5, v1.1.4, v1.1.3, v1.1.2, v1.1.1, v1.1.0 or v1.0.0: the APK is signed with the
+            <li><b>Upgrading from v1.1.10</b> needs no uninstall — nor from v1.1.9, v1.1.8, v1.1.7, v1.1.6, v1.1.5, v1.1.4, v1.1.3, v1.1.2, v1.1.1, v1.1.0 or v1.0.0: the APK is signed with the
               same release key, so it installs over the old one. The vault is untouched (same folder, same
               <span class="mono">.md</span> files, same links) and the 1.2 GB
               <span class="mono">Qwen3.5-2B-Q4_K_M</span> already on the phone is the model it runs, so there is
               nothing to download again. An order the drawer already saved is left as it was, the GPU settings section
               stays gone, and <span class="mono">Fast</span> arrives off.</li>
+            <li><b>The launch is the icon</b> — on a phone that is updated, the splash mark gains the left and top
+              edge of the back card it was missing, and its box becomes the launcher icon's 48 × 58, so the mark is
+              a little wider and full height in the same 132 dp. Nothing else in the app was redrawn: the same
+              <span class="mono">8,010,512 bytes</span>, the same two native libraries as v1.1.10, and in the dex the
+              only change is Kotlin — no engine was rebuilt.</li>
             <li><b>Fast is a trade you switch on</b> — the capsule sits at the start of the chat bar and does nothing
               until it is tapped. On, that turn is capped at 384 tokens instead of 1,024, the vault excerpt is one short
               page instead of three notes, <span class="mono">web_search</span> is left out even while
@@ -1045,7 +1117,7 @@ vault moves with it</span></pre>
               tapped on a device for this build — no arm64 phone was available — so what is certain is the code path and
               the tests, not a stopwatch; see Limits.</li>
             <li><b>A smaller install, the same answers</b> — v1.1.9 is 20 MB lighter than v1.1.8 because the Vulkan
-              backend is not in it, and v1.1.10 changes nothing there: the APK is <span class="mono">8,010,512
+              backend is not in it, and v1.1.11 changes nothing there: the APK is <span class="mono">8,010,512
               bytes</span> again, with no GPU driver reachable from a turn.</li>
             <li><b>The APK carries no model</b> — both engines are inside the 7.64 MB, but the weights are not. The
               model shop downloads one you choose (the default is about 1.2 GB), or you import a
@@ -1064,21 +1136,25 @@ vault moves with it</span></pre>
 
         <div class="verify">
           <div class="verify-head">
-            <h3>SHA-256 · coradian-v1.1.10.apk</h3>
+            <h3>SHA-256 · coradian-v1.1.11.apk</h3>
             <button class="copy" type="button" data-copy="apk-sha">copy</button>
           </div>
           <p class="mono" style="margin:0">Check this before you install. If the hash differs, the file is not the
             build that was published.</p>
           <div class="hash">
-            <code id="apk-sha">b68400c838b7fd15149e5114136b721609636fa87cb5b43e47774c16f1be8fbe</code>
+            <code id="apk-sha">0ee0f88ac21cfc36be7c327645f420493cc8ab6a5ba9c83bcfb7826d9892d40f</code>
           </div>
-          <pre class="cmd wrap"><span class="p">$</span> sha256sum coradian-v1.1.10.apk
-b68400c838b7fd15149e5114136b721609636fa87cb5b43e47774c16f1be8fbe</pre>
-          <pre class="cmd wrap"><span class="p">$</span> apksigner verify --print-certs coradian-v1.1.10.apk
+          <pre class="cmd wrap"><span class="p">$</span> sha256sum coradian-v1.1.11.apk
+0ee0f88ac21cfc36be7c327645f420493cc8ab6a5ba9c83bcfb7826d9892d40f</pre>
+          <pre class="cmd wrap"><span class="p">$</span> apksigner verify --print-certs coradian-v1.1.11.apk
 <span class="p">#</span> signer CN=Coradian, OU=Mobile, O=Coradian, L=Gumi, C=KR · v2 scheme · RSA 4096
 <span class="p">#</span> certificate SHA-256 1a5e1aec517513901bbee5683f7ae4bc500ca7e3567c95bf9eacdfa8a6d59e6e
-<span class="p">#</span> com.corejbh.coradian · versionCode 12 · label Coradian</pre>
-          <p class="mono" style="margin:16px 0 0">287 JVM unit tests pass on this tree — v1.1.9's 279 and eight more in
+<span class="p">#</span> com.corejbh.coradian · versionCode 13 · label Coradian</pre>
+          <p class="mono" style="margin:16px 0 0">296 JVM unit tests pass on this tree — v1.1.10's 287 and nine more in
+            <span class="mono">ui/AppMarkTest.kt</span>: the tight box of the three shapes, the back card's drawn left
+            edge of 30, the gap never enlarging the box, the 48 × 58 aspect, a tall canvas and a wide one each filling
+            one axis and centring the other, nothing drawn outside the canvas at 132 dp at any density, one axis
+            always filled exactly, and the proportions held at every canvas size. Behind them, v1.1.10's eight in
             <span class="mono">ai/FastModeTest.kt</span>: the 384-token cap against 1,024, six threads in Fast and four
             as the default ceiling (3 on a four-core phone either way, never fewer than 2), the lighter excerpt and
             tool-result budgets tried largest first, <span class="mono">webAllowed</span> in all four combinations, a
@@ -1113,7 +1189,8 @@ b68400c838b7fd15149e5114136b721609636fa87cb5b43e47774c16f1be8fbe</pre>
           every day.</p>
       </div>
       <div class="limits">
-        <div class="limit"><h3>The pictures are drawings</h3><p>Every image on this page is measured from the Compose sources and drawn from them — the layout is unchanged since v1.1.2 apart from the <span class="mono">Fast</span> capsule, which v1.1.10 added and no picture here shows, because every one of them was drawn before it — with no phone held up to a camera for this release. The two that move were rendered frame by frame rather than recorded: 150 frames for the launch and 222 for the drawer and the conversation, at 25 a second. Layout, colour and the tesseract's geometry come from the code; how warm the phone gets and how long the first token takes are not measured numbers on this page, because nothing here timed them. The <span class="mono">12.4s</span> line is a placeholder, in the GIF and in the still.</p></div>
+        <div class="limit"><h3>The pictures are drawings</h3><p>Every image on this page is measured from the Compose sources and drawn from them — the layout is unchanged since v1.1.2 apart from the <span class="mono">Fast</span> capsule, which v1.1.10 added and no picture here shows, because every one of them was drawn before it — with no phone held up to a camera for this release. The two that move were rendered frame by frame rather than recorded: 150 frames for the launch and 222 for the drawer and the conversation, at 25 a second. The before-and-after figure is the one picture here made for v1.1.11, and it is a render of <span class="mono">drawAppMark()</span>'s numbers on both sides, not a photograph of either splash; the launch GIF's mark was drawn from the launcher vector in a 50.2 × 60.2 box, so it matches neither build exactly. Layout, colour and the tesseract's geometry come from the code; how warm the phone gets and how long the first token takes are not measured numbers on this page, because nothing here timed them. The <span class="mono">12.4s</span> line is a placeholder, in the GIF and in the still.</p></div>
+        <div class="limit"><h3>The splash was not seen on a phone</h3><p>No arm64 phone or emulator was available to v1.1.11 either, so the launch was not looked at on a device: the fix is certain in the code and held by nine unit tests, and the before-and-after figure is drawn from the same numbers the Kotlin uses at 412 × 915 dp and 2x, but nobody watched the system splash hand over to this screen on hardware. What the change does to what you see is arithmetic — 195 → 218 px wide at 2x, 128.8 → 132 dp of drawing — not a measurement of a frame on glass.</p></div>
         <div class="limit"><h3>The engine and the switch were not re-run on a device</h3><p>No arm64 device was available to this build: that the phone asks and answers without a GPU is the path it already ran whenever the switch was off in v1.1.8, and the shipped library contains no GPU backend — no <span class="mono">ggml_backend_vk</span>, no <span class="mono">GGML_VK_DISABLE_*</span>, no <span class="mono">nativeGpuDevice</span> string — but the removal itself was not re-observed on hardware here. v1.1.10's toggle was not tapped on a phone either: the wiring is the path a question already took plus one native call that is a no-op while the engine is busy, and the thread change was not felt on hardware. What is certain is what the build contains and what the tests hold, not a stopwatch. Taking Vulkan out does not speed the CPU path up, and Fast is a trade rather than an upgrade — the saving is structural (384 instead of 1,024 tokens, a shorter prompt, no web wait, more threads) and no speed number is claimed.</p></div>
         <div class="limit"><h3>The gesture is tested, not felt</h3><p>The gesture was tested on the JVM, not on a phone: the composition, the gesture arithmetic and the menu's anchor are fixed in code, and the touch slop, the fifth of a width, the flick and the abandoned vertical drag are unit tests. “The drawer follows a thumb” and “the menu opens under the button” were not reported by the v1.1.7 device test either — that run was about the GPU. The system back gesture still owns the left edge of the screen; the drawer no longer depends on touching it.</p></div>
         <div class="limit"><h3>arm64-v8a only</h3><p>There is no x86_64 build, so the app does not install on an x86 emulator or an Intel Chromebook. The native engines are the reason.</p></div>
@@ -1142,12 +1219,12 @@ b68400c838b7fd15149e5114136b721609636fa87cb5b43e47774c16f1be8fbe</pre>
       <nav class="foot-links" aria-label="Footer">
         <a href="../">CoreJBH</a>
         <a href="https://github.com/CoreJBH/coradian" rel="noopener">Source</a>
-        <a href="https://github.com/CoreJBH/coradian/releases/tag/v1.1.10" rel="noopener">Releases</a>
+        <a href="https://github.com/CoreJBH/coradian/releases/tag/v1.1.11" rel="noopener">Releases</a>
         <a href="https://github.com/CoreJBH/coradian/issues" rel="noopener">Issues</a>
       </nav>
     </div>
     <div class="foot-note">
-      <span>Coradian v1.1.10 · com.corejbh.coradian · Android 8.0+</span>
+      <span>Coradian v1.1.11 · com.corejbh.coradian · Android 8.0+</span>
       <span>this page loads nothing from another host · no cookies · no analytics</span>
     </div>
   </div>

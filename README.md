@@ -53,7 +53,7 @@ preview inside a card.
 | Project | Version shown | Release link |
 | --- | --- | --- |
 | PocketCore | v1.4.1-vc32 | <https://github.com/CoreJBH/pocketcore/releases/latest> |
-| Coradian | v1.1.10 | <https://github.com/CoreJBH/coradian/releases/tag/v1.1.10> |
+| Coradian | v1.1.11 | <https://github.com/CoreJBH/coradian/releases/tag/v1.1.11> |
 | Hashes | v1.0.2 | <https://github.com/CoreJBH/hashes/releases/latest> |
 | ShadowCore | v1.0.1 | <https://github.com/CoreJBH/shadowcore/releases/tag/v1.0.1> |
 | ZeroWallet | v1.2.3 | <https://github.com/CoreJBH/zerowallet/releases/latest> |
@@ -171,12 +171,24 @@ The repository is the site: commit to `main` and GitHub Pages publishes it
 - Hashes `v1.0.2` (versionCode 3), `hashes-v1.0.2-arm64-release.apk`, 2,677,695 bytes,
   SHA-256 `d2be72591bae597e193253f1d88631ead67f23b614fcd109daa159a73dc5b97d`, copied from the release's
   `SHA256SUMS.txt`; the demo GIF (`assets/img/hashes-demo.gif`) shows an example payout address, never a real one
-- Coradian `v1.1.10` (versionCode 12, versionName `1.1.10`), `coradian-v1.1.10.apk`, 8,010,512 bytes,
-  SHA-256 `b68400c838b7fd15149e5114136b721609636fa87cb5b43e47774c16f1be8fbe`,
+- Coradian `v1.1.11` (versionCode 13, versionName `1.1.11`), `coradian-v1.1.11.apk`, 8,010,512 bytes,
+  SHA-256 `0ee0f88ac21cfc36be7c327645f420493cc8ab6a5ba9c83bcfb7826d9892d40f`,
   signer certificate SHA-256 `1a5e1aec517513901bbee5683f7ae4bc500ca7e3567c95bf9eacdfa8a6d59e6e`
-  (`CN=Coradian, O=Coradian, C=KR`, RSA 4096, APK Signature Scheme v2, the same key as v1.0.0 and v1.1.0–v1.1.9), `com.corejbh.coradian`,
+  (`CN=Coradian, O=Coradian, C=KR`, RSA 4096, APK Signature Scheme v2, the same key as v1.0.0 and v1.1.0–v1.1.10), `com.corejbh.coradian`,
   Android 8.0+ (API 26), built against API 36, `arm64-v8a` only (llama.cpp 1.1.1 CPU only and whisper.cpp vendored under
-  `app/src/main/cpp`); **287 unit tests, 0 lint errors (25 warnings)**. v1.1.10 is the chat bar's `Fast` switch:
+  `app/src/main/cpp`); **296 unit tests, 0 lint errors (25 warnings)**. v1.1.11 is the splash mark: `drawAppMark()` read
+  the vector's `M36,25` as the back card's left edge when it is the start of the top-left corner arc, so the card was drawn
+  34 wide instead of 40 and the six-unit strip behind the front card — the layered look itself — was gone; the mark was also
+  centred on the gap's `44.4 × 60.2` rectangle instead of on what the shapes paint. The shapes and the box are named
+  constants on `AppMark` now (back `30–70 × 25–75 r6`, gap `35.8–80.2 × 30.8–85.2 r7`, front `38–78 × 33–83 r6`, box
+  `30–78 × 25–83` = `48 × 58`, `ASPECT 48/58`, the launcher icon's own ratio), `AppMark.frame(width, height)` is the
+  placement as a pure function, and nine `ui/AppMarkTest.kt` tests hold the box, the aspect and the centring; at the
+  splash's 132 dp the box is 109.2 dp wide (218 px at 2x, 195 before) and the full 132 dp tall (128.8 before). Nothing
+  native changed — the APK is the same 8,010,512 bytes as v1.1.10 with the identical `libcoradian_llama.so` and
+  `libcoradian_whisper.so`, and the dex and the manifest's version fields are the only entries that differ — and the
+  splash fix was **not looked at on an arm64 phone
+  either** (no device or emulator was available), so it is held by the code and the nine tests and drawn from those
+  numbers; `/coradian/` says so under Limits. v1.1.10 stands under it: the chat bar's `Fast` switch:
   `fast_mode` in `coradian.settings`, default `false`, remembered across restarts; a 26 dp capsule (48 dp touch box)
   beside the sidebar mark, composed only while `AI ON`, with the `Glyph.BOLT` glyph at 11 dp; on, `FAST_MAX_NEW_TOKENS = 384`
   (from 1024), one `FAST MODE: answer in one or two short sentences…` prompt line, vault excerpt budgets `1200 / 600 / 0`
@@ -201,7 +213,9 @@ The repository is the site: commit to `main` and GitHub Pages publishes it
   899,808 bytes, which is why v1.1.9 is 7.64 MB against v1.1.8's 27.01 MB: the Vulkan backend and its build-time compiled
   shaders no longer travel in the engine library. v1.1.10 rebuilds it with the `nativeSetThreads` symbol (SHA-256
   `b86f8761ec3ace8db19149c71275ed9ebe2d5f5b7f69533831e8988d915ec6bc`) and still ships the same whisper library, and the
-  APK is 8,010,512 bytes again. The page's facts block, its native-library note and the install section all carry these sizes
+  APK is 8,010,512 bytes again. v1.1.11 leaves both libraries and the APK byte count identical to v1.1.10 — its release
+  APK carries the same `libcoradian_llama.so` hash, and the dex and the manifest's version fields are the only entries that
+  differ. The page's facts block, its native-library note and the install section all carry these sizes
 - the `/coradian/` pictures are **layout renders, not device captures**: the hero is an animated render
   (`coradian-v1.1.9-welcome.gif`, 412×915, 25 fps, 6.0 s) of the launch and the home screen, the drawer section's
   picture is one of the drawer opening and a question being answered (`coradian-v1.1.9-flow.gif`, 412×915, 25 fps,
@@ -211,10 +225,15 @@ The repository is the site: commit to `main` and GitHub Pages publishes it
   the welcome line typed at 28ms a character, the top bar's `↻` present only once a conversation exists, the input
   pill without the Web switch, the drawer's grip handles and its five footer glyphs, the 26dp `Thinking` /
   22dp `Answering` marks in the conversation — and the page says so under the images. All three predate v1.1.10's
-  `Fast` capsule in the chat bar and do not show it, which `/coradian/` says as well. Nothing on the page shows a
-  graph: v1.1.1 removed the graph screen
+  `Fast` capsule in the chat bar and do not show it, which `/coradian/` says as well. v1.1.11 adds one picture,
+  `assets/img/coradian-v1.1.11-splash.png` (1038 × 716): the splash mark before and after, rendered from
+  `drawAppMark()`'s numbers on both sides at 412 × 915 dp / 2x — a render, not a capture — while the launch GIF's mark,
+  drawn from the launcher vector in a 50.2 × 60.2 box, matches neither build exactly, which the page says too. Nothing
+  on the page shows a graph: v1.1.1 removed the graph screen
 - `coradian/index.html` renders are generated by `coradian_preview_v11/render_v112.py` (the still) and
-  `coradian_preview_v11/og_v1110.py` (the 1200×630 card), both writing straight into `assets/img/`; the two GIFs are
+  `coradian_preview_v11/og_v1111.py` (the 1200×630 card, with the mark drawn from `AppMark`'s own numbers), both writing
+  straight into `assets/img/`; the v1.1.11 before/after figure is `coradian_v1111_preview/render_site_mark.py`, which
+  imports `render_mark.py` for the two splash renders; the two GIFs are
   rendered from the same measurements by `handoffs/🎬-coradian-상세-페이지-gif-제작-반영/render_v119.py` with
   `make_welcome.py` and `make_flow.py`, then encoded with ffmpeg at 412×915
 - ShadowCore `v1.0.1` (versionCode 2, versionName `1.0.1`), `shadowcore-v1.0.1-arm64-release.apk`,
