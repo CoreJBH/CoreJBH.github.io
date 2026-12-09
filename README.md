@@ -57,7 +57,7 @@ preview inside a card.
 | Hashes | v1.0.2 | <https://github.com/CoreJBH/hashes/releases/latest> |
 | ShadowCore | v1.0.1 | <https://github.com/CoreJBH/shadowcore/releases/tag/v1.0.1> |
 | ZeroWallet | v1.2.3 | <https://github.com/CoreJBH/zerowallet/releases/latest> |
-| TransAct | v0.7.1 | <https://github.com/CoreJBH/transact/releases/tag/v0.7.1> |
+| TransAct | v0.7.3 | <https://github.com/CoreJBH/transact/releases/tag/v0.7.3> |
 | NodePulse | v1.2.2 | <https://github.com/CoreJBH/nodepulse/releases/tag/v1.2.2> |
 
 PocketCore's card downloads the APK straight from
@@ -65,8 +65,9 @@ PocketCore's card downloads the APK straight from
 the same shape, `releases/latest/download/hashes-v1.0.2-arm64-release.apk`. ShadowCore's
 two links point at the tag instead, `releases/download/v1.0.1/shadowcore-v1.0.1-arm64-release.apk`,
 because the page publishes the SHA-256 of that exact file. TransAct's card points at the
-versioned asset too, `releases/download/v0.7.1/transact-v0.7.1-release.apk`, because v0.7.0
-renamed the asset - `releases/latest/download/cleanswap.apk` no longer resolves.
+versioned asset too, `releases/download/v0.7.3/transact-v0.7.3-vc26.apk`, because v0.7.0
+renamed the asset - `releases/latest/download/cleanswap.apk` no longer resolves - and since
+v0.7.2 the asset name carries its versionCode.
 
 ShadowCore's screenshots are **design mockups**, not device captures, and the
 page says so under each one; the demo GIF was cropped above the old four-tab bar
@@ -206,9 +207,12 @@ The repository is the site: commit to `main` and GitHub Pages publishes it
   (`CN=CoreJBH, OU=ShadowCore, RSA 4096`, the same key as v1.0.0), `arm64-v8a`, Android 8.0+ (API 26);
   the page, the homepage tile and the egg teaser (both in `assets/js/site.js`) must carry the same
   asset name and hash
-- TransAct `v0.7.1` (versionCode 24), `transact-v0.7.1-release.apk`, 223,251 bytes,
-  SHA-256 `7b86ec1617859e90cdc4d7bc35588553a60dd6135799fe60d7de75c73649f925`,
+- TransAct `v0.7.3` (versionCode 26), `transact-v0.7.3-vc26.apk`, 230,175 bytes,
+  SHA-256 `7bf75d419d3c30a7d426c94c0850ec0baa47ac176d692193ee337f0ffbe8bbf8`,
   signer certificate SHA-256 `888a76ed67b3def1ffdf815e5274848bc2f9de9cdf1a8c94b8d8fb29e68d1bc2`
-  (`CN=CleanSwap, O=CoreJBH, C=KR`, the same release key as v0.6.13 and v0.7.0, so it updates
-  an installed 0.7.0), Android 7.0+ (API 24); `/transact/` publishes that hash and the homepage
-  card must carry the same asset name
+  (`CN=CleanSwap, O=CoreJBH, C=KR`, the same release key as every 0.7.x build, so it updates
+  an installed 0.7.2), Android 7.0+ (API 24); `/transact/` publishes that hash and the homepage
+  card must carry the same asset name. v0.7.3 is the Phase 1 mainnet guardrail: Sepolia is still
+  the default chain, Arbitrum One is reached only through a risk sheet whose button stays dark
+  until it is ticked, a slim `MAINNET — UNAUDITED CONTRACT · REAL FUNDS AT RISK` strip stands on
+  every screen while One is selected, and the network switch is held while a wallet swap runs

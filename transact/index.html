@@ -51,7 +51,7 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <div class="badge-row">
-          <span class="badge live">v0.7.2 released</span>
+          <span class="badge live">v0.7.3 released</span>
           <span class="badge">no bridge &middot; no oracle</span>
           <span class="badge">Arbitrum Sepolia · One</span>
           <span class="badge">single-file HTML</span>
@@ -68,9 +68,9 @@
           Nothing between them is trusted — no custodian, no oracle, no bridge. Three steps: the invoice, the USDT
           address, <span class="mono">Approve</span> — and the page believes the contract, never the phone.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/CoreJBH/transact/releases/download/v0.7.2/transact-v0.7.2-vc25.apk" rel="noopener">
+          <a class="btn btn-primary" href="https://github.com/CoreJBH/transact/releases/download/v0.7.3/transact-v0.7.3-vc26.apk" rel="noopener">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
-            Download APK · v0.7.2
+            Download APK · v0.7.3
           </a>
           <a class="btn btn-ghost" href="#install">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8 13 3.6v4.1c0 3-2 5.4-5 6.5-3-1.1-5-3.5-5-6.5V3.6L8 1.8Z"/><path d="m5.9 7.9 1.5 1.5 2.9-3"/></svg>
@@ -235,6 +235,18 @@
         </article>
 
         <article class="spec reveal">
+          <p class="sym">Chain · Arbitrum One</p>
+          <h3>The step onto real funds is asked for</h3>
+          <p>The page still opens on Sepolia. Choosing One opens a sheet naming the three things being chosen — an
+            unaudited escrow, real funds that can be lost, nothing published on that chain yet — and its button stays
+            dark until the consent line is ticked; Cancel, Escape or a tap on the dimmed page leaves Sepolia selected
+            and stored. While One is selected a slim strip on every screen says
+            <span class="mono">MAINNET — UNAUDITED CONTRACT · REAL FUNDS AT RISK</span>, and a running wallet swap dims
+            the network buttons, because the escrow holding its USDT lives on the chain it was started on.</p>
+          <span class="where">ui.js · a stray tap never reaches real money</span>
+        </article>
+
+        <article class="spec reveal">
           <p class="sym">Terms · cleanswap: code</p>
           <h3>Terms, not a web address</h3>
           <p>A code is base64url JSON under the QR budget: both amounts, the window, the hashlock, the address, and in
@@ -310,9 +322,9 @@
       <div class="two-col">
         <div>
           <ul class="checks steps">
-            <li><b>Download</b> <span class="mono">transact-v0.7.2-vc25.apk</span> from
-              <a href="https://github.com/CoreJBH/transact/releases/tag/v0.7.2" rel="noopener">Releases</a> — v0.7.2,
-              versionCode 25, <span class="mono">227,487 bytes</span>.</li>
+            <li><b>Download</b> <span class="mono">transact-v0.7.3-vc26.apk</span> from
+              <a href="https://github.com/CoreJBH/transact/releases/tag/v0.7.3" rel="noopener">Releases</a> — v0.7.3,
+              versionCode 26, <span class="mono">230,175 bytes</span>.</li>
             <li><b>Allow “install unknown apps”</b> for the app you open it with, then install. Android 7.0 (API 24)
               or newer. The page is a single HTML file inside the APK; the app needs no Play Services.</li>
             <li><b>Practice first.</b> The mode switch at the top is set to Practice: the chain line says
@@ -322,8 +334,8 @@
               Remix → <span class="mono">Save</span>) or the address your partner gives you in a
               <span class="mono">cleanswap:</span> code.</li>
           </ul>
-          <p class="mono" style="margin-top:22px">v0.7.2 is <span class="mono">com.corejbh.cleanswap</span> — the same
-            package as 0.7.1, so it installs over it as an update of the same app: one launcher entry, the data
+          <p class="mono" style="margin-top:22px">v0.7.3 is <span class="mono">com.corejbh.cleanswap</span> — the same
+            package as 0.7.2, so it installs over it as an update of the same app: one launcher entry, the data
             kept, and a swap that was running when the update arrived is put back on its screen.</p>
           <p class="mono">The app opens on its own launch screen — the arrows on their tile under a mint glow, the
             name, and the line that says what it does — drawn over the page, which keeps loading underneath it.</p>
@@ -333,24 +345,24 @@
 
         <div class="verify">
           <div class="verify-head">
-            <h3>SHA-256 · transact-v0.7.2-vc25.apk</h3>
+            <h3>SHA-256 · transact-v0.7.3-vc26.apk</h3>
             <button class="copy" type="button" data-copy="apk-sha">copy</button>
           </div>
           <p class="mono" style="margin:0">Check this before you install. If the hash differs, the file is not the
             build that was published.</p>
           <div class="hash">
-            <code id="apk-sha">45b5a65978bd1a64549d2029f372395161dca443dd0deca19f90f614872d6e42</code>
+            <code id="apk-sha">7bf75d419d3c30a7d426c94c0850ec0baa47ac176d692193ee337f0ffbe8bbf8</code>
           </div>
-          <pre class="cmd wrap"><span class="p">$</span> sha256sum transact-v0.7.2-vc25.apk
-45b5a65978bd1a64549d2029f372395161dca443dd0deca19f90f614872d6e42</pre>
-          <pre class="cmd wrap"><span class="p">$</span> apksigner verify --print-certs transact-v0.7.2-vc25.apk
+          <pre class="cmd wrap"><span class="p">$</span> sha256sum transact-v0.7.3-vc26.apk
+7bf75d419d3c30a7d426c94c0850ec0baa47ac176d692193ee337f0ffbe8bbf8</pre>
+          <pre class="cmd wrap"><span class="p">$</span> apksigner verify --print-certs transact-v0.7.3-vc26.apk
 <span class="p">#</span> signer CN=CleanSwap, O=CoreJBH, C=KR · v2 scheme
 <span class="p">#</span> certificate SHA-256 888a76ed67b3def1ffdf815e5274848bc2f9de9cdf1a8c94b8d8fb29e68d1bc2
-<span class="p">#</span> com.corejbh.cleanswap · versionCode 25 · label TransAct</pre>
-          <p class="mono" style="margin:16px 0 0">618 end-to-end assertions in a headless browser, 58 contract tests,
-            64 QR matrices, 79 minted invoices and the Android shell's checks pass on this tree before the APK is
+<span class="p">#</span> com.corejbh.cleanswap · versionCode 26 · label TransAct</pre>
+          <p class="mono" style="margin:16px 0 0">638 end-to-end assertions in a headless browser, 58 contract checks,
+            64 QR matrices, 79 minted invoices and the Android shell's 46 checks pass on this tree before the APK is
             built. Every build is signed with the same release key, which is what lets this APK update an
-            installed 0.7.1.</p>
+            installed 0.7.2.</p>
         </div>
       </div>
     </div>
@@ -389,12 +401,12 @@
       <nav class="foot-links" aria-label="Footer">
         <a href="../">CoreJBH</a>
         <a href="https://github.com/CoreJBH/transact" rel="noopener">Source</a>
-        <a href="https://github.com/CoreJBH/transact/releases/tag/v0.7.2" rel="noopener">Releases</a>
+        <a href="https://github.com/CoreJBH/transact/releases/tag/v0.7.3" rel="noopener">Releases</a>
         <a href="https://github.com/CoreJBH/transact/issues" rel="noopener">Issues</a>
       </nav>
     </div>
     <div class="foot-note">
-      <span>TransAct v0.7.2 · Arbitrum Sepolia / One · com.corejbh.cleanswap</span>
+      <span>TransAct v0.7.3 · Arbitrum Sepolia / One · com.corejbh.cleanswap</span>
       <span>this page loads nothing from another host · no cookies · no analytics</span>
     </div>
   </div>
