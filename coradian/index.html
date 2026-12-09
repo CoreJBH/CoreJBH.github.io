@@ -450,13 +450,13 @@ vault moves with it</span></pre>
             v1.1.1 (llama.cpp <span class="mono">1.1.1</span>). The header — the magic and the architecture — is parsed
             out of a 256 KiB window before a gigabyte is
             mapped, a download is checked before it is renamed into place (no HTML, no short body, the first four bytes
-            <span class="mono">GGUF</span>), and the JNI ABI marker is at 3 so a stale <span class="mono">.so</span> is
+            <span class="mono">GGUF</span>), and the JNI ABI marker is checked so a stale <span class="mono">.so</span> is
             caught instead of crashing at the first question. Since v1.1.2 the native engines also rebuild whenever
             their sources change: <span class="mono">ExternalProject_Add</span> for both JNI wrappers runs with
             <span class="mono">BUILD_ALWAYS ON</span>, so a stamp file can no longer hand the build the previous
-            <span class="mono">libcoradian_*.so</span>. Since v1.1.4 the JNI ABI marker is at 4, so a stale
-            <span class="mono">.so</span> beside a newer app is caught rather than asked for a layer count it does not
-            take.</p>
+            <span class="mono">libcoradian_*.so</span>. With v1.1.4 the marker is at 4 —
+            <span class="mono">nativeLoad</span> takes the layer count — so a stale <span class="mono">.so</span>
+            beside a newer app is caught rather than asked for a number it does not take.</p>
           <span class="where">app/src/main/cpp/llama · ai/LlamaBridge.kt · ai/ModelStore.kt</span>
         </article>
 
