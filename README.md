@@ -53,7 +53,7 @@ preview inside a card.
 | Project | Version shown | Release link |
 | --- | --- | --- |
 | PocketCore | v1.4.1-vc32 | <https://github.com/CoreJBH/pocketcore/releases/latest> |
-| Coradian | v1.1.9 | <https://github.com/CoreJBH/coradian/releases/tag/v1.1.9> |
+| Coradian | v1.1.10 | <https://github.com/CoreJBH/coradian/releases/tag/v1.1.10> |
 | Hashes | v1.0.2 | <https://github.com/CoreJBH/hashes/releases/latest> |
 | ShadowCore | v1.0.1 | <https://github.com/CoreJBH/shadowcore/releases/tag/v1.0.1> |
 | ZeroWallet | v1.2.3 | <https://github.com/CoreJBH/zerowallet/releases/latest> |
@@ -171,30 +171,37 @@ The repository is the site: commit to `main` and GitHub Pages publishes it
 - Hashes `v1.0.2` (versionCode 3), `hashes-v1.0.2-arm64-release.apk`, 2,677,695 bytes,
   SHA-256 `d2be72591bae597e193253f1d88631ead67f23b614fcd109daa159a73dc5b97d`, copied from the release's
   `SHA256SUMS.txt`; the demo GIF (`assets/img/hashes-demo.gif`) shows an example payout address, never a real one
-- Coradian `v1.1.9` (versionCode 11, versionName `1.1.9`), `coradian-v1.1.9.apk`, 8,010,512 bytes,
-  SHA-256 `916677f96dd4c8c469494bf54c0c5ca53fc98a34c1fea66106c8ef9032e53bc8`,
+- Coradian `v1.1.10` (versionCode 12, versionName `1.1.10`), `coradian-v1.1.10.apk`, 8,010,512 bytes,
+  SHA-256 `b68400c838b7fd15149e5114136b721609636fa87cb5b43e47774c16f1be8fbe`,
   signer certificate SHA-256 `1a5e1aec517513901bbee5683f7ae4bc500ca7e3567c95bf9eacdfa8a6d59e6e`
-  (`CN=Coradian, O=Coradian, C=KR`, RSA 4096, APK Signature Scheme v2, the same key as v1.0.0 and v1.1.0–v1.1.8), `com.corejbh.coradian`,
+  (`CN=Coradian, O=Coradian, C=KR`, RSA 4096, APK Signature Scheme v2, the same key as v1.0.0 and v1.1.0–v1.1.9), `com.corejbh.coradian`,
   Android 8.0+ (API 26), built against API 36, `arm64-v8a` only (llama.cpp 1.1.1 CPU only and whisper.cpp vendored under
-  `app/src/main/cpp`); 279 unit tests, 0 lint errors (24 warnings); v1.1.9 removes the Vulkan backend after it lost its
+  `app/src/main/cpp`); **287 unit tests, 0 lint errors (25 warnings)**. v1.1.10 is the chat bar's `Fast` switch:
+  `fast_mode` in `coradian.settings`, default `false`, remembered across restarts; a 26 dp capsule (48 dp touch box)
+  beside the sidebar mark, composed only while `AI ON`, with the `Glyph.BOLT` glyph at 11 dp; on, `FAST_MAX_NEW_TOKENS = 384`
+  (from 1024), one `FAST MODE: answer in one or two short sentences…` prompt line, vault excerpt budgets `1200 / 600 / 0`
+  (from `3000 / 1600 / 800 / 0`), tool-result reserve 280 (from 400), `webAllowed = webEnabled && !fast` so `web_search`
+  refuses for that turn while the Settings `Web` switch is untouched, and `FAST_CPU_THREADS_MAX = 6` against the default
+  `CPU_THREADS_MAX = 4`, pushed into the loaded context with `nativeSetThreads` → `llama_set_n_threads` (a no-op while a
+  generation owns the context); the JNI ABI marker is **6** (v1.1.9: 5). The release notes say the toggle was **not tapped
+  on an arm64 device** and that no speed number is claimed — Fast is a trade (six threads is the heat v1.1.9 warned
+  about), so `/coradian/` says both. v1.1.9's change stands under it: the Vulkan backend was removed after it lost its
   measurement on a Galaxy device — slower than the CPU, a stuttering UI, a warm phone, and broken tokens on a driver path
   that went wrong. `CORADIAN_VULKAN` is deleted from `llama-jni/CMakeLists.txt` and `GGML_VULKAN` is forced `OFF` (a v1.1.8
   build directory still carries `GGML_VULKAN:BOOL=ON` in its CMake cache, which a default would let win), `third_party/`
   (18 MB of Vulkan and SPIR-V headers) is removed, so the build no longer needs `glslc` or a host C++ compiler for ggml's
   shaders; `nativeGpuDevice()` and `ensure_vulkan_safe_math()` are gone, `nativeLoad()` no longer takes a layer count and
-  pins `mparams.n_gpu_layers = 0` with an explicit CPU-only device list, the settings screen, its toggle, the `gpuEnabled`
-  preference and the six GPU strings are removed in all three languages, the JNI ABI marker is 5, and
-  `CPU_THREADS_MAX = 4` stays. The `try`/`catch` around load, generate and free, `BusyGuard`, `SamplerGuard` and the
-  `DECODE_FAILED` / `CONTEXT_FULL` markers stay too: a C++ exception crossing JNI still calls `std::terminate()`. That the
-  CPU-only engine answers on that phone was **not re-observed** — no arm64 device was available to the build — and `/coradian/`
-  says exactly that. The compiled manifest declares one permission,
+  pins `mparams.n_gpu_layers = 0` with an explicit CPU-only device list, and the settings screen, its toggle, the `gpuEnabled`
+  preference and the six GPU strings are removed in all three languages. The `try`/`catch` around load, generate and free,
+  `BusyGuard`, `SamplerGuard`, `ThinkingMode`/`ThinkFilter`, the three-round tool loop and the
+  `DECODE_FAILED` / `CONTEXT_FULL` markers stay: a C++ exception crossing JNI still calls `std::terminate()`. The compiled manifest declares one permission,
   `android.permission.INTERNET`, used for a Hugging Face GGUF download and the DuckDuckGo lookup while `Web` is on,
   and `/coradian/` and the home page card must carry this asset name and version
-- the APK's `libcoradian_llama.so` is 4,307,152 bytes (v1.1.8: 24,624,264) and `libcoradian_whisper.so` 899,808 bytes, which is why
-  v1.1.9 is 7.64 MB against v1.1.8's 27.01 MB: the Vulkan backend and its build-time compiled shaders no longer travel in
-  the engine library. v1.1.9 rebuilds it — the file contains no `ggml_backend_vk`, no `GGML_VK_DISABLE_*` and no
-  `nativeGpuDevice` string — and ships the same whisper library. The page's facts block, its native-library note
-  and the install section all carry these sizes
+- the APK's `libcoradian_llama.so` is 4,308,096 bytes (v1.1.9: 4,307,152; v1.1.8: 24,624,264) and `libcoradian_whisper.so`
+  899,808 bytes, which is why v1.1.9 is 7.64 MB against v1.1.8's 27.01 MB: the Vulkan backend and its build-time compiled
+  shaders no longer travel in the engine library. v1.1.10 rebuilds it with the `nativeSetThreads` symbol (SHA-256
+  `b86f8761ec3ace8db19149c71275ed9ebe2d5f5b7f69533831e8988d915ec6bc`) and still ships the same whisper library, and the
+  APK is 8,010,512 bytes again. The page's facts block, its native-library note and the install section all carry these sizes
 - the `/coradian/` pictures are **layout renders, not device captures**: the hero is an animated render
   (`coradian-v1.1.9-welcome.gif`, 412×915, 25 fps, 6.0 s) of the launch and the home screen, the drawer section's
   picture is one of the drawer opening and a question being answered (`coradian-v1.1.9-flow.gif`, 412×915, 25 fps,
@@ -203,10 +210,11 @@ The repository is the site: commit to `main` and GitHub Pages publishes it
   sources — unchanged through v1.1.9 — the 108dp, 1.05dp welcome tesseract turning at the 0.26 rad/s idle drift,
   the welcome line typed at 28ms a character, the top bar's `↻` present only once a conversation exists, the input
   pill without the Web switch, the drawer's grip handles and its five footer glyphs, the 26dp `Thinking` /
-  22dp `Answering` marks in the conversation — and the page says so under the images. Nothing on the page shows a
+  22dp `Answering` marks in the conversation — and the page says so under the images. All three predate v1.1.10's
+  `Fast` capsule in the chat bar and do not show it, which `/coradian/` says as well. Nothing on the page shows a
   graph: v1.1.1 removed the graph screen
 - `coradian/index.html` renders are generated by `coradian_preview_v11/render_v112.py` (the still) and
-  `coradian_preview_v11/og_v119.py` (the 1200×630 card), both writing straight into `assets/img/`; the two GIFs are
+  `coradian_preview_v11/og_v1110.py` (the 1200×630 card), both writing straight into `assets/img/`; the two GIFs are
   rendered from the same measurements by `handoffs/🎬-coradian-상세-페이지-gif-제작-반영/render_v119.py` with
   `make_welcome.py` and `make_flow.py`, then encoded with ffmpeg at 412×915
 - ShadowCore `v1.0.1` (versionCode 2, versionName `1.0.1`), `shadowcore-v1.0.1-arm64-release.apk`,

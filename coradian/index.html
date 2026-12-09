@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coradian — a Markdown vault with an on-device agent</title>
-<meta name="description" content="Coradian keeps every note as a plain .md file under filesDir/vault/, with [[WikiLinks]], #tags and backlinks. v1.1.9 removes the GPU: Vulkan was measured on a phone and lost — slower than the CPU, warm, and a source of broken tokens — so the engine is CPU only on four threads, and the APK went from 28,326,672 to 8,010,512 bytes. The vault is searched and the matching notes are put in front of the model, whisper.cpp transcribes voice memos and .docx/.hwpx/.pdf text is read locally. One permission — INTERNET — for a model you chose and an optional DuckDuckGo lookup; note text never leaves the phone.">
+<meta name="description" content="Coradian keeps every note as a plain .md file under filesDir/vault/, with [[WikiLinks]], #tags and backlinks. v1.1.10 puts a Fast switch in the chat bar: on, one turn is capped at 384 tokens with a one-or-two-sentence instruction, the vault excerpt shrinks to a short page, the DuckDuckGo lookup is left out and the engine may take six threads; off, the app answers as v1.1.9 did, on four. The vault is searched and the matching notes are put in front of the model, whisper.cpp transcribes voice memos and .docx/.hwpx/.pdf text is read locally. One permission — INTERNET — for a model you chose and an optional DuckDuckGo lookup; note text never leaves the phone.">
 <meta name="author" content="CoreJBH">
 <meta name="theme-color" content="#05080F">
 <meta name="color-scheme" content="dark">
@@ -15,9 +15,9 @@
 <meta name="apple-mobile-web-app-title" content="CoreJBH">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Coradian — a Markdown vault with an on-device agent">
-<meta property="og:description" content="Notes are .md files in filesDir/vault/, and a llama.cpp model reads and writes them — in v1.1.9 the Vulkan backend is gone, because on a phone it measured slower than the CPU and turned answers into broken tokens: the engine runs on four CPU threads, and the APK shrank from 28,326,672 to 8,010,512 bytes; the vault is searched so the matching notes sit in front of the model before it answers. One permission: INTERNET, for a model you chose and an optional web search.">
+<meta property="og:description" content="Notes are .md files in filesDir/vault/, and a llama.cpp model reads and writes them — v1.1.10 puts a Fast switch in the chat bar: on, a turn is capped at 384 tokens, the vault excerpt shrinks, the web lookup is left out and the engine may take six threads; off, four threads and a full answer, as v1.1.9 shipped. The vault is searched so the matching notes sit in front of the model before it answers. One permission: INTERNET, for a model you chose and an optional web search.">
 <meta property="og:url" content="https://corejbh.github.io/coradian/">
-<meta property="og:image" content="https://corejbh.github.io/assets/img/og-coradian.png?v=2026-12-09k">
+<meta property="og:image" content="https://corejbh.github.io/assets/img/og-coradian.png?v=2026-12-10a">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://corejbh.github.io/coradian/">
 <link rel="icon" href="../assets/img/icon-coradian-32.png?v=2026-12-08a" sizes="32x32" type="image/png">
@@ -54,10 +54,10 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <div class="badge-row">
-          <span class="badge live">v1.1.9 released</span>
+          <span class="badge live">v1.1.10 released</span>
           <span class="badge">on-device agent</span>
-          <span class="badge">CPU only &middot; four threads &middot; no Vulkan</span>
-          <span class="badge">279 unit tests &middot; 0 lint errors</span>
+          <span class="badge">CPU only &middot; four threads, six in Fast</span>
+          <span class="badge">287 unit tests &middot; 0 lint errors</span>
           <span class="badge">Android 8.0+ &middot; arm64-v8a</span>
           <span class="badge">7.64 MB</span>
           <span class="badge">MIT</span>
@@ -70,15 +70,18 @@
           Every note is a real Markdown file under <span class="mono">filesDir/vault/</span>, and a
           <span class="mono">llama.cpp</span> model on the phone reads that folder — on the phone's CPU, four threads,
           with no GPU backend in the build at all: v1.1.9 took Vulkan out after the phone it was measured on ran it
-          slower than the CPU, warm, and into broken tokens. The APK went from 27.01 MB to 7.64 MB with it. It answers from
+          slower than the CPU, warm, and into broken tokens, and the APK went from 27.01 MB to 7.64 MB with it. It answers from
           the vault after searching it and putting the matching notes in front of the model, so the answer starts from the
-          file that holds it, and it can write a note back as an ordinary <span class="mono">.md</span> file. The APK asks for one
+          file that holds it, and it can write a note back as an ordinary <span class="mono">.md</span> file. v1.1.10 adds one
+          control: a <span class="mono">Fast</span> switch in the chat bar that makes the next answer cheaper — 384 tokens
+          instead of 1,024, a shorter vault excerpt, no web lookup, and up to six threads instead of four. Off, nothing about
+          the app has changed. The APK asks for one
           permission — <span class="mono">INTERNET</span> — which pays for a model you chose to download and a DuckDuckGo lookup while
           <span class="mono">Web</span> is on. The notes themselves never leave the phone.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/CoreJBH/coradian/releases/download/v1.1.9/coradian-v1.1.9.apk" rel="noopener">
+          <a class="btn btn-primary" href="https://github.com/CoreJBH/coradian/releases/download/v1.1.10/coradian-v1.1.10.apk" rel="noopener">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
-            Download APK · v1.1.9
+            Download APK · v1.1.10
           </a>
           <a class="btn btn-ghost" href="#install">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8 13 3.6v4.1c0 3-2 5.4-5 6.5-3-1.1-5-3.5-5-6.5V3.6L8 1.8Z"/><path d="m5.9 7.9 1.5 1.5 2.9-3"/></svg>
@@ -141,7 +144,7 @@
         <div>
           <dl class="facts">
             <div><dt>package</dt><dd>com.corejbh.coradian</dd></div>
-            <div><dt>version</dt><dd>1.1.9 · versionCode 11</dd></div>
+            <div><dt>version</dt><dd>1.1.10 · versionCode 12</dd></div>
             <div><dt>Android</dt><dd>8.0+ (API 26)</dd></div>
             <div><dt>built against</dt><dd>API 36 (Android 16)</dd></div>
             <div><dt>vault</dt><dd>filesDir/vault/*.md</dd></div>
@@ -151,9 +154,9 @@
           </dl>
           <p class="mono" style="color:var(--muted);font-size:11.5px;letter-spacing:.06em;margin-top:18px">
             both engines are vendored under app/src/main/cpp, with their licences in the APK — the two native libraries
-            are 4.11 MB (4,307,152 bytes, the one v1.1.9 rebuilt) and 0.86 MB of the 7.64 MB. The Vulkan backend, the
-            compute shaders its build compiled and the 18 MB of Vulkan and SPIR-V headers it needed are gone with it,
-            which is the 19.37 MB this APK lost to v1.1.8's 27.01 MB
+            are 4.11 MB (4,308,096 bytes, the one v1.1.10 rebuilt for <span class="mono">nativeSetThreads</span>) and
+            0.86 MB of the 7.64 MB. The Vulkan backend, the compute shaders its build compiled and the 18 MB of Vulkan
+            and SPIR-V headers it needed went with v1.1.9, which is the 19.37 MB this APK lost to v1.1.8's 27.01 MB
           </p>
         </div>
 
@@ -184,8 +187,9 @@ vault moves with it</span></pre>
         <h2>A model on the phone's CPU, five tools over the vault</h2>
         <p>Nothing is loaded while you browse notes. The first question loads the model, and the engine it loads into
           is the CPU — there is no GPU backend in the library to choose instead: v1.1.9 removed Vulkan after the phone
-          it was measured on ran it slower than the CPU, warm, and into broken tokens. An answer runs on four threads,
-          one core left to the UI. The drawer's <span class="mono">AI OFF</span> frees the model again.</p>
+          it was measured on ran it slower than the CPU, warm, and into broken tokens. An answer runs on four threads —
+          six while <span class="mono">Fast</span> is on — one core left to the UI. The drawer's
+          <span class="mono">AI OFF</span> frees the model again.</p>
       </div>
 
       <div class="two-col">
@@ -420,6 +424,42 @@ vault moves with it</span></pre>
             nothing they do not say, and never to claim a search that did not happen; a repetition penalty of
             <span class="mono">1.1</span> over the last 256 tokens stops a small model that starts looping in Chinese
             characters.</p>
+          <p>v1.1.10 is one control, and what it costs. <span class="mono">Fast</span> sits beside the sidebar mark at
+            the start of the chat bar as a <span class="mono">26.dp</span> capsule — a bolt glyph, the word and a hairline
+            border, the dimmest thing in the bar when it is off and the one piece of cyan you just touched when it is on —
+            and the area a thumb taps is the bar's full <span class="mono">48.dp</span>, because v1.1.5 learned that a
+            <span class="mono">24.dp</span> mark is half the target a thumb can find. The capsule exists only while the
+            agent is on: with <span class="mono">AI OFF</span> there is no answer to shorten, and the bar keeps its three
+            glyphs. It is off by default, so a question gets the full answer until you ask for speed, and the choice is
+            remembered in <span class="mono">fast_mode</span> — a restart comes back in the mode you left. A tap posts a
+            banner in the user's language (<span class="mono">빠른 모드 켜짐 · 한두 문장, 웹 검색 없음</span>), because a
+            26 dp control has no room to explain itself.</p>
+          <p>On, one turn costs less in the four places a turn spends. The answer is capped at
+            <span class="mono">FAST_MAX_NEW_TOKENS = 384</span> instead of 1,024 — and the same number reserves context,
+            so fitting the conversation reserves the answer it will actually write — with one instruction line asking for
+            one or two short sentences from what the model already has. The vault excerpt budgets drop from
+            <span class="mono">3000 / 1600 / 800 / 0</span> characters to <span class="mono">1200 / 600 / 0</span>, so the
+            search still runs and its hits still travel with the question, as a short page instead of three notes. The
+            tool-result reserve falls from 400 to 280 tokens. And
+            <span class="mono">webAllowed(webEnabled, fast) = webEnabled &amp;&amp; !fast</span> takes the lookup out of the
+            turn: <span class="mono">web_search</span> refuses at <span class="mono">AgentTools</span> before a request is
+            made, and the prompt says the web is unavailable instead of offering a call that would wait. The standing
+            <span class="mono">Web</span> switch in Settings is not touched — only this turn goes without it.</p>
+          <p>More threads reach a model that is already loaded. <span class="mono">FAST_CPU_THREADS_MAX = 6</span> sits
+            above the default <span class="mono">CPU_THREADS_MAX = 4</span>, and
+            <span class="mono">threadsFor(cores, fast) = (cores - 1).coerceIn(2, ceiling)</span> still leaves one core with
+            the UI — a four-core phone gets three in either mode. The count is fixed when a llama context starts, so the
+            mode is pushed into that context with a new JNI call, <span class="mono">nativeSetThreads</span> &rarr;
+            <span class="mono">llama_set_n_threads</span>, instead of freeing and loading a gigabyte of weights to change
+            one number. The call is a no-op while a generation owns the context, and
+            <span class="mono">applyFastMode()</span> at the view model stands aside on a try-lock while a turn is in
+            flight; the turn applies its own mode at its next round. The JNI ABI marker moves to 6 because the bridge
+            gained a function, so a stale v1.1.9 library beside v1.1.10 Kotlin is reported as a mismatch instead of
+            failing at the first question. Nothing else moved: the <span class="mono">try</span>/<span class="mono">catch</span>
+            on every path across JNI, <span class="mono">BusyGuard</span> and <span class="mono">SamplerGuard</span>, the
+            <span class="mono">ThinkingMode</span> prefill and <span class="mono">ThinkFilter</span>, the three-round tool
+            loop and <span class="mono">CPU_THREADS_MAX = 4</span> as the default path are as v1.1.9 had them. The
+            numbers: 287 unit tests, the same 0 lint errors (25 warnings).</p>
           <p>What it can do is a fixed, small set of tools over the vault and the web. The model proposes the call, the
             app runs it and hands back the result, and each call appears in the conversation as one quiet line rather
             than a panel. A note the model writes is a normal file: it opens in the editor, renames, moves and deletes
@@ -459,6 +499,46 @@ vault moves with it</span></pre>
 
       <div class="spec-grid" style="margin-top:30px">
         <article class="spec reveal">
+          <p class="sym">FastToggle &middot; 26 dp</p>
+          <h3>A mode of the next answer, not a setting</h3>
+          <p>One capsule beside the sidebar mark, at the start of the chat bar: the bolt, the word
+            <span class="mono">Fast</span> and a hairline border. Off it is the dimmest thing in the bar
+            (<span class="mono">Ink.Dim</span>); on, it fills with 12% cyan and its border and text go
+            <span class="mono">Ink.Cyan</span>. The capsule is <span class="mono">26.dp</span> tall so it reads as a
+            label, and the box a thumb taps is the bar's <span class="mono">48.dp</span> — the v1.1.5 lesson, a 24 dp
+            mark being half a target. The bolt is a drawn glyph on the 24-unit grid the rest of the icons use, at
+            <span class="mono">11.dp</span> inside the capsule, so no icon font or vector asset is added to the APK.
+            With <span class="mono">AI OFF</span> the capsule is not composed at all.</p>
+          <span class="where">ui/HomeScreen.kt &middot; FastToggle &middot; ui/Glyphs.kt &middot; Glyph.BOLT &middot; ui/Strings.kt (EN &middot; KO &middot; JA)</span>
+        </article>
+
+        <article class="spec reveal">
+          <p class="sym">FAST_MAX_NEW_TOKENS &middot; 384</p>
+          <h3>A turn that spends less in four places</h3>
+          <p>384 tokens instead of 1,024, used for the answer cap and for the context reservation, so the conversation
+            is fitted to the answer it will actually write. One instruction line asks for one or two short sentences
+            from what the model already has. The vault excerpt budgets are
+            <span class="mono">1200 / 600 / 0</span> characters instead of <span class="mono">3000 / 1600 / 800 / 0</span>,
+            and the tool-result reserve 280 tokens instead of 400. <span class="mono">webAllowed</span> keeps
+            <span class="mono">web_search</span> out of the turn, so no request is made and nothing waits on one.</p>
+          <span class="where">ai/AiEngine.kt &middot; ai/Prompt.kt &middot; ai/AgentTools.kt &middot; ai/FastModeTest.kt</span>
+        </article>
+
+        <article class="spec reveal">
+          <p class="sym">nativeSetThreads &middot; 6</p>
+          <h3>More threads, without a reload</h3>
+          <p><span class="mono">FAST_CPU_THREADS_MAX = 6</span> against the default
+            <span class="mono">CPU_THREADS_MAX = 4</span>, through
+            <span class="mono">threadsFor(cores, fast) = (cores - 1).coerceIn(2, ceiling)</span> — one core still stays
+            with the UI. A llama context fixes its thread count when it starts, so the mode is pushed into the loaded
+            context with <span class="mono">nativeSetThreads</span> &rarr;
+            <span class="mono">llama_set_n_threads</span> instead of freeing a gigabyte of weights to change one number;
+            the call is a no-op while a generation owns the context, and
+            <span class="mono">applyFastMode()</span> stands aside on a try-lock while a turn is in flight.</p>
+          <span class="where">ai/AiEngine.kt &middot; ai/LlamaBridge.kt &middot; llama-jni/coradian_llama.cpp</span>
+        </article>
+
+        <article class="spec reveal">
           <p class="sym">GGML_VULKAN · OFF, FORCE</p>
           <h3>The GPU backend is not in the build</h3>
           <p>The <span class="mono">CORADIAN_VULKAN</span> block is deleted from the JNI project, and
@@ -489,25 +569,26 @@ vault moves with it</span></pre>
         </article>
 
         <article class="spec reveal">
-          <p class="sym">CPU_THREADS_MAX · 4</p>
-          <h3>Four threads, not every big core</h3>
+          <p class="sym">CPU_THREADS_MAX · 4 (6 in Fast)</p>
+          <h3>Four threads by default, six when asked</h3>
           <p>The count was <span class="mono">(availableProcessors() - 1).coerceIn(2, 6)</span>, which on a modern
             Galaxy is every big core at full clock for the length of an answer — the turn that slowed down halfway
-            through because the phone was hot. The ceiling is four: one core stays with the UI, prefill is still
-            quick, and the cluster is not held at its top frequency for the whole answer. Six threads throttling is
-            slower than four that do not. The GPU is gone in v1.1.9 and this stays: the ceiling was a heat fix, not a
-            GPU one.</p>
-          <span class="where">ai/AiEngine.kt · CPU_THREADS_MAX · load() · decode()</span>
+            through because the phone was hot. The default ceiling is four: one core stays with the UI, prefill is still
+            quick, and the cluster is not held at its top frequency for the whole answer. v1.1.10 lets
+            <span class="mono">Fast</span> raise it to six (<span class="mono">FAST_CPU_THREADS_MAX</span>); that is the
+            same heat, so it is a trade the user makes a tap at a time instead of a default.</p>
+          <span class="where">ai/AiEngine.kt · CPU_THREADS_MAX · FAST_CPU_THREADS_MAX · threadsFor()</span>
         </article>
 
         <article class="spec reveal">
-          <p class="sym">ABI marker · 5</p>
+          <p class="sym">ABI marker · 6</p>
           <h3>A stale engine library is caught, not asked</h3>
           <p>The marker moves with the signatures: <span class="mono">nativeLoad()</span> no longer takes the layer
-            count and <span class="mono">nativeGpuDevice()</span> is gone. A v1.1.8
-            <span class="mono">libcoradian_llama.so</span> left beside v1.1.9 Kotlin is reported as an ABI mismatch at
+            count and <span class="mono">nativeGpuDevice()</span> is gone since 5, and v1.1.10 adds
+            <span class="mono">nativeSetThreads()</span>, so it is 6. A v1.1.9
+            <span class="mono">libcoradian_llama.so</span> left beside v1.1.10 Kotlin is reported as an ABI mismatch at
             startup instead of crashing at the first question or being handed arguments it does not expect.</p>
-          <span class="where">app/src/main/cpp/coradian_abi.c · ai/LlamaBridge.kt · COARDIAN_ABI = 5</span>
+          <span class="where">app/src/main/cpp/coradian_abi.c · ai/LlamaBridge.kt · COARDIAN_ABI = 6</span>
         </article>
 
         <article class="spec reveal">
@@ -646,7 +727,8 @@ vault moves with it</span></pre>
           <h3>A switch around one GET</h3>
           <p>DuckDuckGo's no-JavaScript endpoint, up to five hits, no cookie jar and no history kept. Only the query
             string is sent — the tool never receives note text, titles or paths. With <span class="mono">Web</span> off
-            it refuses to run and says so.</p>
+            it refuses to run and says so, and while <span class="mono">Fast</span> is on it refuses for that turn
+            without the Settings switch being touched.</p>
           <span class="where">ai/WebSearch.kt · html.duckduckgo.com</span>
         </article>
 
@@ -662,10 +744,11 @@ vault moves with it</span></pre>
             caught instead of crashing at the first question. Since v1.1.2 the native engines also rebuild whenever
             their sources change: <span class="mono">ExternalProject_Add</span> for both JNI wrappers runs with
             <span class="mono">BUILD_ALWAYS ON</span>, so a stamp file can no longer hand the build the previous
-            <span class="mono">libcoradian_*.so</span>. With v1.1.9 the marker is at 5 —
-            <span class="mono">nativeLoad</span> no longer takes the layer count — so a stale
-            <span class="mono">.so</span> beside a newer app is caught rather than asked for a number it does not
-            take.</p>
+            <span class="mono">libcoradian_*.so</span>. With v1.1.10 the marker is at 6 —
+            <span class="mono">nativeLoad</span> stopped taking the layer count at 5 and the bridge gained
+            <span class="mono">nativeSetThreads</span> — so a stale
+            <span class="mono">.so</span> beside a newer app is caught rather than asked for a number or a call it does
+            not have.</p>
           <span class="where">app/src/main/cpp/llama · ai/LlamaBridge.kt · ai/ModelStore.kt</span>
         </article>
 
@@ -681,10 +764,10 @@ vault moves with it</span></pre>
 
         <article class="spec reveal">
           <p class="sym">AI OFF</p>
-          <h3>Freed, not paused</h3>
+          <h3>A freed model, and one it cannot reach</h3>
           <p>Turning the agent off unloads the model and returns the home screen to the note list — no prompt, no cube,
-            just the vault. A conversation lives in memory and ends with the app; there is no chat history to sync,
-            because there is nothing to sync it to.</p>
+            no <span class="mono">Fast</span> capsule, just the vault. A conversation lives in memory and ends with the
+            app; there is no chat history to sync, because there is nothing to sync it to.</p>
           <span class="where">ui/HomeScreen.kt · ai/AiEngine.kt</span>
         </article>
 
@@ -701,18 +784,20 @@ vault moves with it</span></pre>
 
       <p class="mono" style="color:var(--muted);font-size:11.5px;letter-spacing:.06em;margin-top:26px;line-height:1.9">
         every picture on this page is a drawing of the layout, measured from the Compose sources and unchanged since
-        v1.1.2 — not a capture of an installed build. The two that move were rendered frame by frame at v1.1.9: the
-        launch at 25 frames a second, the drawer and the conversation at the same rate, with the mark turning at the
-        0.26 rad/s <span class="mono">Tesseract.kt</span> drifts at and the welcome line typed at the 28ms a character
-        the screen uses. The mark in the hero is the tesseract of <span class="mono">Tesseract.kt</span>,
-        <span class="mono">108.dp</span> at a <span class="mono">1.05.dp</span> pen, not a screenshot of a phone.
-        The two that move are drawn in the app's English strings (<span class="mono">Strings.kt</span>, the
-        <span class="mono">EN</span> table); the conversation still below is the same layout in Korean.
+        v1.1.2 except for the <span class="mono">Fast</span> capsule v1.1.10 added — which no picture here shows,
+        because all of them predate it — and none is a capture of an installed build. The two that move were rendered
+        frame by frame at v1.1.9: the launch at 25 frames a second, the drawer and the conversation at the same rate, with
+        the mark turning at the 0.26 rad/s <span class="mono">Tesseract.kt</span> drifts at and the welcome line typed at
+        the 28ms a character the screen uses. The mark in the hero is the tesseract of
+        <span class="mono">Tesseract.kt</span>, <span class="mono">108.dp</span> at a <span class="mono">1.05.dp</span>
+        pen, not a screenshot of a phone. The two that move are drawn in the app's English strings
+        (<span class="mono">Strings.kt</span>, the <span class="mono">EN</span> table); the conversation still below is
+        the same layout in Korean.
       </p>
 
       <div class="two-col" style="margin-top:38px">
         <figure class="shot" style="max-width:330px">
-          <img src="../assets/img/coradian-v1.1-chat.webp?v=2026-12-09d" width="824" height="1830" alt="The Coradian conversation, drawn from the app's own layout — the v1.1.2 layout, unchanged through v1.1.9: the question 내 노트에 비트코인 얘기 있어? in a bordered bubble on the right, one quiet tool line reading 노트 검색 중 · ok under a search glyph, the answer in mono cyan with its 12.4s · Qwen3.5-2B-Q4_K_M line under it, a second question 그 노트 요약해줘, then a streaming answer with a small 22dp hypercube turning beside the word 답변 중, and a stop square in the input pill" loading="lazy" decoding="async">
+          <img src="../assets/img/coradian-v1.1-chat.webp?v=2026-12-09d" width="824" height="1830" alt="The Coradian conversation, drawn from the app's own layout — the v1.1.2 layout, unchanged through v1.1.9 and without v1.1.10's Fast capsule: the question 내 노트에 비트코인 얘기 있어? in a bordered bubble on the right, one quiet tool line reading 노트 검색 중 · ok under a search glyph, the answer in mono cyan with its 12.4s · Qwen3.5-2B-Q4_K_M line under it, a second question 그 노트 요약해줘, then a streaming answer with a small 22dp hypercube turning beside the word 답변 중, and a stop square in the input pill" loading="lazy" decoding="async">
           <figcaption>The conversation · a tool line, an answer, and the small mark</figcaption>
         </figure>
         <div class="prose">
@@ -869,7 +954,7 @@ vault moves with it</span></pre>
       <div class="sec-head">
         <span class="idx">05 / THE NETWORK</span>
         <h2>One permission, and what it pays for</h2>
-        <p>v1.0.0 declared no <span class="mono">INTERNET</span> permission at all. v1.1.0 added it and v1.1.9 keeps
+        <p>v1.0.0 declared no <span class="mono">INTERNET</span> permission at all. v1.1.0 added it and v1.1.10 keeps
           it, for two jobs, both of which you start — and the notes stay where they were.</p>
       </div>
 
@@ -939,24 +1024,29 @@ vault moves with it</span></pre>
       <div class="two-col">
         <div>
           <ul class="checks steps">
-            <li><b>Download</b> <span class="mono">coradian-v1.1.9.apk</span> from
-              <a href="https://github.com/CoreJBH/coradian/releases/tag/v1.1.9" rel="noopener">Releases</a> — v1.1.9,
-              versionCode 11, <span class="mono">8,010,512 bytes</span>.</li>
+            <li><b>Download</b> <span class="mono">coradian-v1.1.10.apk</span> from
+              <a href="https://github.com/CoreJBH/coradian/releases/tag/v1.1.10" rel="noopener">Releases</a> — v1.1.10,
+              versionCode 12, <span class="mono">8,010,512 bytes</span>.</li>
             <li><b>Allow “install unknown apps”</b> for the app you open it with, then install. Android 8.0 (API 26)
               or newer, <span class="mono">arm64-v8a</span> only — there is no x86_64 build, so it will not install on
               an Intel Chromebook or an x86 emulator.</li>
-            <li><b>Upgrading from v1.1.8</b> needs no uninstall — nor from v1.1.7, v1.1.6, v1.1.5, v1.1.4, v1.1.3, v1.1.2, v1.1.1, v1.1.0 or v1.0.0: the APK is signed with the
+            <li><b>Upgrading from v1.1.9</b> needs no uninstall — nor from v1.1.8, v1.1.7, v1.1.6, v1.1.5, v1.1.4, v1.1.3, v1.1.2, v1.1.1, v1.1.0 or v1.0.0: the APK is signed with the
               same release key, so it installs over the old one. The vault is untouched (same folder, same
               <span class="mono">.md</span> files, same links) and the 1.2 GB
               <span class="mono">Qwen3.5-2B-Q4_K_M</span> already on the phone is the model it runs, so there is
-              nothing to download again. An order the drawer already saved is left as it was, and the GPU
-              settings section is simply gone instead of switched off.</li>
-            <li><b>A smaller install, the same answers</b> — v1.1.9 is 20 MB lighter because the Vulkan backend is not
-              in it: on the Galaxy device v1.1.8 was tried on, the offload was slower than the CPU, made the UI
-              stutter and the phone warm, and returned broken tokens when a driver path went wrong. A turn now cannot
-              reach a GPU driver at all. That the CPU-only engine answers on that phone was not re-observed for this
-              build — no arm64 device was available — so what is certain is the code path, which is the one v1.1.8
-              already ran with the switch off; see Limits.</li>
+              nothing to download again. An order the drawer already saved is left as it was, the GPU settings section
+              stays gone, and <span class="mono">Fast</span> arrives off.</li>
+            <li><b>Fast is a trade you switch on</b> — the capsule sits at the start of the chat bar and does nothing
+              until it is tapped. On, that turn is capped at 384 tokens instead of 1,024, the vault excerpt is one short
+              page instead of three notes, <span class="mono">web_search</span> is left out even while
+              <span class="mono">Web</span> is on in Settings, and the engine may take six threads instead of four;
+              off, the app answers exactly as v1.1.9 did. Six threads is the heat the v1.1.9 notes warned about, so on a
+              phone that throttles Fast can be slower than the default after the first minute. The toggle was not
+              tapped on a device for this build — no arm64 phone was available — so what is certain is the code path and
+              the tests, not a stopwatch; see Limits.</li>
+            <li><b>A smaller install, the same answers</b> — v1.1.9 is 20 MB lighter than v1.1.8 because the Vulkan
+              backend is not in it, and v1.1.10 changes nothing there: the APK is <span class="mono">8,010,512
+              bytes</span> again, with no GPU driver reachable from a turn.</li>
             <li><b>The APK carries no model</b> — both engines are inside the 7.64 MB, but the weights are not. The
               model shop downloads one you choose (the default is about 1.2 GB), or you import a
               <span class="mono">.gguf</span> you already have.</li>
@@ -974,27 +1064,29 @@ vault moves with it</span></pre>
 
         <div class="verify">
           <div class="verify-head">
-            <h3>SHA-256 · coradian-v1.1.9.apk</h3>
+            <h3>SHA-256 · coradian-v1.1.10.apk</h3>
             <button class="copy" type="button" data-copy="apk-sha">copy</button>
           </div>
           <p class="mono" style="margin:0">Check this before you install. If the hash differs, the file is not the
             build that was published.</p>
           <div class="hash">
-            <code id="apk-sha">916677f96dd4c8c469494bf54c0c5ca53fc98a34c1fea66106c8ef9032e53bc8</code>
+            <code id="apk-sha">b68400c838b7fd15149e5114136b721609636fa87cb5b43e47774c16f1be8fbe</code>
           </div>
-          <pre class="cmd wrap"><span class="p">$</span> sha256sum coradian-v1.1.9.apk
-916677f96dd4c8c469494bf54c0c5ca53fc98a34c1fea66106c8ef9032e53bc8</pre>
-          <pre class="cmd wrap"><span class="p">$</span> apksigner verify --print-certs coradian-v1.1.9.apk
+          <pre class="cmd wrap"><span class="p">$</span> sha256sum coradian-v1.1.10.apk
+b68400c838b7fd15149e5114136b721609636fa87cb5b43e47774c16f1be8fbe</pre>
+          <pre class="cmd wrap"><span class="p">$</span> apksigner verify --print-certs coradian-v1.1.10.apk
 <span class="p">#</span> signer CN=Coradian, OU=Mobile, O=Coradian, L=Gumi, C=KR · v2 scheme · RSA 4096
 <span class="p">#</span> certificate SHA-256 1a5e1aec517513901bbee5683f7ae4bc500ca7e3567c95bf9eacdfa8a6d59e6e
-<span class="p">#</span> com.corejbh.coradian · versionCode 11 · label Coradian</pre>
-          <p class="mono" style="margin:16px 0 0">279 JVM unit tests pass on this tree — the same 279 v1.1.8 shipped,
-            because v1.1.9 removes a native backend and the Kotlin around it, and the suite had no GPU-only test to
-            change; the settings screen losing a section and the engine losing a retry path are not things a JVM test
-            can hold without a device. They
-            include v1.1.5's 271 and eight more for
+<span class="p">#</span> com.corejbh.coradian · versionCode 12 · label Coradian</pre>
+          <p class="mono" style="margin:16px 0 0">287 JVM unit tests pass on this tree — v1.1.9's 279 and eight more in
+            <span class="mono">ai/FastModeTest.kt</span>: the 384-token cap against 1,024, six threads in Fast and four
+            as the default ceiling (3 on a four-core phone either way, never fewer than 2), the lighter excerpt and
+            tool-result budgets tried largest first, <span class="mono">webAllowed</span> in all four combinations, a
+            refused <span class="mono">web_search</span> making zero lookups, the FAST MODE line present only in the
+            Fast prompt, and a Korean Fast prompt that is still Korean-only with the Hanja rule and no vendor name.
+            Behind them are the rest of the suite —
             <span class="mono">DrawerMotion</span>'s release rule (a fifth of the width in either direction, a flick
-            either way, and the same release asked of an open drawer and a closed one), on top of
+            either way, and the same release asked of an open drawer and a closed one),
             <span class="mono">NoteOpening</span>'s two decisions (a created note opens; a note the vault does not
             hold does not) and <span class="mono">TesseractMarch</span>'s phase across the whole 8π cycle — the mark
             moving, the cycle closing on itself, the shared phase never jumping and the silhouette holding for all of
@@ -1003,9 +1095,10 @@ vault moves with it</span></pre>
             backlink index, the tesseract's silhouette over a full turn, the drawer's saved order, vault file CRUD
             including the rename rewrite, the ZIP round trip with its path-traversal rejection, the tool-call parser,
             the thinking prefill and the streaming filter, the model ranking and the Office and PDF readers — and
-            <span class="mono">:app:lintDebug</span> reports 0 errors (24 warnings) before the APK is built. It is
-            signed with the Coradian release key, never the debug key: the build stops rather than produce an unsigned
-            artifact.</p>
+            <span class="mono">:app:lintDebug</span> reports 0 errors (25 warnings; the extra one is the same
+            <span class="mono">UseKtx</span> note the other preference setters already carry) before the APK is built.
+            It is signed with the Coradian release key, never the debug key: the build stops rather than produce an
+            unsigned artifact.</p>
         </div>
       </div>
     </div>
@@ -1020,8 +1113,8 @@ vault moves with it</span></pre>
           every day.</p>
       </div>
       <div class="limits">
-        <div class="limit"><h3>The pictures are drawings</h3><p>Every image on this page is measured from the Compose sources and drawn from them — the layout is unchanged since v1.1.2 — with no phone held up to a camera for this release. The two that move were rendered frame by frame rather than recorded: 150 frames for the launch and 222 for the drawer and the conversation, at 25 a second. Layout, colour and the tesseract's geometry come from the code; how warm the phone gets and how long the first token takes are not measured numbers on this page, because nothing here timed them. The <span class="mono">12.4s</span> line is a placeholder, in the GIF and in the still.</p></div>
-        <div class="limit"><h3>The CPU engine was not re-run on a device</h3><p>No arm64 device was available to this build: that the phone now asks and answers without a GPU is the path it already ran whenever the switch was off in v1.1.8, and the shipped library contains no GPU backend — no <span class="mono">ggml_backend_vk</span>, no <span class="mono">GGML_VK_DISABLE_*</span>, no <span class="mono">nativeGpuDevice</span> string — but the removal itself was not re-observed on hardware here. What is certain is what the build contains, not a stopwatch. Smaller is not faster: taking Vulkan out does not speed the CPU path up, and the gain is the 20 MB and the class of crash that came with the backend. Heat was not measured with a thermometer; the four-thread ceiling is unchanged from v1.1.8 and is still the fix that removes the six-core burn.</p></div>
+        <div class="limit"><h3>The pictures are drawings</h3><p>Every image on this page is measured from the Compose sources and drawn from them — the layout is unchanged since v1.1.2 apart from the <span class="mono">Fast</span> capsule, which v1.1.10 added and no picture here shows, because every one of them was drawn before it — with no phone held up to a camera for this release. The two that move were rendered frame by frame rather than recorded: 150 frames for the launch and 222 for the drawer and the conversation, at 25 a second. Layout, colour and the tesseract's geometry come from the code; how warm the phone gets and how long the first token takes are not measured numbers on this page, because nothing here timed them. The <span class="mono">12.4s</span> line is a placeholder, in the GIF and in the still.</p></div>
+        <div class="limit"><h3>The engine and the switch were not re-run on a device</h3><p>No arm64 device was available to this build: that the phone asks and answers without a GPU is the path it already ran whenever the switch was off in v1.1.8, and the shipped library contains no GPU backend — no <span class="mono">ggml_backend_vk</span>, no <span class="mono">GGML_VK_DISABLE_*</span>, no <span class="mono">nativeGpuDevice</span> string — but the removal itself was not re-observed on hardware here. v1.1.10's toggle was not tapped on a phone either: the wiring is the path a question already took plus one native call that is a no-op while the engine is busy, and the thread change was not felt on hardware. What is certain is what the build contains and what the tests hold, not a stopwatch. Taking Vulkan out does not speed the CPU path up, and Fast is a trade rather than an upgrade — the saving is structural (384 instead of 1,024 tokens, a shorter prompt, no web wait, more threads) and no speed number is claimed.</p></div>
         <div class="limit"><h3>The gesture is tested, not felt</h3><p>The gesture was tested on the JVM, not on a phone: the composition, the gesture arithmetic and the menu's anchor are fixed in code, and the touch slop, the fifth of a width, the flick and the abandoned vertical drag are unit tests. “The drawer follows a thumb” and “the menu opens under the button” were not reported by the v1.1.7 device test either — that run was about the GPU. The system back gesture still owns the left edge of the screen; the drawer no longer depends on touching it.</p></div>
         <div class="limit"><h3>arm64-v8a only</h3><p>There is no x86_64 build, so the app does not install on an x86 emulator or an Intel Chromebook. The native engines are the reason.</p></div>
         <div class="limit"><h3>A small model, answering</h3><p>A 2B model at <span class="mono">Q4_K_M</span> is a phone-sized model: it is useful over notes it just read and unreliable outside them. The tools are what keep it honest, and the limits are why it needs them. A model that genuinely writes Hanja is narrowed by the prompt and the repetition penalty, but only the byte fix guarantees the <span class="mono">?</span>.</p></div>
@@ -1049,12 +1142,12 @@ vault moves with it</span></pre>
       <nav class="foot-links" aria-label="Footer">
         <a href="../">CoreJBH</a>
         <a href="https://github.com/CoreJBH/coradian" rel="noopener">Source</a>
-        <a href="https://github.com/CoreJBH/coradian/releases/tag/v1.1.9" rel="noopener">Releases</a>
+        <a href="https://github.com/CoreJBH/coradian/releases/tag/v1.1.10" rel="noopener">Releases</a>
         <a href="https://github.com/CoreJBH/coradian/issues" rel="noopener">Issues</a>
       </nav>
     </div>
     <div class="foot-note">
-      <span>Coradian v1.1.9 · com.corejbh.coradian · Android 8.0+</span>
+      <span>Coradian v1.1.10 · com.corejbh.coradian · Android 8.0+</span>
       <span>this page loads nothing from another host · no cookies · no analytics</span>
     </div>
   </div>
