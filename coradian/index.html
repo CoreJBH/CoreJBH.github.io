@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coradian — a Markdown vault with an on-device agent</title>
-<meta name="description" content="Coradian keeps every note as a plain .md file under filesDir/vault/, with [[WikiLinks]], #tags and backlinks. v1.1.8 is about the GPU: a driver exception is caught inside the native call, so a refused pipeline ends the turn instead of the process, and the same model is loaded again on the CPU to answer it; the offload is eight layers rather than every layer, and the CPU ceiling is four threads, so a long answer no longer pins every big core. The vault is searched and the matching notes are put in front of the model, whisper.cpp transcribes voice memos and .docx/.hwpx/.pdf text is read locally. One permission — INTERNET — for a model you chose and an optional DuckDuckGo lookup; note text never leaves the phone.">
+<meta name="description" content="Coradian keeps every note as a plain .md file under filesDir/vault/, with [[WikiLinks]], #tags and backlinks. v1.1.9 removes the GPU: Vulkan was measured on a phone and lost — slower than the CPU, warm, and a source of broken tokens — so the engine is CPU only on four threads, and the APK went from 28,326,672 to 8,010,512 bytes. The vault is searched and the matching notes are put in front of the model, whisper.cpp transcribes voice memos and .docx/.hwpx/.pdf text is read locally. One permission — INTERNET — for a model you chose and an optional DuckDuckGo lookup; note text never leaves the phone.">
 <meta name="author" content="CoreJBH">
 <meta name="theme-color" content="#05080F">
 <meta name="color-scheme" content="dark">
@@ -15,9 +15,9 @@
 <meta name="apple-mobile-web-app-title" content="CoreJBH">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Coradian — a Markdown vault with an on-device agent">
-<meta property="og:description" content="Notes are .md files in filesDir/vault/, and a llama.cpp model reads and writes them — in v1.1.8 a Vulkan driver error is a failed turn instead of a dead process, the model is reloaded on the CPU to answer it, the offload is eight layers, and the CPU runs four threads rather than six; the vault is searched so the matching notes sit in front of the model before it answers. One permission: INTERNET, for a model you chose and an optional web search.">
+<meta property="og:description" content="Notes are .md files in filesDir/vault/, and a llama.cpp model reads and writes them — in v1.1.9 the Vulkan backend is gone, because on a phone it measured slower than the CPU and turned answers into broken tokens: the engine runs on four CPU threads, and the APK shrank from 28,326,672 to 8,010,512 bytes; the vault is searched so the matching notes sit in front of the model before it answers. One permission: INTERNET, for a model you chose and an optional web search.">
 <meta property="og:url" content="https://corejbh.github.io/coradian/">
-<meta property="og:image" content="https://corejbh.github.io/assets/img/og-coradian.png?v=2026-12-09j">
+<meta property="og:image" content="https://corejbh.github.io/assets/img/og-coradian.png?v=2026-12-09k">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://corejbh.github.io/coradian/">
 <link rel="icon" href="../assets/img/icon-coradian-32.png?v=2026-12-08a" sizes="32x32" type="image/png">
@@ -54,12 +54,12 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <div class="badge-row">
-          <span class="badge live">v1.1.8 released</span>
+          <span class="badge live">v1.1.9 released</span>
           <span class="badge">on-device agent</span>
-          <span class="badge">Vulkan GPU &middot; 8 layers &middot; CPU fallback</span>
+          <span class="badge">CPU only &middot; four threads &middot; no Vulkan</span>
           <span class="badge">279 unit tests &middot; 0 lint errors</span>
           <span class="badge">Android 8.0+ &middot; arm64-v8a</span>
-          <span class="badge">27.01 MB</span>
+          <span class="badge">7.64 MB</span>
           <span class="badge">MIT</span>
         </div>
         <div class="mark-row">
@@ -68,18 +68,17 @@
         </div>
         <p class="lead" style="margin-top:20px">A notes app whose notes are files, with an agent that runs on the phone beside them.
           Every note is a real Markdown file under <span class="mono">filesDir/vault/</span>, and a
-          <span class="mono">llama.cpp</span> model on the phone reads that folder — eight of its layers on the
-          phone's Vulkan GPU with the rest on the CPU, and all of it on the CPU when the driver refuses, which is now
-          a failed turn rather than a dead app: v1.1.8 catches the driver's exception where it is thrown, reloads the
-          same file without GPU layers and answers the question there. It answers from
+          <span class="mono">llama.cpp</span> model on the phone reads that folder — on the phone's CPU, four threads,
+          with no GPU backend in the build at all: v1.1.9 took Vulkan out after the phone it was measured on ran it
+          slower than the CPU, warm, and into broken tokens. The APK went from 27.01 MB to 7.64 MB with it. It answers from
           the vault after searching it and putting the matching notes in front of the model, so the answer starts from the
           file that holds it, and it can write a note back as an ordinary <span class="mono">.md</span> file. The APK asks for one
           permission — <span class="mono">INTERNET</span> — which pays for a model you chose to download and a DuckDuckGo lookup while
           <span class="mono">Web</span> is on. The notes themselves never leave the phone.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/CoreJBH/coradian/releases/download/v1.1.8/coradian-v1.1.8.apk" rel="noopener">
+          <a class="btn btn-primary" href="https://github.com/CoreJBH/coradian/releases/download/v1.1.9/coradian-v1.1.9.apk" rel="noopener">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
-            Download APK · v1.1.8
+            Download APK · v1.1.9
           </a>
           <a class="btn btn-ghost" href="#install">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8 13 3.6v4.1c0 3-2 5.4-5 6.5-3-1.1-5-3.5-5-6.5V3.6L8 1.8Z"/><path d="m5.9 7.9 1.5 1.5 2.9-3"/></svg>
@@ -93,8 +92,8 @@
       </div>
 
       <figure class="hero-shot">
-        <img src="../assets/img/coradian-v1.1-home.webp?v=2026-12-09d" width="824" height="1830" alt="The Coradian home screen, drawn from the app's own layout — the v1.1.2 layout, unchanged through v1.1.8: a hairline top bar with a sidebar glyph on the left and a refresh, a plus and a menu on the right, a slim cyan 4D hypercube line drawing at the centre of a pure black field, the line 무엇을 도와드릴까요? below it in mono cyan, and a slim input pill at the bottom holding the hint 질문하거나 노트를 검색하세요, a paperclip, a microphone and a send arrow" decoding="async">
-        <figcaption>The home · a 108dp line drawing · the v1.1.2 layout, unchanged through v1.1.8</figcaption>
+        <img src="../assets/img/coradian-v1.1-home.webp?v=2026-12-09d" width="824" height="1830" alt="The Coradian home screen, drawn from the app's own layout — the v1.1.2 layout, unchanged through v1.1.9: a hairline top bar with a sidebar glyph on the left and a refresh, a plus and a menu on the right, a slim cyan 4D hypercube line drawing at the centre of a pure black field, the line 무엇을 도와드릴까요? below it in mono cyan, and a slim input pill at the bottom holding the hint 질문하거나 노트를 검색하세요, a paperclip, a microphone and a send arrow" decoding="async">
+        <figcaption>The home · a 108dp line drawing · the v1.1.2 layout, unchanged through v1.1.9</figcaption>
       </figure>
     </div>
   </section>
@@ -104,7 +103,7 @@
       <span><b>plain .md files</b></span>
       <span>[[WikiLinks]] · #tags · backlinks</span>
       <span>llama.cpp agent · Qwen3.5-2B</span>
-      <span>a driver error: the CPU answers</span>
+      <span>the CPU is the engine</span>
       <span>5 tools over the vault</span>
       <span>whisper.cpp voice notes</span>
       <span>Kotlin · Compose · arm64-v8a</span>
@@ -142,18 +141,19 @@
         <div>
           <dl class="facts">
             <div><dt>package</dt><dd>com.corejbh.coradian</dd></div>
-            <div><dt>version</dt><dd>1.1.8 · versionCode 10</dd></div>
+            <div><dt>version</dt><dd>1.1.9 · versionCode 11</dd></div>
             <div><dt>Android</dt><dd>8.0+ (API 26)</dd></div>
             <div><dt>built against</dt><dd>API 36 (Android 16)</dd></div>
             <div><dt>vault</dt><dd>filesDir/vault/*.md</dd></div>
-            <div><dt>APK</dt><dd>28,326,672 bytes</dd></div>
+            <div><dt>APK</dt><dd>8,010,512 bytes</dd></div>
             <div><dt>ABI</dt><dd>arm64-v8a only</dd></div>
-            <div><dt>engines</dt><dd>llama.cpp (Vulkan + CPU) · whisper.cpp</dd></div>
+            <div><dt>engines</dt><dd>llama.cpp (CPU) · whisper.cpp</dd></div>
           </dl>
           <p class="mono" style="color:var(--muted);font-size:11.5px;letter-spacing:.06em;margin-top:18px">
             both engines are vendored under app/src/main/cpp, with their licences in the APK — the two native libraries
-            are 23.48 MB (24,624,264 bytes, the one v1.1.8 rebuilt) and 0.86 MB of the 27.01 MB, and the larger one carries
-            ggml's Vulkan backend and the compute shaders its build compiled, which is most of the 19.37 MB v1.1.4 added
+            are 4.11 MB (4,307,152 bytes, the one v1.1.9 rebuilt) and 0.86 MB of the 7.64 MB. The Vulkan backend, the
+            compute shaders its build compiled and the 18 MB of Vulkan and SPIR-V headers it needed are gone with it,
+            which is the 19.37 MB this APK lost to v1.1.8's 27.01 MB
           </p>
         </div>
 
@@ -181,18 +181,17 @@ vault moves with it</span></pre>
     <div class="wrap">
       <div class="sec-head">
         <span class="idx">02 / THE AGENT</span>
-        <h2>A model on the phone's GPU, five tools over the vault</h2>
-        <p>Nothing is loaded while you browse notes. The first question loads the model. With GPU acceleration on —
-          its default — eight of the model's layers go to the phone's Vulkan GPU and the rest stay on the CPU; if the
-          driver throws anywhere in that path, the exception is caught, the same file is loaded again with no GPU
-          layers, and the question is answered on the CPU, four threads. A phone with no Vulkan device answers there
-          from the start. The drawer's <span class="mono">AI OFF</span> frees the model again.</p>
+        <h2>A model on the phone's CPU, five tools over the vault</h2>
+        <p>Nothing is loaded while you browse notes. The first question loads the model, and the engine it loads into
+          is the CPU — there is no GPU backend in the library to choose instead: v1.1.9 removed Vulkan after the phone
+          it was measured on ran it slower than the CPU, warm, and into broken tokens. An answer runs on four threads,
+          one core left to the UI. The drawer's <span class="mono">AI OFF</span> frees the model again.</p>
       </div>
 
       <div class="two-col">
         <div class="prose">
           <p>The agent is <span class="mono">llama.cpp</span> compiled into the APK, running a GGUF model on the phone's
-            own GPU or cores — no inference server, no API key, no per-token bill. It is called only when you ask something:
+            own cores — no inference server, no API key, no per-token bill. It is called only when you ask something:
             the cube on the home screen turns while a model is actually generating, and it is the whole status
             indicator.</p>
           <p>v1.1.1 is mostly about that engine. v1.1.0 shipped llama.cpp <span class="mono">b6300</span>, which knows
@@ -382,6 +381,32 @@ vault moves with it</span></pre>
             The heat was the other half: <span class="mono">(availableProcessors() - 1).coerceIn(2, 6)</span> pinned
             every big core on a modern Galaxy, so the ceiling is <span class="mono">CPU_THREADS_MAX = 4</span> — one core
             left to the UI, prefill still quick, and no cluster held at full clock for the whole answer.</p>
+          <p>v1.1.9 is what that GPU cost. Eight layers and a fallback were measured on a Galaxy device and lost:
+            slower than the CPU on the same file, a stuttering UI, a warm phone, and repeated tokens when a driver
+            path went wrong — 20 MB of APK and a class of crash for a slower answer. The backend is not in the build
+            any more. The <span class="mono">CORADIAN_VULKAN</span> block is deleted from the JNI project, and
+            <span class="mono">GGML_VULKAN</span> is forced <span class="mono">OFF</span> rather than left at its
+            default, because a build directory configured by v1.1.8 still carries
+            <span class="mono">GGML_VULKAN:BOOL=ON</span> in its CMake cache — with the default, that stale entry
+            would have won and the backend would have come back silently. The 18 MB of Vulkan and SPIR-V headers
+            under <span class="mono">app/src/main/cpp/third_party</span> are gone with it, so the build no longer
+            needs the NDK's <span class="mono">glslc</span> for ggml's compute shaders or a host C++ compiler to
+            generate them.</p>
+          <p>On the JNI side, <span class="mono">nativeGpuDevice()</span> and the four
+            <span class="mono">GGML_VK_DISABLE_*</span> variables it guarded are removed, and
+            <span class="mono">nativeLoad()</span> no longer takes a layer count: it sets
+            <span class="mono">n_gpu_layers = 0</span> and an explicit CPU-only device list, so llama.cpp cannot
+            choose a device on its own even if one is ever registered again. What stayed is the reason those guards
+            existed — the <span class="mono">try</span>/<span class="mono">catch</span> around load, generate and
+            free, <span class="mono">BusyGuard</span> and <span class="mono">SamplerGuard</span>, the
+            <span class="mono">DECODE_FAILED</span> marker: a C++ exception crossing the JNI boundary still calls
+            <span class="mono">std::terminate()</span>, and the engine is still third-party C++. The settings screen
+            lost its GPU section, its toggle, the <span class="mono">gpuEnabled</span> preference and the six GPU
+            strings in all three languages, and <span class="mono">CPU_THREADS_MAX</span> stays 4 — the thread
+            ceiling was a heat fix, not a GPU one. The JNI ABI is 5, so a stale v1.1.8
+            <span class="mono">libcoradian_llama.so</span> beside v1.1.9 Kotlin is reported as a mismatch instead of
+            crashing at the first question. And the numbers: the APK 28,326,672 → 8,010,512 bytes, the engine library
+            24,624,264 → 4,307,152. It is smaller, not faster.</p>
           <p>The other half is why a letter arrived broken. Korean is three bytes per syllable and a byte-level
             tokenizer hands them over in pieces; half a character through
             <span class="mono">NewStringUTF</span> became <span class="mono">?</span>. The new
@@ -427,25 +452,25 @@ vault moves with it</span></pre>
             moved into Settings, where <span class="mono">Web</span> is still on by default.</p>
         </div>
         <figure class="shot" style="max-width:330px">
-          <img src="../assets/img/coradian-v1.1-drawer.webp?v=2026-12-09d" width="824" height="1830" alt="The Coradian drawer, drawn from the app's own layout — the v1.1.2 layout, unchanged through v1.1.8: a 292dp panel headed CORADIAN with a close glyph, two lit pills reading AI 켜짐 and Qwen3.5-2B-Q4_K_M, a rounded search field hinted 제목과 내용 검색, a folder tree with Research and Journal expanded over Bitcoin Research, Cypherpunk Manifesto and 2026-12-08, then Welcome to Coradian and Markdown Syntax at the root, a six-dot grip handle on every row, and five line icons along the bottom" loading="lazy" decoding="async">
+          <img src="../assets/img/coradian-v1.1-drawer.webp?v=2026-12-09d" width="824" height="1830" alt="The Coradian drawer, drawn from the app's own layout — the v1.1.2 layout, unchanged through v1.1.9: a 292dp panel headed CORADIAN with a close glyph, two lit pills reading AI 켜짐 and Qwen3.5-2B-Q4_K_M, a rounded search field hinted 제목과 내용 검색, a folder tree with Research and Journal expanded over Bitcoin Research, Cypherpunk Manifesto and 2026-12-08, then Welcome to Coradian and Markdown Syntax at the root, a six-dot grip handle on every row, and five line icons along the bottom" loading="lazy" decoding="async">
           <figcaption>The drawer · drawn from the app's layout</figcaption>
         </figure>
       </div>
 
       <div class="spec-grid" style="margin-top:30px">
         <article class="spec reveal">
-          <p class="sym">GGML_VULKAN=ON · FP32 · 8 layers</p>
-          <h3>The weights ask for the GPU; an error falls back to the CPU</h3>
-          <p>ggml's Vulkan backend is compiled into the engine library with the shaders its build made, and a load
-            with the switch on and a device present asks for eight of the model's layers with the KV cache staying in
-            system memory. If the driver refuses the pipeline — or anything else on the way in — the exception is
-            caught inside the JNI method, the half-built model is freed and the same file is loaded again with no GPU
-            layers, which is the path that answers. A model that loads onto the GPU and fails its first decode is
-            reloaded the same way, once per turn, before anything has been printed. The FP32 arithmetic is still in
-            place: the four mobile-driver fast paths — FP16, the integer dot product, cooperative matrices and now
-            fusion — are switched off before the backend registers its devices, because on Adreno and Mali they turn a
-            small model's numbers into noise.</p>
-          <span class="where">llama-jni/CMakeLists.txt · llama-jni/coradian_llama.cpp · ai/AiEngine.kt · ai/LlamaBridge.kt · data/SettingsStore.kt</span>
+          <p class="sym">GGML_VULKAN · OFF, FORCE</p>
+          <h3>The GPU backend is not in the build</h3>
+          <p>The <span class="mono">CORADIAN_VULKAN</span> block is deleted from the JNI project, and
+            <span class="mono">GGML_VULKAN</span> is pinned <span class="mono">OFF</span> with
+            <span class="mono">FORCE</span> rather than left at its default: a build directory configured by v1.1.8
+            still carries <span class="mono">GGML_VULKAN:BOOL=ON</span> in its CMake cache, and a default would have
+            lost to that entry and brought the backend back. The 18 MB of Vulkan and SPIR-V headers under
+            <span class="mono">app/src/main/cpp/third_party</span> are removed with it, so no build needs the NDK's
+            <span class="mono">glslc</span> or a host C++ compiler for ggml's shader generator. The library is
+            4,307,152 bytes instead of 24,624,264 and holds no <span class="mono">ggml_backend_vk</span>, no
+            <span class="mono">GGML_VK_DISABLE_*</span> and no <span class="mono">nativeGpuDevice</span> string.</p>
+          <span class="where">llama-jni/CMakeLists.txt · third_party/ removed · libcoradian_llama.so 4,307,152 bytes</span>
         </article>
 
         <article class="spec reveal">
@@ -453,12 +478,14 @@ vault moves with it</span></pre>
           <h3>A JNI call that cannot kill the process</h3>
           <p>A C++ exception crossing the JNI boundary calls <span class="mono">std::terminate()</span>, and that is
             how v1.1.7 closed: the Vulkan backend's <span class="mono">vk::SystemError</span> left
-            <span class="mono">nativeLoad()</span> and the app was gone before Kotlin could fall back. All four native
-            entry points catch now: the exception's words go into <span class="mono">g_last_problem</span> for the
-            settings screen, the partial model and context are freed inside a catch of their own, and the return
-            value is the failure the Kotlin side already handles — <span class="mono">0</span> for a refused load,
-            <span class="mono">DECODE_FAILED</span> for a refused decode.</p>
-          <span class="where">llama-jni/coradian_llama.cpp · free_partial() · note_problem()</span>
+            <span class="mono">nativeLoad()</span> and the app was gone before Kotlin could fall back. The GPU is out
+            of the build now, but the engine is still third-party C++ and the rule has not changed:
+            <span class="mono">nativeLoad()</span>, <span class="mono">nativeGenerate()</span> and
+            <span class="mono">nativeFree()</span> each catch <span class="mono">const std::exception &amp;</span>
+            and <span class="mono">...</span> — the exception's words go to the last-error line, a half-built model is
+            freed inside a catch of its own, and a refused decode returns the
+            <span class="mono">DECODE_FAILED</span> marker the Kotlin side already handles.</p>
+          <span class="where">llama-jni/coradian_llama.cpp · free_partial() · note_problem() · BusyGuard · SamplerGuard</span>
         </article>
 
         <article class="spec reveal">
@@ -468,23 +495,19 @@ vault moves with it</span></pre>
             Galaxy is every big core at full clock for the length of an answer — the turn that slowed down halfway
             through because the phone was hot. The ceiling is four: one core stays with the UI, prefill is still
             quick, and the cluster is not held at its top frequency for the whole answer. Six threads throttling is
-            slower than four that do not.</p>
-          <span class="where">ai/AiEngine.kt · CPU_THREADS_MAX · load() · reloadOnCpu()</span>
+            slower than four that do not. The GPU is gone in v1.1.9 and this stays: the ceiling was a heat fix, not a
+            GPU one.</p>
+          <span class="where">ai/AiEngine.kt · CPU_THREADS_MAX · load() · decode()</span>
         </article>
 
         <article class="spec reveal">
-          <p class="sym">nativeGpuDevice · GPU or IGPU</p>
-          <h3>The settings line names the chip, not “Vulkan0”</h3>
-          <p>A phone's GPU is an integrated one, and ggml-vulkan calls that
-            <span class="mono">GGML_BACKEND_DEVICE_TYPE_IGPU</span> — only a discrete card is
-            <span class="mono">TYPE_GPU</span> — so a test against <span class="mono">TYPE_GPU</span> alone found
-            nothing on an Adreno, a Mali or an Xclipse, and the settings line fell back to “No Vulkan GPU” on a
-            phone that had one. Both types are accepted now, and the string shown is the device description the
-            driver reports (<span class="mono">Adreno (TM) 730</span>, <span class="mono">Mali-G715</span>), with
-            the backend's device name as the fallback, so <span class="mono">Vulkan · %1$s</span> names the
-            hardware instead of the backend's index. The safe-math flags and the CPU-only device list are
-            untouched.</p>
-          <span class="where">llama-jni/coradian_llama.cpp · ai/LlamaBridge.kt · ui/SettingsScreen.kt</span>
+          <p class="sym">ABI marker · 5</p>
+          <h3>A stale engine library is caught, not asked</h3>
+          <p>The marker moves with the signatures: <span class="mono">nativeLoad()</span> no longer takes the layer
+            count and <span class="mono">nativeGpuDevice()</span> is gone. A v1.1.8
+            <span class="mono">libcoradian_llama.so</span> left beside v1.1.9 Kotlin is reported as an ABI mismatch at
+            startup instead of crashing at the first question or being handed arguments it does not expect.</p>
+          <span class="where">app/src/main/cpp/coradian_abi.c · ai/LlamaBridge.kt · COARDIAN_ABI = 5</span>
         </article>
 
         <article class="spec reveal">
@@ -639,9 +662,10 @@ vault moves with it</span></pre>
             caught instead of crashing at the first question. Since v1.1.2 the native engines also rebuild whenever
             their sources change: <span class="mono">ExternalProject_Add</span> for both JNI wrappers runs with
             <span class="mono">BUILD_ALWAYS ON</span>, so a stamp file can no longer hand the build the previous
-            <span class="mono">libcoradian_*.so</span>. With v1.1.4 the marker is at 4 —
-            <span class="mono">nativeLoad</span> takes the layer count — so a stale <span class="mono">.so</span>
-            beside a newer app is caught rather than asked for a number it does not take.</p>
+            <span class="mono">libcoradian_*.so</span>. With v1.1.9 the marker is at 5 —
+            <span class="mono">nativeLoad</span> no longer takes the layer count — so a stale
+            <span class="mono">.so</span> beside a newer app is caught rather than asked for a number it does not
+            take.</p>
           <span class="where">app/src/main/cpp/llama · ai/LlamaBridge.kt · ai/ModelStore.kt</span>
         </article>
 
@@ -684,7 +708,7 @@ vault moves with it</span></pre>
 
       <div class="two-col" style="margin-top:38px">
         <figure class="shot" style="max-width:330px">
-          <img src="../assets/img/coradian-v1.1-chat.webp?v=2026-12-09d" width="824" height="1830" alt="The Coradian conversation, drawn from the app's own layout — the v1.1.2 layout, unchanged through v1.1.8: the question 내 노트에 비트코인 얘기 있어? in a bordered bubble on the right, one quiet tool line reading 노트 검색 중 · ok under a search glyph, the answer in mono cyan with its 12.4s · Qwen3.5-2B-Q4_K_M line under it, a second question 그 노트 요약해줘, then a streaming answer with a small 22dp hypercube turning beside the word 답변 중, and a stop square in the input pill" loading="lazy" decoding="async">
+          <img src="../assets/img/coradian-v1.1-chat.webp?v=2026-12-09d" width="824" height="1830" alt="The Coradian conversation, drawn from the app's own layout — the v1.1.2 layout, unchanged through v1.1.9: the question 내 노트에 비트코인 얘기 있어? in a bordered bubble on the right, one quiet tool line reading 노트 검색 중 · ok under a search glyph, the answer in mono cyan with its 12.4s · Qwen3.5-2B-Q4_K_M line under it, a second question 그 노트 요약해줘, then a streaming answer with a small 22dp hypercube turning beside the word 답변 중, and a stop square in the input pill" loading="lazy" decoding="async">
           <figcaption>The conversation · a tool line, an answer, and the small mark</figcaption>
         </figure>
         <div class="prose">
@@ -841,7 +865,7 @@ vault moves with it</span></pre>
       <div class="sec-head">
         <span class="idx">05 / THE NETWORK</span>
         <h2>One permission, and what it pays for</h2>
-        <p>v1.0.0 declared no <span class="mono">INTERNET</span> permission at all. v1.1.0 added it and v1.1.8 keeps
+        <p>v1.0.0 declared no <span class="mono">INTERNET</span> permission at all. v1.1.0 added it and v1.1.9 keeps
           it, for two jobs, both of which you start — and the notes stay where they were.</p>
       </div>
 
@@ -867,7 +891,7 @@ vault moves with it</span></pre>
           <h3>The vault</h3>
           <p>Notes are read and written in <span class="mono">filesDir/vault/</span> and are never uploaded. No account is
             created, nothing is synced, no telemetry is sent and the app writes no logs. Inference happens on the phone's
-            GPU or CPU in this process; a question and its answer do not leave the phone.</p>
+            CPU in this process; a question and its answer do not leave the phone.</p>
         </div>
       </div>
 
@@ -885,7 +909,7 @@ vault moves with it</span></pre>
           <p class="kicker">Coradian</p>
           <h3>Where the words actually live</h3>
           <div class="row"><span>Your notes</span><b>filesDir/vault/*.md</b></div>
-          <div class="row"><span>AI</span><b>a GGUF model on the phone's GPU or CPU</b></div>
+          <div class="row"><span>AI</span><b>a GGUF model on the phone's CPU</b></div>
           <div class="row"><span>Offline</span><b>the mode it is built for</b></div>
           <div class="row"><span>Export</span><b>a ZIP in the drawer, always</b></div>
           <div class="row"><span>Leaving</span><b>copy the folder</b></div>
@@ -911,26 +935,25 @@ vault moves with it</span></pre>
       <div class="two-col">
         <div>
           <ul class="checks steps">
-            <li><b>Download</b> <span class="mono">coradian-v1.1.8.apk</span> from
-              <a href="https://github.com/CoreJBH/coradian/releases/tag/v1.1.8" rel="noopener">Releases</a> — v1.1.8,
-              versionCode 10, <span class="mono">28,326,672 bytes</span>.</li>
+            <li><b>Download</b> <span class="mono">coradian-v1.1.9.apk</span> from
+              <a href="https://github.com/CoreJBH/coradian/releases/tag/v1.1.9" rel="noopener">Releases</a> — v1.1.9,
+              versionCode 11, <span class="mono">8,010,512 bytes</span>.</li>
             <li><b>Allow “install unknown apps”</b> for the app you open it with, then install. Android 8.0 (API 26)
               or newer, <span class="mono">arm64-v8a</span> only — there is no x86_64 build, so it will not install on
               an Intel Chromebook or an x86 emulator.</li>
-            <li><b>Upgrading from v1.1.7</b> needs no uninstall — nor from v1.1.6, v1.1.5, v1.1.4, v1.1.3, v1.1.2, v1.1.1, v1.1.0 or v1.0.0: the APK is signed with the
+            <li><b>Upgrading from v1.1.8</b> needs no uninstall — nor from v1.1.7, v1.1.6, v1.1.5, v1.1.4, v1.1.3, v1.1.2, v1.1.1, v1.1.0 or v1.0.0: the APK is signed with the
               same release key, so it installs over the old one. The vault is untouched (same folder, same
               <span class="mono">.md</span> files, same links) and the 1.2 GB
               <span class="mono">Qwen3.5-2B-Q4_K_M</span> already on the phone is the model it runs, so there is
-              nothing to download again. An order the drawer already saved is left as it was. GPU acceleration stays
-              on by default: it asks for eight layers now, and a driver that refuses them ends the turn on the CPU
-              instead of closing the app.</li>
-            <li><b>Leave GPU acceleration on</b> (Settings → GPU acceleration). v1.1.7 closed at the first question on
-              the Galaxy device it was tried on; v1.1.8 is the build that catches that failure — the exception is
-              caught inside the native call, the model is loaded again without GPU layers, and the answer arrives,
-              with the settings line reading <span class="mono">GPU failed — running on the CPU</span>. Switching it
-              off still works and still answers on the CPU, four threads. Neither path has been run on an arm64 device
-              in this build; see Limits.</li>
-            <li><b>The APK carries no model</b> — both engines are inside the 27.01 MB, but the weights are not. The
+              nothing to download again. An order the drawer already saved is left as it was, and the GPU
+              settings section is simply gone instead of switched off.</li>
+            <li><b>A smaller install, the same answers</b> — v1.1.9 is 20 MB lighter because the Vulkan backend is not
+              in it: on the Galaxy device v1.1.8 was tried on, the offload was slower than the CPU, made the UI
+              stutter and the phone warm, and returned broken tokens when a driver path went wrong. A turn now cannot
+              reach a GPU driver at all. That the CPU-only engine answers on that phone was not re-observed for this
+              build — no arm64 device was available — so what is certain is the code path, which is the one v1.1.8
+              already ran with the switch off; see Limits.</li>
+            <li><b>The APK carries no model</b> — both engines are inside the 7.64 MB, but the weights are not. The
               model shop downloads one you choose (the default is about 1.2 GB), or you import a
               <span class="mono">.gguf</span> you already have.</li>
             <li><b>The drawer (&#9776;)</b> holds the folder tree with create, rename, move, delete and
@@ -947,23 +970,24 @@ vault moves with it</span></pre>
 
         <div class="verify">
           <div class="verify-head">
-            <h3>SHA-256 · coradian-v1.1.8.apk</h3>
+            <h3>SHA-256 · coradian-v1.1.9.apk</h3>
             <button class="copy" type="button" data-copy="apk-sha">copy</button>
           </div>
           <p class="mono" style="margin:0">Check this before you install. If the hash differs, the file is not the
             build that was published.</p>
           <div class="hash">
-            <code id="apk-sha">02f17a457f9561d57c3acf032732863bad2a72e794e2f4a1e62b367643dcf1ac</code>
+            <code id="apk-sha">916677f96dd4c8c469494bf54c0c5ca53fc98a34c1fea66106c8ef9032e53bc8</code>
           </div>
-          <pre class="cmd wrap"><span class="p">$</span> sha256sum coradian-v1.1.8.apk
-02f17a457f9561d57c3acf032732863bad2a72e794e2f4a1e62b367643dcf1ac</pre>
-          <pre class="cmd wrap"><span class="p">$</span> apksigner verify --print-certs coradian-v1.1.8.apk
+          <pre class="cmd wrap"><span class="p">$</span> sha256sum coradian-v1.1.9.apk
+916677f96dd4c8c469494bf54c0c5ca53fc98a34c1fea66106c8ef9032e53bc8</pre>
+          <pre class="cmd wrap"><span class="p">$</span> apksigner verify --print-certs coradian-v1.1.9.apk
 <span class="p">#</span> signer CN=Coradian, OU=Mobile, O=Coradian, L=Gumi, C=KR · v2 scheme · RSA 4096
 <span class="p">#</span> certificate SHA-256 1a5e1aec517513901bbee5683f7ae4bc500ca7e3567c95bf9eacdfa8a6d59e6e
-<span class="p">#</span> com.corejbh.coradian · versionCode 10 · label Coradian</pre>
-          <p class="mono" style="margin:16px 0 0">279 JVM unit tests pass on this tree — the same 279 v1.1.7 shipped,
-            because v1.1.8 changes C++ and the engine's load and decode paths (the exception handling sits behind
-            JNI, and the Kotlin side of it is a retry the suite cannot drive without a device). They
+<span class="p">#</span> com.corejbh.coradian · versionCode 11 · label Coradian</pre>
+          <p class="mono" style="margin:16px 0 0">279 JVM unit tests pass on this tree — the same 279 v1.1.8 shipped,
+            because v1.1.9 removes a native backend and the Kotlin around it, and the suite had no GPU-only test to
+            change; the settings screen losing a section and the engine losing a retry path are not things a JVM test
+            can hold without a device. They
             include v1.1.5's 271 and eight more for
             <span class="mono">DrawerMotion</span>'s release rule (a fifth of the width in either direction, a flick
             either way, and the same release asked of an open drawer and a closed one), on top of
@@ -975,7 +999,7 @@ vault moves with it</span></pre>
             backlink index, the tesseract's silhouette over a full turn, the drawer's saved order, vault file CRUD
             including the rename rewrite, the ZIP round trip with its path-traversal rejection, the tool-call parser,
             the thinking prefill and the streaming filter, the model ranking and the Office and PDF readers — and
-            <span class="mono">:app:lintDebug</span> reports 0 errors (25 warnings) before the APK is built. It is
+            <span class="mono">:app:lintDebug</span> reports 0 errors (24 warnings) before the APK is built. It is
             signed with the Coradian release key, never the debug key: the build stops rather than produce an unsigned
             artifact.</p>
         </div>
@@ -993,7 +1017,7 @@ vault moves with it</span></pre>
       </div>
       <div class="limits">
         <div class="limit"><h3>The stills are drawings</h3><p>Every image on this page is measured from the Compose sources and drawn from them — the layout is unchanged since v1.1.2 — with no phone held up to a camera for this release. Layout, colour and the tesseract's geometry come from the code; how warm the phone gets and how long the first token takes are not measured numbers on this page, because nothing here timed them. The chat still's 12.4s line is a placeholder number.</p></div>
-        <div class="limit"><h3>The GPU path is caught, not observed</h3><p>No arm64 device was available to this build: the exception handling, the fusion switch, the eight layers and the thread ceiling are in the shipped code and in the <span class="mono">.so</span>, but that a particular Adreno now completes a GPU turn was not observed here. What is certain is the failure mode — if the driver still refuses, the exception is caught and the turn is answered on the CPU. The offload is deliberately small now: eight layers off a Qwen3.5-class model leave most of the arithmetic on the CPU, so GPU mode is not dramatically faster than v1.1.7 was meant to be; the gain that matters here is a crashless and cooler phone. Heat was not measured with a thermometer — the thread ceiling is the change that removes the six-core burn, and how warm the back of the phone gets in a long session is an observation, not a number from this build host. Vulkan 1.2 is still the floor: below it, and on Android 8 and 9, the app runs on the CPU. The NDK's <span class="mono">glslc</span> is shaderc v2022.3, so the cooperative-matrix, integer-dot-product, bf16 and fp4 shader variants are not generated — the baseline shaders are, and a device that needs the others reports them unsupported.</p></div>
+        <div class="limit"><h3>The CPU engine was not re-run on a device</h3><p>No arm64 device was available to this build: that the phone now asks and answers without a GPU is the path it already ran whenever the switch was off in v1.1.8, and the shipped library contains no GPU backend — no <span class="mono">ggml_backend_vk</span>, no <span class="mono">GGML_VK_DISABLE_*</span>, no <span class="mono">nativeGpuDevice</span> string — but the removal itself was not re-observed on hardware here. What is certain is what the build contains, not a stopwatch. Smaller is not faster: taking Vulkan out does not speed the CPU path up, and the gain is the 20 MB and the class of crash that came with the backend. Heat was not measured with a thermometer; the four-thread ceiling is unchanged from v1.1.8 and is still the fix that removes the six-core burn.</p></div>
         <div class="limit"><h3>The gesture is tested, not felt</h3><p>The gesture was tested on the JVM, not on a phone: the composition, the gesture arithmetic and the menu's anchor are fixed in code, and the touch slop, the fifth of a width, the flick and the abandoned vertical drag are unit tests. “The drawer follows a thumb” and “the menu opens under the button” were not reported by the v1.1.7 device test either — that run was about the GPU. The system back gesture still owns the left edge of the screen; the drawer no longer depends on touching it.</p></div>
         <div class="limit"><h3>arm64-v8a only</h3><p>There is no x86_64 build, so the app does not install on an x86 emulator or an Intel Chromebook. The native engines are the reason.</p></div>
         <div class="limit"><h3>A small model, answering</h3><p>A 2B model at <span class="mono">Q4_K_M</span> is a phone-sized model: it is useful over notes it just read and unreliable outside them. The tools are what keep it honest, and the limits are why it needs them. A model that genuinely writes Hanja is narrowed by the prompt and the repetition penalty, but only the byte fix guarantees the <span class="mono">?</span>.</p></div>
@@ -1021,12 +1045,12 @@ vault moves with it</span></pre>
       <nav class="foot-links" aria-label="Footer">
         <a href="../">CoreJBH</a>
         <a href="https://github.com/CoreJBH/coradian" rel="noopener">Source</a>
-        <a href="https://github.com/CoreJBH/coradian/releases/tag/v1.1.8" rel="noopener">Releases</a>
+        <a href="https://github.com/CoreJBH/coradian/releases/tag/v1.1.9" rel="noopener">Releases</a>
         <a href="https://github.com/CoreJBH/coradian/issues" rel="noopener">Issues</a>
       </nav>
     </div>
     <div class="foot-note">
-      <span>Coradian v1.1.8 · com.corejbh.coradian · Android 8.0+</span>
+      <span>Coradian v1.1.9 · com.corejbh.coradian · Android 8.0+</span>
       <span>this page loads nothing from another host · no cookies · no analytics</span>
     </div>
   </div>
