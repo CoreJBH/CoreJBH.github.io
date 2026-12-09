@@ -1,10 +1,21 @@
 <!DOCTYPE html>
+<!--
+  Coradian landing page — the current release, and nothing else.
+  This page describes what Coradian is at the version it ships today: the version badge, download link,
+  APK size, SHA-256, signer, test and lint counts, and the feature spec in the present tense.
+  There is deliberately no patch log here: no per-version paragraphs, no before/after figures, no
+  "upgrading from" list. When a release ships, update the version and versionCode, the size and hash,
+  the counts, and only the spec sentences the release actually changed. What each release changed
+  belongs in CoreJBH/coradian's release notes.
+  Images carry version-neutral filenames (coradian-welcome.gif, coradian-flow.gif, coradian-chat.webp),
+  so a new render replaces a file instead of adding another version to the folder.
+-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coradian — a Markdown vault with an on-device agent</title>
-<meta name="description" content="Coradian keeps every note as a plain .md file under filesDir/vault/, with [[WikiLinks]], #tags and backlinks. v1.1.11 is the launch mark: drawAppMark() drew the back card from x 36 while the launcher icon draws it from x 30, so the second card's left strip was missing; the mark now centres on what it paints, x 30–78 and y 25–83 — 48 × 58, the launcher icon's own ratio — at 132 dp. v1.1.10's Fast switch is still in the chat bar: on, one turn is capped at 384 tokens, the vault excerpt shrinks, the web lookup is left out and the engine may take six threads. The vault is searched and the matching notes are put in front of the model, whisper.cpp transcribes voice memos and .docx/.hwpx/.pdf text is read locally. One permission — INTERNET — for a model you chose and an optional DuckDuckGo lookup; note text never leaves the phone.">
+<meta name="description" content="Coradian keeps every note as a plain .md file under filesDir/vault/, in a folder tree you shape, with [[WikiLinks]], #tags and backlinks rebuilt from the files. A llama.cpp Qwen3.5-2B agent runs on the phone's CPU: it searches the vault, reads and writes the notes, and answers in one or two sentences in Fast mode. whisper.cpp transcribes voice memos and .docx/.hwpx/.pdf text is read locally. One permission — INTERNET — for a model you chose and an optional DuckDuckGo lookup; note text never leaves the phone.">
 <meta name="author" content="CoreJBH">
 <meta name="theme-color" content="#05080F">
 <meta name="color-scheme" content="dark">
@@ -15,7 +26,7 @@
 <meta name="apple-mobile-web-app-title" content="CoreJBH">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Coradian — a Markdown vault with an on-device agent">
-<meta property="og:description" content="Notes are .md files in filesDir/vault/, and a llama.cpp model reads and writes them. v1.1.11 fixes the launch: the splash drew the back card from x 36 while the launcher icon draws it from x 30, so the second card had lost its left strip and the mark was centred on the gap's box; it is now 30–78 × 25–83, 48 × 58, the launcher icon's own ratio. v1.1.10's Fast switch is still in the chat bar: on, a turn is capped at 384 tokens, the vault excerpt shrinks, the web lookup is left out and the engine may take six threads. The vault is searched so the matching notes sit in front of the model before it answers. One permission: INTERNET, for a model you chose and an optional web search.">
+<meta property="og:description" content="Notes are .md files in filesDir/vault/, and a llama.cpp model on the phone's CPU reads and writes them. The vault is searched so the matching notes sit in front of the model before it answers, whisper.cpp turns a voice memo into a note, and Office and PDF text is read locally. One permission: INTERNET, for a model you chose and an optional web search. Note text never leaves the phone.">
 <meta property="og:url" content="https://corejbh.github.io/coradian/">
 <meta property="og:image" content="https://corejbh.github.io/assets/img/og-coradian.png?v=2026-12-10b">
 <meta name="twitter:card" content="summary_large_image">
@@ -67,20 +78,16 @@
           <h1 class="wordmark">Coradian</h1>
         </div>
         <p class="lead" style="margin-top:20px">A notes app whose notes are files, with an agent that runs on the phone beside them.
-          Every note is a real Markdown file under <span class="mono">filesDir/vault/</span>, and a
-          <span class="mono">llama.cpp</span> model on the phone reads that folder — on the phone's CPU, four threads,
-          with no GPU backend in the build at all: v1.1.9 took Vulkan out after the phone it was measured on ran it
-          slower than the CPU, warm, and into broken tokens, and the APK went from 27.01 MB to 7.64 MB with it. It answers from
-          the vault after searching it and putting the matching notes in front of the model, so the answer starts from the
-          file that holds it, and it can write a note back as an ordinary <span class="mono">.md</span> file. v1.1.10 adds one
-          control: a <span class="mono">Fast</span> switch in the chat bar that makes the next answer cheaper — 384 tokens
-          instead of 1,024, a shorter vault excerpt, no web lookup, and up to six threads instead of four. Off, nothing about
-          the app has changed. v1.1.11 adds no control at all: it fixes the mark the launch shows — the back card was drawn
-          from x 36 while the launcher icon draws it from x 30, so the second card's left strip was gone, and the mark was
-          centred on the gap's 44.4 × 60.2 box rather than the 48 × 58 it paints. It is now x 30–78, y 25–83 at 132 dp, the
-          launcher icon's own rectangle. The APK asks for one
-          permission — <span class="mono">INTERNET</span> — which pays for a model you chose to download and a DuckDuckGo lookup while
-          <span class="mono">Web</span> is on. The notes themselves never leave the phone.</p>
+          Every note is a real Markdown file under <span class="mono">filesDir/vault/</span>, in a folder tree you shape,
+          with <span class="mono">[[WikiLinks]]</span>, <span class="mono">#tags</span> and backlinks rebuilt from the files.
+          A <span class="mono">llama.cpp</span> model on the phone's CPU reads that folder — the CPU is the engine, there is no
+          GPU backend in the build — and it answers from the vault after searching it and putting the matching notes in front
+          of the model, so the answer starts from the file that holds it; it can write a note back as an ordinary
+          <span class="mono">.md</span> file too. <span class="mono">Fast</span> is one tap for a shorter, cheaper answer.
+          <span class="mono">whisper.cpp</span> turns a voice memo into a note, and <span class="mono">.docx</span>,
+          <span class="mono">.hwpx</span> and <span class="mono">.pdf</span> text is read locally. The APK asks for one
+          permission — <span class="mono">INTERNET</span> — which pays for a model you chose to download and a DuckDuckGo
+          lookup while <span class="mono">Web</span> is on. The notes themselves never leave the phone.</p>
         <div class="actions">
           <a class="btn btn-primary" href="https://github.com/CoreJBH/coradian/releases/download/v1.1.11/coradian-v1.1.11.apk" rel="noopener">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
@@ -98,7 +105,7 @@
       </div>
 
       <figure class="hero-shot">
-        <img src="../assets/img/coradian-v1.1.9-welcome.gif?v=2026-12-09n" width="412" height="915" alt="The Coradian launch and home screen, drawn from the app's own layout at v1.1.9, in the app's own English strings: the dual-card mark on pure black with CORADIAN under it and a 120dp hairline filling in cyan, then the home screen — a sidebar glyph at the left of the top bar and a plus and a menu at the right, a 108dp cyan hypercube line drawing turning slowly at the centre of the field, the line How can I help you? typing itself below it, and the slim input pill at the bottom hinting Ask, or search your notes" fetchpriority="high" decoding="async">
+        <img src="../assets/img/coradian-welcome.gif?v=2026-12-10c" width="412" height="915" alt="The Coradian launch and home screen, drawn from the app's own layout in the app's own English strings: the dual-card mark on pure black with CORADIAN under it and a 120dp hairline filling in cyan, then the home screen — a sidebar glyph at the left of the top bar and a plus and a menu at the right, a 108dp cyan hypercube line drawing turning slowly at the centre of the field, the line How can I help you? typing itself below it, and the slim input pill at the bottom hinting Ask, or search your notes" fetchpriority="high" decoding="async">
         <figcaption>The launch · the mark, the hairline, then the welcome line typing itself</figcaption>
       </figure>
     </div>
@@ -132,10 +139,10 @@
           its title, deleting one deletes it, and saving replaces the file in a single atomic step — so a note is never
           half-written, and nothing can drift from what is on disk because nothing else holds a copy.</p>
         <p>Opening the vault reads the folder. The app starts with an empty vault — the home screen is a blank canvas,
-          so nothing is written for you and the first note is yours. A vault that already exists is never touched: the
-          four samples v1.0.0 seeded stay exactly where they were, and an upgraded vault appears at the root of the new
-          drawer. Search is an AND over the words you type, tested against each note's title, path and body, with the
-          number of notes left beside the field. There is no account screen, because there is no account.</p>
+          so nothing is written for you and the first note is yours. A vault that already exists is never touched: its
+          notes stay exactly where they were, and the drawer opens on the folder tree it already is. Search is an AND
+          over the words you type, tested against each note's title, path and body, with the number of notes left beside
+          the field. There is no account screen, because there is no account.</p>
         <p>The drawer is a view of that tree, and its order is yours: drag a note by the handle at its right
           edge within its folder, or a folder within its parent, and the drawer keeps the order — in the app's own
           preferences, per folder, never in the notes. Anything the saved order does not mention falls in
@@ -157,10 +164,8 @@
           </dl>
           <p class="mono" style="color:var(--muted);font-size:11.5px;letter-spacing:.06em;margin-top:18px">
             both engines are vendored under app/src/main/cpp, with their licences in the APK — the two native libraries
-            are 4.11 MB (4,308,096 bytes, the one v1.1.10 rebuilt for <span class="mono">nativeSetThreads</span> and v1.1.11
-            did not touch) and
-            0.86 MB of the 7.64 MB. The Vulkan backend, the compute shaders its build compiled and the 18 MB of Vulkan
-            and SPIR-V headers it needed went with v1.1.9, which is the 19.37 MB this APK lost to v1.1.8's 27.01 MB
+            are 4.97 MB of the 7.64 MB. There is no GPU backend and no Vulkan header in the build; the model the agent
+            runs is not in the APK either.
           </p>
         </div>
 
@@ -190,8 +195,7 @@ vault moves with it</span></pre>
         <span class="idx">02 / THE AGENT</span>
         <h2>A model on the phone's CPU, five tools over the vault</h2>
         <p>Nothing is loaded while you browse notes. The first question loads the model, and the engine it loads into
-          is the CPU — there is no GPU backend in the library to choose instead: v1.1.9 removed Vulkan after the phone
-          it was measured on ran it slower than the CPU, warm, and into broken tokens. An answer runs on four threads —
+          is the CPU — there is no GPU backend in the library to choose instead. An answer runs on four threads —
           six while <span class="mono">Fast</span> is on — one core left to the UI. The drawer's
           <span class="mono">AI OFF</span> frees the model again.</p>
       </div>
@@ -202,466 +206,114 @@ vault moves with it</span></pre>
             own cores — no inference server, no API key, no per-token bill. It is called only when you ask something:
             the cube on the home screen turns while a model is actually generating, and it is the whole status
             indicator.</p>
-          <p>v1.1.1 is mostly about that engine. v1.1.0 shipped llama.cpp <span class="mono">b6300</span>, which knows
-            the <span class="mono">qwen</span>, <span class="mono">qwen2</span>, <span class="mono">qwen3</span> and
-            <span class="mono">qwen3moe</span> architectures but not the <span class="mono">qwen35</span> that
-            <span class="mono">unsloth/Qwen3.5-2B-GGUF</span> declares: the 1.2 GB download was intact, and the first
-            question came back as <span class="mono">모델을 불러오지 못했습니다</span>. This build puts the engine on
-            <span class="mono">llama.cpp v1.1.1</span>, which reads <span class="mono">qwen35</span>,
-            <span class="mono">qwen35moe</span> and <span class="mono">qwen3next</span> — so the file v1.1.0 already
-            put on the phone is the file that loads, and there is nothing to download again. A failure that remains now
-            names its cause: an empty file, a saved web page, an architecture this build cannot read, a model too large
-            for the phone's memory — and the engine's own words are appended to the generic one.</p>
-          <p>v1.1.2 is about the answer that engine gives. Qwen3.5 opens every turn with a reasoning block, and
-            <span class="mono">llama.cpp</span> applies a GGUF template through
-            <span class="mono">llama_chat_apply_template</span>, which reads a Qwen3.5 template as plain ChatML and so
-            never asks it for <span class="mono">enable_thinking=false</span>. On the phone the question
-            <span class="mono">회사 비밀번호좀</span> spent 42 seconds and the whole 512-token budget inside that block
-            and reached neither a tool call nor a Korean word. This build closes the block before the model writes a
-            single token: the assistant header is followed by the empty, already-closed block —
-            <span class="mono">&lt;think&gt;\n\n&lt;/think&gt;\n\n</span>, which is what Qwen's own template
-            writes when thinking is off — so generation starts on the tool call or on the answer. Which models get it
-            comes from the GGUF header — <span class="mono">qwen3</span>, <span class="mono">qwen35</span>,
-            <span class="mono">qwen3next</span>, <span class="mono">qwen3moe</span>,
-            <span class="mono">qwen3vl</span> — not from a list of file names that could drift.</p>
-          <p><span class="mono">ThinkFilter</span> is the second line of defence behind the prompt: it drops
-            <span class="mono">&lt;think&gt; … &lt;/think&gt;</span> while the tokens are still arriving, holds back a
-            tag split across pieces, and drops a block that never closes instead of printing half a thought. A turn now
-            has <span class="mono">1024</span> tokens instead of 512 — room for a tool call and its reply in one go —
-            and a turn that ends without visible text says so in one line
-            (<span class="mono">모델이 답을 쓰지 못하고 끝났습니다…</span>) instead of leaving a blank bubble. The empty
-            turn, the filter and the prefill each have unit tests.</p>
-          <p>v1.1.3 is about what the model holds before it writes. On the phone the question
-            <span class="mono">회사 비밀번호좀</span> was answered from nothing — no tool call, no note, a Hanja and
-            two <span class="mono">?</span> where syllables should have been — although the note that held the answer
-            was in the vault. The search now runs before the answer: <span class="mono">NoteSearch</span> matches the
-            query with spaces removed (<span class="mono">음속측정기사용법</span> finds
-            <span class="mono">음속측정기 사용법</span>), strips the particle or filler on the end of a word
-            (<span class="mono">비밀번호좀</span>, <span class="mono">비밀번호는</span>,
-            <span class="mono">사용법은</span>), weights the long words of a chatty question, and ranks an exact title
-            over a substring in title, path or body over shared character pairs, so a reordered question still finds
-            the note. <span class="mono">VaultStore.search</span> goes through it, which makes the
-            <span class="mono">search_notes</span> tool and the context the engine injects one matcher.
-            <span class="mono">VaultContext</span> puts the top notes — up to three, about 3,000 characters, path and
-            text — in front of the model, with the rest of the vault as a list of paths, and the conversation is
-            re-fitted with the model's own tokenizer (1,600 characters, then 800, then names only) until a 1,024-token
-            answer and a 400-token tool result fit the 4,096-token window. The model no longer has to decide to
-            search; it starts with the note in front of it and can still call every tool as before.</p>
-          <p>v1.1.4 is about where the model runs. <span class="mono">GGML_VULKAN=ON</span> compiles ggml's Vulkan
-            backend into <span class="mono">libcoradian_llama.so</span>, with the compute shaders compiled at build
-            time by the NDK's own <span class="mono">glslc</span> and carried inside the library — nothing is compiled
-            or fetched on the phone. With the GPU switch on (its default) and a Vulkan device present, the whole model
-            is offloaded (<span class="mono">n_gpu_layers = 99</span>, which llama.cpp clamps to the model's layer
-            count) and KQV goes with it. If that load fails — a driver out of memory, a quantisation the shaders do
-            not cover — the weights are loaded again on the CPU and the answer is computed there, so a GPU that cannot
-            take the model does not fail the question. Settings → GPU acceleration says which one is working:
-            <span class="mono">Vulkan · &lt;device&gt;</span> when the GPU has the weights,
-            <span class="mono">GPU failed — running on the CPU</span> after a fallback, and
-            <span class="mono">No Vulkan GPU — running on the CPU</span> on a phone without one. Switching it off
-            releases the model, which is then loaded on the CPU at the next question. The backend needs Vulkan 1.2: a
-            phone below it registers no device and stays on the CPU, and Android 8 and 9 keep working because the one
-            Vulkan 1.1 call the backend made directly — <span class="mono">vkGetPhysicalDeviceFeatures2</span>, which
-            the API-26 loader does not export — now goes through the dispatcher the backend already builds. The JNI ABI
-            is 4: <span class="mono">nativeLoad</span> takes the layer count and
-            <span class="mono">nativeGpuDevice()</span> reports the device.</p>
-          <p>What the hand does changed with it. The drawer was an <span class="mono">AnimatedVisibility</span> over a
-            boolean in v1.1.3 — it could appear and disappear, but there was nothing to drag, so a left-to-right swipe
-            did nothing. It is now one surface whose position is a single value: a finger pulls it out from a
-            <span class="mono">24.dp</span> edge on the home screen, a release settles it open or closed, the scrim
-            follows it, and a drag left on the drawer puts it back — a note keeps its own horizontal gestures. The
-            hypercube stopped snapping once per revolution: the tilt ran at 0.7, 0.5 and 0.35 times an angle that
-            wrapped at 2π, so it never returned to where it started and jumped every twenty-four seconds. Every motion
-            is now a whole multiple of a quarter turn and the phase wraps at <span class="mono">8π</span>, where the
-            projection closes on itself, and <span class="mono">TesseractMarch</span> hands one advancing phase to
-            every mark — so a mark rebuilt between <span class="mono">생각 중</span> and
-            <span class="mono">답변 중</span> continues the turn instead of restarting it. A note you create now
-            opens in the editor: v1.1.3 fired the callback while the vault snapshot was still being rebuilt, the route
-            found no note and dropped you home; the snapshot is rebuilt before the callback runs, from the drawer and
-            the top bar alike, the folder the drawer happened to show is not carried over, and the drawer closes as the
-            editor opens. Asking a question no longer freezes the screen either: the vault snapshot and the ranked
-            search run on <span class="mono">Dispatchers.Default</span> instead of the caller's thread.</p>
-          <p>v1.1.5 is a one-bug hotfix for what that drawer left behind. The scrim was composed in every state and
-            only switched off with <span class="mono">clickable(enabled = false)</span> while the drawer was closed —
-            and a disabled Compose <span class="mono">clickable</span> still keeps its pointer input node, consuming the
-            down event instead of letting it fall through. A transparent <span class="mono">fillMaxSize()</span> layer
-            sat over the home screen, and every tap, long press and scroll ended on it. The app was never frozen;
-            nothing under it could be reached. Now the scrim and the panel are composed only while the drawer is open,
-            a finger is down on them, or part of the panel is still on screen, and the scrim's
-            <span class="mono">clickable</span> is attached only while the drawer is open instead of being disabled.
-            The v1.1.4 drag also ran the wrong way: progress is <span class="mono">0</span> when the drawer is open
-            and <span class="mono">1</span> when it is off screen, so a rightward drag has to subtract from it — v1.1.4
-            added it, which pushed a closed drawer against the <span class="mono">1</span> clamp, and the edge swipe could
-            only ever move a drawer that was already open. <span class="mono">DrawerMotion.afterDrag</span> subtracts
-            and clamps to <span class="mono">0..1</span>, and the drag is accumulated inside the gesture instead of
-            read back from a launched <span class="mono">snapTo</span>, so a fast swipe no longer reads a stale value.
-            Nothing else moved: Vulkan, JNI ABI 4, the vault, the agent and the arm64-only packaging are as v1.1.4 had
-            them.</p>
-          <p>v1.1.6 is what a thumb found. The drawer could only be pulled out from a <span class="mono">24.dp</span>
-            strip on the very left edge of the home screen — too small to find, and the strip lay on top of the sidebar
-            button, so most of the button's touch went to an invisible drag surface; on a One UI phone the system's back
-            gesture takes a swipe that starts there before the app sees it. <span class="mono">VaultDrawer</span> now
-            wraps the page instead of covering it, so the gesture that opens it has the whole screen as its touch
-            surface: a rightward swipe anywhere on the home screen pulls the drawer out, from the first pixel of
-            movement. The gesture claims nothing until a finger crosses the touch slop, so a tap still reaches the
-            button under it; a mostly vertical drag is abandoned unconsumed, so the note list and the chat still scroll;
-            a drag another gesture already took ends it, and text fields keep their cursor drag. About a fifth of the
-            drawer's width — roughly <span class="mono">64.dp</span> — opens it, a flick opens it from less, closing
-            works the same from the other end, and <span class="mono">DrawerMotion</span> holds both numbers with the
-            unit tests behind them. The sidebar button is a <span class="mono">48 × 48 dp</span> target around the
-            same <span class="mono">24.dp</span> mark in the same place. The <span class="mono">⋮</span> menu was a
-            sibling of the top bar inside a box at the start of the screen's column, so Material anchored the popup to
-            the left edge: tapping <span class="mono">⋮</span> in the top-right corner opened the menu at the top-left.
-            It now lives in the box that wraps the glyph, so it opens under the button that was touched.</p>
-          <p>The other half of v1.1.6 is why an answer came out as <span class="mono">lasazine …
-            12-12-12-12-…</span> for 76 seconds. The model was not the problem and neither was the sampler — the
-            arithmetic under it was. Three fast paths in ggml-vulkan are wrong on mobile Adreno and Mali drivers, and
-            each one turns a small model's numbers into noise rather than into a crash: <b>FP16</b> storage and compute,
-            which the backend picks on mobile when it can, and which a small model's logits overrun; the <b>4 × 8
-            integer dot product</b>, whose layout some of these drivers execute wrongly; and <b>cooperative
-            matrices</b>, which they support only partially. The engine sets
-            <span class="mono">GGML_VK_DISABLE_F16</span>,
-            <span class="mono">GGML_VK_DISABLE_INTEGER_DOT_PRODUCT</span> and
-            <span class="mono">GGML_VK_DISABLE_COOPMAT</span> before <span class="mono">llama_backend_init()</span> —
-            the only moment ggml-vulkan reads them, while it registers its devices — so the Vulkan path computes in FP32
-            on the plain shaders: slower than half precision, and an answer instead of a token loop. The settings screen
-            says so. There was a second, quieter path to the same noise. With
-            <span class="mono">n_gpu_layers = 0</span> llama.cpp still took <b>every</b> registered backend when
-            <span class="mono">model_params.devices</span> was null, and kept the Vulkan device for the model's host
-            buffers and graph, so turning GPU acceleration off did not keep the model off the GPU driver — a CPU turn ran
-            through Vulkan anyway. <span class="mono">nativeLoad</span> now passes an empty, null-terminated device list
-            when no layer is offloaded, which leaves the model built and run on the CPU backend alone. GPU acceleration
-            stays on by default; it now means the same thing it says. Nothing else moved: the JNI ABI (4), the vault,
-            the agent and the arm64-only packaging are as v1.1.5 had them.</p>
-          <p>v1.1.7 is one line the phone read wrong. On a Galaxy device with v1.1.6, Settings → GPU
-            acceleration said <span class="mono">No Vulkan GPU — running on the CPU</span> while the Adreno was
-            registered with the Vulkan backend all along: the engine did offload when it was asked, and only the
-            line that names the device looked at the wrong list.
-            <span class="mono">nativeGpuDevice()</span> walked the devices
-            <span class="mono">llama_backend_init()</span> registered and accepted one only when it was
-            <span class="mono">GGML_BACKEND_DEVICE_TYPE_GPU</span>, but ggml-vulkan classifies a device by where
-            its memory lives: a discrete card is that type, and an integrated GPU — every Adreno, Mali and
-            Xclipse a phone carries, sharing host memory with the CPU — is
-            <span class="mono">GGML_BACKEND_DEVICE_TYPE_IGPU</span>. On the hardware this app ships to, the loop
-            matched nothing and returned an empty string, which the settings screen renders as “No Vulkan GPU”.
-            Both types are a GPU now, and the name it shows is the device <b>description</b> —
-            <span class="mono">Adreno (TM) 730</span>, the model the phone's driver reports — rather than the
-            backend's own <span class="mono">Vulkan0</span>, which tells the user nothing about the hardware in
-            their hand; the backend's device name is the fallback when a driver offers no description, and the
-            empty string is never chosen. Nothing else moved: the three Vulkan safe-math variables, the empty
-            device list at <span class="mono">n_gpu_layers = 0</span>, the JNI ABI (4), the vault, the agent and
-            the arm64-only packaging are as v1.1.6 had them, and GPU acceleration stays on by default.</p>
-          <p>Then the fix was tried on a phone. With the GPU found, the offload v1.1.6 could not reach ran for the first
-            time — <span class="mono">n_gpu_layers = 99</span> with
-            <span class="mono">offload_kqv = true</span> — and on a Galaxy device the first question closed the app:
-            a native crash, not an error message. With GPU acceleration off the same question was answered on the CPU,
-            which ran up to six threads and left the phone warm on a long answer. That crash and that heat are what
-            <b>v1.1.8</b> changes.</p>
-          <p>v1.1.8 is what that phone found. Nothing on the Kotlin side had a chance to react: ggml-vulkan is written
-            against <span class="mono">vulkan.hpp</span>'s throwing API, and a pipeline an Adreno driver refuses
-            surfaces as a C++ exception out of
-            <span class="mono">createComputePipeline(...).value</span>, not as a return code; a C++ exception leaving
-            a JNI method calls <span class="mono">std::terminate()</span>, so the app disappeared with
-            <span class="mono">SIGABRT</span> before <span class="mono">AiEngine</span>'s CPU fallback could run. The
-            fallback was written; it was simply never reached.
-            <span class="mono">nativeGpuDevice()</span>, <span class="mono">nativeLoad()</span>,
-            <span class="mono">nativeGenerate()</span> and <span class="mono">nativeFree()</span> now each sit inside
-            <span class="mono">catch (const std::exception &amp;)</span> plus <span class="mono">catch (...)</span>.
-            A load that fails records the exception's own words in <span class="mono">g_last_problem</span> — the
-            settings screen shows them through <span class="mono">nativeLastError()</span> — frees whatever model and
-            context it had already allocated (that cleanup is caught too, because a driver that just failed can fail
-            again on the way down), and returns <span class="mono">0</span>, which is the value
-            <span class="mono">AiEngine.load()</span> already read as “the GPU refused it, load again on the CPU”. A
-            decode that throws returns the existing <span class="mono">DECODE_FAILED</span> marker with its busy flag
-            and sampler chain released by scope guards, so a throw mid-answer neither leaks nor leaves the engine
-            busy. A model that loads onto the GPU and then fails its first
-            <span class="mono">llama_decode</span> is reloaded without GPU layers by
-            <span class="mono">reloadOnCpu()</span> — not <span class="mono">unload()</span>, which would cancel the
-            very turn asking for the retry — and the same round runs again, once per turn, with Settings reading
-            <span class="mono">GPU failed — running on the CPU</span> instead of the answer being an error.</p>
-          <p>Three more driver paths are taken out on the way in.
-            <span class="mono">GGML_VK_DISABLE_FUSION=1</span> joins the three safe-math variables set before
-            <span class="mono">llama_backend_init()</span>, because a fused pipeline is built from the shapes of two
-            tensors and that is where the Adreno rejected one; the offload is <span class="mono">GPU_LAYERS = 8</span>
-            instead of 99, so a fraction of a Q4_K_M's shader set is exercised and the layers left on the CPU are the
-            ones the phone already ran fine with the GPU switched off; and
-            <span class="mono">cparams.offload_kqv = false</span> keeps the KV cache in system memory — a phone's GPU
-            shares the phone's RAM, so moving it there buys no memory and is one more allocation the driver can fail.
-            The heat was the other half: <span class="mono">(availableProcessors() - 1).coerceIn(2, 6)</span> pinned
-            every big core on a modern Galaxy, so the ceiling is <span class="mono">CPU_THREADS_MAX = 4</span> — one core
-            left to the UI, prefill still quick, and no cluster held at full clock for the whole answer.</p>
-          <p>v1.1.9 is what that GPU cost. Eight layers and a fallback were measured on a Galaxy device and lost:
-            slower than the CPU on the same file, a stuttering UI, a warm phone, and repeated tokens when a driver
-            path went wrong — 20 MB of APK and a class of crash for a slower answer. The backend is not in the build
-            any more. The <span class="mono">CORADIAN_VULKAN</span> block is deleted from the JNI project, and
-            <span class="mono">GGML_VULKAN</span> is forced <span class="mono">OFF</span> rather than left at its
-            default, because a build directory configured by v1.1.8 still carries
-            <span class="mono">GGML_VULKAN:BOOL=ON</span> in its CMake cache — with the default, that stale entry
-            would have won and the backend would have come back silently. The 18 MB of Vulkan and SPIR-V headers
-            under <span class="mono">app/src/main/cpp/third_party</span> are gone with it, so the build no longer
-            needs the NDK's <span class="mono">glslc</span> for ggml's compute shaders or a host C++ compiler to
-            generate them.</p>
-          <p>On the JNI side, <span class="mono">nativeGpuDevice()</span> and the four
-            <span class="mono">GGML_VK_DISABLE_*</span> variables it guarded are removed, and
-            <span class="mono">nativeLoad()</span> no longer takes a layer count: it sets
-            <span class="mono">n_gpu_layers = 0</span> and an explicit CPU-only device list, so llama.cpp cannot
-            choose a device on its own even if one is ever registered again. What stayed is the reason those guards
-            existed — the <span class="mono">try</span>/<span class="mono">catch</span> around load, generate and
-            free, <span class="mono">BusyGuard</span> and <span class="mono">SamplerGuard</span>, the
-            <span class="mono">DECODE_FAILED</span> marker: a C++ exception crossing the JNI boundary still calls
-            <span class="mono">std::terminate()</span>, and the engine is still third-party C++. The settings screen
-            lost its GPU section, its toggle, the <span class="mono">gpuEnabled</span> preference and the six GPU
-            strings in all three languages, and <span class="mono">CPU_THREADS_MAX</span> stays 4 — the thread
-            ceiling was a heat fix, not a GPU one. The JNI ABI is 5, so a stale v1.1.8
-            <span class="mono">libcoradian_llama.so</span> beside v1.1.9 Kotlin is reported as a mismatch instead of
-            crashing at the first question. And the numbers: the APK 28,326,672 → 8,010,512 bytes, the engine library
-            24,624,264 → 4,307,152. It is smaller, not faster.</p>
-          <p>The other half is why a letter arrived broken. Korean is three bytes per syllable and a byte-level
-            tokenizer hands them over in pieces; half a character through
-            <span class="mono">NewStringUTF</span> became <span class="mono">?</span>. The new
-            <span class="mono">utf8.h</span> holds an unfinished UTF-8 sequence back until the next token finishes
-            it, and a character the model never finishes is dropped rather than shown as a mark. Strings now cross
-            JNI as UTF-16 through <span class="mono">NewString</span> rather than
-            <span class="mono">NewStringUTF</span>, so a 4-byte character survives too and an unpaired surrogate
-            becomes <span class="mono">U+FFFD</span>; <span class="mono">tools/utf8_test.cpp</span> compiles the same
-            header on the host and checks split syllables, split emoji, the round trip and the surrogate. The prompt
-            then asks for Korean only — no 한자, no Chinese words — to answer from the notes it was given, to add
-            nothing they do not say, and never to claim a search that did not happen; a repetition penalty of
-            <span class="mono">1.1</span> over the last 256 tokens stops a small model that starts looping in Chinese
-            characters.</p>
-          <p>v1.1.10 is one control, and what it costs. <span class="mono">Fast</span> sits beside the sidebar mark at
-            the start of the chat bar as a <span class="mono">26.dp</span> capsule — a bolt glyph, the word and a hairline
-            border, the dimmest thing in the bar when it is off and the one piece of cyan you just touched when it is on —
-            and the area a thumb taps is the bar's full <span class="mono">48.dp</span>, because v1.1.5 learned that a
-            <span class="mono">24.dp</span> mark is half the target a thumb can find. The capsule exists only while the
-            agent is on: with <span class="mono">AI OFF</span> there is no answer to shorten, and the bar keeps its three
-            glyphs. It is off by default, so a question gets the full answer until you ask for speed, and the choice is
-            remembered in <span class="mono">fast_mode</span> — a restart comes back in the mode you left. A tap posts a
-            banner in the user's language (<span class="mono">빠른 모드 켜짐 · 한두 문장, 웹 검색 없음</span>), because a
-            26 dp control has no room to explain itself.</p>
-          <p>On, one turn costs less in the four places a turn spends. The answer is capped at
-            <span class="mono">FAST_MAX_NEW_TOKENS = 384</span> instead of 1,024 — and the same number reserves context,
-            so fitting the conversation reserves the answer it will actually write — with one instruction line asking for
-            one or two short sentences from what the model already has. The vault excerpt budgets drop from
-            <span class="mono">3000 / 1600 / 800 / 0</span> characters to <span class="mono">1200 / 600 / 0</span>, so the
-            search still runs and its hits still travel with the question, as a short page instead of three notes. The
-            tool-result reserve falls from 400 to 280 tokens. And
-            <span class="mono">webAllowed(webEnabled, fast) = webEnabled &amp;&amp; !fast</span> takes the lookup out of the
-            turn: <span class="mono">web_search</span> refuses at <span class="mono">AgentTools</span> before a request is
-            made, and the prompt says the web is unavailable instead of offering a call that would wait. The standing
-            <span class="mono">Web</span> switch in Settings is not touched — only this turn goes without it.</p>
-          <p>More threads reach a model that is already loaded. <span class="mono">FAST_CPU_THREADS_MAX = 6</span> sits
-            above the default <span class="mono">CPU_THREADS_MAX = 4</span>, and
-            <span class="mono">threadsFor(cores, fast) = (cores - 1).coerceIn(2, ceiling)</span> still leaves one core with
-            the UI — a four-core phone gets three in either mode. The count is fixed when a llama context starts, so the
-            mode is pushed into that context with a new JNI call, <span class="mono">nativeSetThreads</span> &rarr;
-            <span class="mono">llama_set_n_threads</span>, instead of freeing and loading a gigabyte of weights to change
-            one number. The call is a no-op while a generation owns the context, and
-            <span class="mono">applyFastMode()</span> at the view model stands aside on a try-lock while a turn is in
-            flight; the turn applies its own mode at its next round. The JNI ABI marker moves to 6 because the bridge
-            gained a function, so a stale v1.1.9 library beside v1.1.10 Kotlin is reported as a mismatch instead of
-            failing at the first question. Nothing else moved: the <span class="mono">try</span>/<span class="mono">catch</span>
-            on every path across JNI, <span class="mono">BusyGuard</span> and <span class="mono">SamplerGuard</span>, the
-            <span class="mono">ThinkingMode</span> prefill and <span class="mono">ThinkFilter</span>, the three-round tool
-            loop and <span class="mono">CPU_THREADS_MAX = 4</span> as the default path are as v1.1.9 had them. The
-            numbers: 287 unit tests, the same 0 lint errors (25 warnings).</p>
-          <p>v1.1.11 is the mark the launch shows. <span class="mono">drawAppMark()</span> read the vector's
-            <span class="mono">M36,25</span> as the back card's left edge, but in
-            <span class="mono">ic_launcher_foreground.xml</span> that point is the start of the top-left corner arc on a
-            rectangle whose left edge is <span class="mono">x 30</span>: the card was drawn 34 wide instead of 40, and
-            the six-unit strip that shows behind the front card — the whole of the layered look at splash size — was
-            gone, so the splash showed one flat card with a thin lid on top of it. It was also centred on the gap's
-            rectangle, <span class="mono">44.4 × 60.2</span>, rather than on what the three shapes paint,
-            <span class="mono">48 × 58</span>, which left the mark slightly small and off-centre inside its box. The
-            shapes and the box are named constants on <span class="mono">AppMark</span> now — back
-            <span class="mono">30–70 × 25–75, r 6</span>, gap <span class="mono">35.8–80.2 × 30.8–85.2, r 7</span>,
-            front <span class="mono">38–78 × 33–83, r 6</span>, and <span class="mono">LEFT 30</span>,
-            <span class="mono">TOP 25</span>, <span class="mono">RIGHT 78</span>,
-            <span class="mono">BOTTOM 83</span>, <span class="mono">WIDTH 48</span>,
-            <span class="mono">HEIGHT 58</span>, <span class="mono">ASPECT 48/58</span> — and
-            <span class="mono">drawAppMark()</span> reads them instead of carrying its own copies, so the Kotlin and
-            the vector cannot drift apart the way they did. <span class="mono">AppMark.frame(width, height)</span> is
-            the whole placement as a pure function: the largest uniform scale that fits, centred. At the splash's
-            132 dp the box is 109.2 dp wide — 218 px at 2x — instead of 97.4 dp (195 px), and the drawn height is the
-            full 132 dp instead of 128.8 dp, which is the same box <span class="mono">tools/generate-icons.py</span>
-            has always used for the legacy PNGs (<span class="mono">BACK_CARD = (30, 25, 70, 75, 6)</span>). Nothing
-            else moved: versionCode 13, and the APK is the same 8,010,512 bytes as v1.1.10 with the same two native
-            libraries, because the change is Kotlin in the dex and not an engine rebuild. The numbers: 296 unit tests
-            (v1.1.10's 287 and nine in <span class="mono">ui/AppMarkTest.kt</span>), the same 0 lint errors
-            (25 warnings).</p>
-          <p>What it can do is a fixed, small set of tools over the vault and the web. The model proposes the call, the
-            app runs it and hands back the result, and each call appears in the conversation as one quiet line rather
-            than a panel. A note the model writes is a normal file: it opens in the editor, renames, moves and deletes
-            like any other.</p>
-          <p>The model itself comes from the shop — Hugging Face GGUF repositories ranked against the memory the phone
+          <p>The model comes from the shop — Hugging Face GGUF repositories ranked against the memory the phone
             actually has, with the reason the top row won printed beside its star. The default is
             <span class="mono">Qwen3.5-2B-Q4_K_M</span>, about 1.2 GB, and a <span class="mono">.gguf</span> you already
-            have can be imported instead.</p>
-          <p>The look is the release's other half: pure <span class="mono">#000000</span>, one cyan for every letter and
-            every line, no grids or statistics bar, one line of welcome text under the mark and a slim pill at the
-            bottom. v1.1.1 redrew the mark as what it always claimed to be — sixteen corners, thirty-two struts, a
-            rotation in x–w with a slow y–w drift, <span class="mono">d4 = 2.8</span> and
-            <span class="mono">d3 = 4.0</span>, <span class="mono">#00E5FF</span> far and
-            <span class="mono">#2CEBFF</span> near — and v1.1.2 makes it a line: <span class="mono">108.dp</span>
-            instead of 176, a <span class="mono">1.05.dp</span> pen instead of 1.9, the halo at 0.03 and the glow
-            passes turned down, so on <span class="mono">#000000</span> it reads as a drawing rather than a lit cage.
-            The same projection, at <span class="mono">26.dp</span> with a <span class="mono">0.85.dp</span> pen and no
-            halo, turns in the assistant row beside <span class="mono">생각 중</span> while the model has the question
-            and has not spoken; a <span class="mono">22.dp</span> one turns under the streaming answer with
-            <span class="mono">답변 중</span>. The three dots are gone. A model that is actually loading says
-            <span class="mono">모델 불러오는 중</span> for that moment, and the welcome line is printed once, not
-            twice. The old projection collapsed those sixteen corners into four once a revolution and drew a flat square
-            with an X through it; a unit test sweeps a full turn and refuses any angle that does. It drifts at
-            0.26 rad/s while idle and 0.34 rad/s while a model answers — the mark says “working” with a breath of
-            glow, not by spinning — and the splash is the app's own icon, fading into a home screen whose cube is
-            already drawing underneath it. The launcher icon is the v1.0.0 dual-card mark redrawn at 82%, so it sits at
-            the same weight as the sibling apps.</p>
-          <p>Small things moved with it: the welcome line types itself once per launch, a new note opens in the editor
-            rather than the preview, and the input pill is just an input — the <span class="mono">웹 켜짐</span> switch
-            moved into Settings, where <span class="mono">Web</span> is still on by default.</p>
+            have can be imported instead. Its header is parsed out of a 256 KiB window before a gigabyte is mapped, and a
+            download is checked before it is renamed into place: no HTML, no short body, the first four bytes
+            <span class="mono">GGUF</span>. A failure names its cause — an empty file, a saved web page, an architecture
+            this build cannot read, a model too large for the phone's memory — and the engine's own words are appended to
+            the generic one.</p>
+          <p>An answer starts from the vault rather than from a decision to search it. <span class="mono">NoteSearch</span>
+            matches the query with spaces removed (<span class="mono">음속측정기사용법</span> finds
+            <span class="mono">음속측정기 사용법</span>), strips the particle or filler on the end of a word
+            (<span class="mono">비밀번호좀</span>, <span class="mono">비밀번호는</span>, <span class="mono">사용법은</span>),
+            weights the long words of a chatty question, and ranks an exact title over a substring in title, path or body
+            over shared character pairs, so a reordered question still finds the note. <span class="mono">VaultContext</span>
+            then puts the top notes — up to three, about 3,000 characters, path and text — in front of the model, with the
+            rest of the vault as a list of paths, and the conversation is re-fitted with the model's own tokenizer
+            (1,600 characters, then 800, then names only) until a 1,024-token answer and a 400-token tool result fit the
+            4,096-token window. The model no longer has to decide to search; it starts with the note in front of it and
+            can still call every tool as before.</p>
+          <p>The tools are five and fixed: <span class="mono">search_notes</span>, <span class="mono">read_note</span>,
+            <span class="mono">create_note</span>, <span class="mono">append_note</span> and
+            <span class="mono">web_search</span>. The model proposes the call, the app runs it and hands back the result,
+            and each call appears in the conversation as one quiet line rather than a panel. A note the model writes is a
+            normal file: it opens in the editor, and renames, moves and deletes like any other.</p>
+          <p>An answer is an answer, not a thought. Qwen3.5 opens every turn with a reasoning block, and the prompt closes
+            that block before the model writes a single token — the assistant header is followed by the empty,
+            already-closed block <span class="mono">&lt;think&gt;\n\n&lt;/think&gt;\n\n</span>, which is what Qwen's own
+            template writes when thinking is off — so generation starts on the tool call or on the answer.
+            <span class="mono">ThinkFilter</span> is the second line behind it: it drops
+            <span class="mono">&lt;think&gt; … &lt;/think&gt;</span> while the tokens are still arriving, holds back a tag
+            split across pieces, and drops a block that never closes instead of printing half a thought. A turn has
+            <span class="mono">1024</span> tokens — room for a tool call and its reply in one go — and a turn that ends
+            without visible text says so in one line (<span class="mono">모델이 답을 쓰지 못하고 끝났습니다…</span>) instead
+            of leaving a blank bubble.</p>
+          <p>Korean survives the round trip. A syllable is three bytes and a byte-level tokenizer hands them over in
+            pieces, so <span class="mono">utf8.h</span> holds an unfinished sequence until the next token finishes it, and
+            a character the model never finishes is dropped rather than shown as a mark; strings cross JNI as UTF-16
+            through <span class="mono">NewString</span>, so a 4-byte character survives too. The prompt asks for Korean
+            only — no 한자, no Chinese words — to answer from the notes it was given, to add nothing they do not say, and
+            never to claim a search that did not happen; a repetition penalty of <span class="mono">1.1</span> over the
+            last 256 tokens stops a small model that starts looping in Chinese characters.</p>
+          <p><span class="mono">Fast</span> is a trade, one tap at a time. A <span class="mono">26.dp</span> capsule
+            beside the sidebar mark at the start of the chat bar — a bolt glyph, the word and a hairline border, the
+            dimmest thing in the bar when it is off and the one piece of cyan you just touched when it is on, inside a
+            touch box the bar's full <span class="mono">48.dp</span> — makes the next answer cheaper: the answer is capped
+            at <span class="mono">384</span> tokens instead of 1,024, the vault excerpt is one short page instead of three
+            notes (<span class="mono">1200 / 600 / 0</span> characters), <span class="mono">web_search</span> is left out
+            of the turn even while <span class="mono">Web</span> is on in Settings, and the engine may take six threads
+            instead of four. It is off by default, remembered across restarts in <span class="mono">fast_mode</span>, and
+            composed only while the agent is on. The six threads are the heat the default four are there to avoid, so on a
+            phone that throttles Fast can be slower than the default after the first minute.</p>
+          <p>The look is the other half: pure <span class="mono">#000000</span>, one cyan for every letter and every
+            line, no grids or statistics bar, one line of welcome text under the mark and a slim pill at the bottom. The
+            mark is a hypercube — sixteen corners, thirty-two struts, a rotation in x–w with a slow y–w drift,
+            <span class="mono">d4 = 2.8</span> and <span class="mono">d3 = 4.0</span>,
+            <span class="mono">#00E5FF</span> far and <span class="mono">#2CEBFF</span> near — drawn at
+            <span class="mono">108.dp</span> with a <span class="mono">1.05.dp</span> pen, so on black it reads as a
+            drawing rather than a lit cage. A <span class="mono">26.dp</span> copy turns in the assistant row beside
+            <span class="mono">생각 중</span> while the model has the question and has not spoken, and a
+            <span class="mono">22.dp</span> one turns under the streaming answer with <span class="mono">답변 중</span>.
+            Every motion is a whole multiple of a quarter turn on a phase that wraps at <span class="mono">8π</span>,
+            where the projection closes on itself, and one advancing phase is handed to every mark — so a mark rebuilt
+            between <span class="mono">생각 중</span> and <span class="mono">답변 중</span> continues the turn instead of
+            restarting it. The splash is the app's own icon, the launcher icon is the dual-card mark at 82%, and the
+            welcome line types itself once per launch.</p>
         </div>
         <figure class="shot" style="max-width:330px">
-          <img src="../assets/img/coradian-v1.1.9-flow.gif?v=2026-12-09n" width="412" height="915" alt="The Coradian drawer opening over the home screen and a question answered, drawn from the app's own layout at v1.1.9 in the app's own English strings: a 292dp panel slides in behind a 0.55 scrim, headed CORADIAN with a close glyph, two lit pills reading AI ON and Qwen3.5-2B-Q4_K_M, a rounded search field hinted Search titles and content, and a folder tree with Research and Journal expanded over Bitcoin Research, Cypherpunk Manifesto, 2026-12-08, Welcome to Coradian and Markdown Syntax, each row with a six-dot grip handle; the panel closes, the question Any Bitcoin notes in my vault? types itself into the pill, and the conversation answers — a small turning mark beside Thinking, one quiet tool line Searching notes · Bitcoin, the answer streaming in with Answering under it and 12.4s · Qwen3.5-2B-Q4_K_M when it settles, the send arrow a stop square while it works" loading="lazy" decoding="async">
+          <img src="../assets/img/coradian-flow.gif?v=2026-12-10c" width="412" height="915" alt="The Coradian drawer opening over the home screen and a question answered, drawn from the app's own layout in the app's own English strings: a 292dp panel slides in behind a 0.55 scrim, headed CORADIAN with a close glyph, two lit pills reading AI ON and Qwen3.5-2B-Q4_K_M, a rounded search field hinted Search titles and content, and a folder tree with Research and Journal expanded over Bitcoin Research, Cypherpunk Manifesto, 2026-12-08, Welcome to Coradian and Markdown Syntax, each row with a six-dot grip handle; the panel closes, the question Any Bitcoin notes in my vault? types itself into the pill, and the conversation answers — a small turning mark beside Thinking, one quiet tool line Searching notes · Bitcoin, the answer streaming in with Answering under it and 12.4s · Qwen3.5-2B-Q4_K_M when it settles, the send arrow a stop square while it works" loading="lazy" decoding="async">
           <figcaption>The drawer, then a question · both drawn from the app's layout</figcaption>
         </figure>
       </div>
 
-      <figure class="shot" style="max-width:640px;margin:34px auto 0">
-        <img src="../assets/img/coradian-v1.1.11-splash.png?v=2026-12-10a" width="1038" height="716" alt="Two enlargements of the same region of the Coradian splash, rendered at 412 × 915 dp and 2x: on the left the v1.1.10 mark — a cyan front card with a thin teal lid above it, the back card's left edge missing; on the right the v1.1.11 mark — a teal back card whose wide left and top edge shows behind the same cyan front card" loading="lazy" decoding="async">
-        <figcaption>The launch mark, before and after · a render, not a capture</figcaption>
-      </figure>
+      <p class="mono" style="color:var(--muted);font-size:11.5px;letter-spacing:.06em;margin-top:26px;line-height:1.9">
+        every picture on this page is a drawing of the layout, measured from the Compose sources — none is a capture of
+        an installed build. The two that move were rendered frame by frame at 412 × 915 dp and 25 frames a second, with
+        the mark turning at the 0.26 rad/s <span class="mono">Tesseract.kt</span> drifts at and the welcome line typed at
+        the 28 ms a character the screen uses. Both predate the <span class="mono">Fast</span> capsule, which no picture
+        here shows.
+      </p>
 
-      <div class="spec-grid" style="margin-top:30px">
-        <article class="spec reveal">
-          <p class="sym">AppMark · 30–78 × 25–83</p>
-          <h3>The splash is the launcher icon</h3>
-          <p>The back card is <span class="mono">x 30–70, y 25–75, r 6</span>, the gap
-            <span class="mono">35.8–80.2 × 30.8–85.2, r 7</span> cut out of it, the front card
-            <span class="mono">38–78 × 33–83, r 6</span> — the three shapes
-            <span class="mono">ic_launcher_foreground.xml</span> draws on its 108 × 108 canvas, named once on
-            <span class="mono">AppMark</span> and read by <span class="mono">drawAppMark()</span>. The tight box is
-            what they paint, <span class="mono">48 × 58</span>; the gap's larger rectangle only removes pixels, so it
-            is not in the box. At the splash's <span class="mono">132.dp</span> the mark is 109.2 dp wide and the full
-            132 dp tall, centred on the screen's own column — the icon the launcher shows, drawn by the same numbers.</p>
-          <span class="where">ui/SplashScreen.kt · AppMark · drawAppMark() · res/drawable/ic_launcher_foreground.xml</span>
-        </article>
+      <div class="two-col" style="margin-top:38px">
+        <figure class="shot" style="max-width:330px">
+          <img src="../assets/img/coradian-chat.webp?v=2026-12-10c" width="824" height="1830" alt="The Coradian conversation, drawn from the app's own layout: the question 내 노트에 비트코인 얘기 있어? in a bordered bubble on the right, one quiet tool line reading 노트 검색 중 · ok under a search glyph, the answer in mono cyan with its 12.4s · Qwen3.5-2B-Q4_K_M line under it, a second question 그 노트 요약해줘, then a streaming answer with a small 22dp hypercube turning beside the word 답변 중, and a stop square in the input pill" loading="lazy" decoding="async">
+          <figcaption>The conversation · a tool line, an answer, and the small mark</figcaption>
+        </figure>
+        <div class="prose">
+          <p>What the agent does is easiest to see in a conversation. The question goes out, the model asks for a tool,
+            the line <span class="mono">노트 검색 중 · ok</span> is the whole of the tool's report, and the answer arrives
+            in Korean — no <span class="mono">&lt;think&gt;</span>, no English reasoning, no wall of tags. Under a
+            streaming answer a <span class="mono">22.dp</span> hypercube turns beside <span class="mono">답변 중</span>,
+            where the three dots used to sit; before the first token the same row is a <span class="mono">26.dp</span> mark
+            beside <span class="mono">생각 중</span>.</p>
+          <p>Nothing in that still is a capture of a phone: the layout, the type sizes and the mark's geometry are
+            measured from the Compose sources and drawn, as the rest of the page's images are. The elapsed
+            <span class="mono">12.4s</span> is the one number there that is a placeholder.</p>
+        </div>
+      </div>
 
-        <article class="spec reveal">
-          <p class="sym">AppMarkTest · 9 tests</p>
-          <h3>A box measured, not eyeballed</h3>
-          <p>Nine JVM tests on <span class="mono">AppMark.frame()</span> and the shapes: the box is still the tight box
-            of all three, the back card keeps the <span class="mono">x 30</span> it is drawn with, the gap never
-            enlarges the box, the aspect is <span class="mono">48 × 58</span>, a tall canvas and a wide one each fill
-            one axis and centre the other, nothing the mark draws lands outside the canvas at 132 dp at any density,
-            one axis is always filled exactly, and the proportions hold at every canvas size. A card moved without the
-            box following fails the build rather than shipping small.</p>
-          <span class="where">ui/AppMarkTest.kt · AppMark.frame(width, height)</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">FastToggle &middot; 26 dp</p>
-          <h3>A mode of the next answer, not a setting</h3>
-          <p>One capsule beside the sidebar mark, at the start of the chat bar: the bolt, the word
-            <span class="mono">Fast</span> and a hairline border. Off it is the dimmest thing in the bar
-            (<span class="mono">Ink.Dim</span>); on, it fills with 12% cyan and its border and text go
-            <span class="mono">Ink.Cyan</span>. The capsule is <span class="mono">26.dp</span> tall so it reads as a
-            label, and the box a thumb taps is the bar's <span class="mono">48.dp</span> — the v1.1.5 lesson, a 24 dp
-            mark being half a target. The bolt is a drawn glyph on the 24-unit grid the rest of the icons use, at
-            <span class="mono">11.dp</span> inside the capsule, so no icon font or vector asset is added to the APK.
-            With <span class="mono">AI OFF</span> the capsule is not composed at all.</p>
-          <span class="where">ui/HomeScreen.kt &middot; FastToggle &middot; ui/Glyphs.kt &middot; Glyph.BOLT &middot; ui/Strings.kt (EN &middot; KO &middot; JA)</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">FAST_MAX_NEW_TOKENS &middot; 384</p>
-          <h3>A turn that spends less in four places</h3>
-          <p>384 tokens instead of 1,024, used for the answer cap and for the context reservation, so the conversation
-            is fitted to the answer it will actually write. One instruction line asks for one or two short sentences
-            from what the model already has. The vault excerpt budgets are
-            <span class="mono">1200 / 600 / 0</span> characters instead of <span class="mono">3000 / 1600 / 800 / 0</span>,
-            and the tool-result reserve 280 tokens instead of 400. <span class="mono">webAllowed</span> keeps
-            <span class="mono">web_search</span> out of the turn, so no request is made and nothing waits on one.</p>
-          <span class="where">ai/AiEngine.kt &middot; ai/Prompt.kt &middot; ai/AgentTools.kt &middot; ai/FastModeTest.kt</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">nativeSetThreads &middot; 6</p>
-          <h3>More threads, without a reload</h3>
-          <p><span class="mono">FAST_CPU_THREADS_MAX = 6</span> against the default
-            <span class="mono">CPU_THREADS_MAX = 4</span>, through
-            <span class="mono">threadsFor(cores, fast) = (cores - 1).coerceIn(2, ceiling)</span> — one core still stays
-            with the UI. A llama context fixes its thread count when it starts, so the mode is pushed into the loaded
-            context with <span class="mono">nativeSetThreads</span> &rarr;
-            <span class="mono">llama_set_n_threads</span> instead of freeing a gigabyte of weights to change one number;
-            the call is a no-op while a generation owns the context, and
-            <span class="mono">applyFastMode()</span> stands aside on a try-lock while a turn is in flight.</p>
-          <span class="where">ai/AiEngine.kt &middot; ai/LlamaBridge.kt &middot; llama-jni/coradian_llama.cpp</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">GGML_VULKAN · OFF, FORCE</p>
-          <h3>The GPU backend is not in the build</h3>
-          <p>The <span class="mono">CORADIAN_VULKAN</span> block is deleted from the JNI project, and
-            <span class="mono">GGML_VULKAN</span> is pinned <span class="mono">OFF</span> with
-            <span class="mono">FORCE</span> rather than left at its default: a build directory configured by v1.1.8
-            still carries <span class="mono">GGML_VULKAN:BOOL=ON</span> in its CMake cache, and a default would have
-            lost to that entry and brought the backend back. The 18 MB of Vulkan and SPIR-V headers under
-            <span class="mono">app/src/main/cpp/third_party</span> are removed with it, so no build needs the NDK's
-            <span class="mono">glslc</span> or a host C++ compiler for ggml's shader generator. The library is
-            4,308,096 bytes instead of 24,624,264 and holds no <span class="mono">ggml_backend_vk</span>, no
-            <span class="mono">GGML_VK_DISABLE_*</span> and no <span class="mono">nativeGpuDevice</span> string.</p>
-          <span class="where">llama-jni/CMakeLists.txt · third_party/ removed · libcoradian_llama.so 4,308,096 bytes</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">catch (const std::exception &amp;)</p>
-          <h3>A JNI call that cannot kill the process</h3>
-          <p>A C++ exception crossing the JNI boundary calls <span class="mono">std::terminate()</span>, and that is
-            how v1.1.7 closed: the Vulkan backend's <span class="mono">vk::SystemError</span> left
-            <span class="mono">nativeLoad()</span> and the app was gone before Kotlin could fall back. The GPU is out
-            of the build now, but the engine is still third-party C++ and the rule has not changed:
-            <span class="mono">nativeLoad()</span>, <span class="mono">nativeGenerate()</span> and
-            <span class="mono">nativeFree()</span> each catch <span class="mono">const std::exception &amp;</span>
-            and <span class="mono">...</span> — the exception's words go to the last-error line, a half-built model is
-            freed inside a catch of its own, and a refused decode returns the
-            <span class="mono">DECODE_FAILED</span> marker the Kotlin side already handles.</p>
-          <span class="where">llama-jni/coradian_llama.cpp · free_partial() · note_problem() · BusyGuard · SamplerGuard</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">CPU_THREADS_MAX · 4 (6 in Fast)</p>
-          <h3>Four threads by default, six when asked</h3>
-          <p>The count was <span class="mono">(availableProcessors() - 1).coerceIn(2, 6)</span>, which on a modern
-            Galaxy is every big core at full clock for the length of an answer — the turn that slowed down halfway
-            through because the phone was hot. The default ceiling is four: one core stays with the UI, prefill is still
-            quick, and the cluster is not held at its top frequency for the whole answer. v1.1.10 lets
-            <span class="mono">Fast</span> raise it to six (<span class="mono">FAST_CPU_THREADS_MAX</span>); that is the
-            same heat, so it is a trade the user makes a tap at a time instead of a default.</p>
-          <span class="where">ai/AiEngine.kt · CPU_THREADS_MAX · FAST_CPU_THREADS_MAX · threadsFor()</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">ABI marker · 6</p>
-          <h3>A stale engine library is caught, not asked</h3>
-          <p>The marker moves with the signatures: <span class="mono">nativeLoad()</span> no longer takes the layer
-            count and <span class="mono">nativeGpuDevice()</span> is gone since 5, and v1.1.10 adds
-            <span class="mono">nativeSetThreads()</span>, so it is 6 — and v1.1.11 touches no native code, so it stays
-            6 with the same library. A v1.1.9
-            <span class="mono">libcoradian_llama.so</span> left beside v1.1.10 Kotlin is reported as an ABI mismatch at
-            startup instead of crashing at the first question or being handed arguments it does not expect.</p>
-          <span class="where">app/src/main/cpp/coradian_abi.c · ai/LlamaBridge.kt · COARDIAN_ABI = 6</span>
-        </article>
-
+      <div class="spec-grid" style="margin-top:34px">
         <article class="spec reveal">
           <p class="sym">VaultDrawer · swipe anywhere</p>
           <h3>The drawer follows the finger</h3>
-          <p>One surface whose position is a value, and now the page is its touch surface: a rightward swipe anywhere
+          <p>One surface whose position is a value, and the whole page is its touch surface: a rightward swipe anywhere
             on the home screen pulls it out, the release settles it open or closed, the scrim fades with it, and a
-            leftward swipe on the drawer or the scrim puts it back. The gesture claims nothing until a finger crosses
-            the touch slop, so a tap still reaches the button under it and a mostly vertical drag still scrolls the
-            note list; a drag another gesture already took ends it. The <span class="mono">24.dp</span> edge strip
-            that sat on top of the sidebar button is gone, and the button itself is a <span class="mono">48 × 48
-            dp</span> target around the same <span class="mono">24.dp</span> mark. Since v1.1.5 nothing of it is
-            composed while it is closed, so a closed drawer leaves the screen underneath every touch it was given.</p>
+            leftward swipe on the drawer or the scrim puts it back. The gesture claims nothing until a finger crosses the
+            touch slop, so a tap still reaches the button under it and a mostly vertical drag still scrolls the note
+            list; a drag another gesture already took ends it. Nothing of it is composed while it is closed, so the screen
+            underneath keeps every touch it is given.</p>
           <span class="where">ui/VaultDrawer.kt · ui/CoradianApp.kt · ui/HomeScreen.kt</span>
         </article>
 
@@ -670,9 +322,9 @@ vault moves with it</span></pre>
           <h3>The drag subtracts, and the release is eager</h3>
           <p>Progress <span class="mono">0</span> is open and <span class="mono">1</span> is one width off screen, so
             <span class="mono">afterDrag</span> returns <span class="mono">from − dx/width</span> clamped to
-            <span class="mono">0..1</span>: a rightward drag pulls a closed drawer out, a leftward drag puts an open
-            one back, and dragging past either end stops there. A release then flips the drawer once it has covered a
-            fifth of its width — <span class="mono">0.22</span>, about 64 dp — or on a flick of
+            <span class="mono">0..1</span>: a rightward drag pulls a closed drawer out, a leftward drag puts an open one
+            back, and dragging past either end stops there. A release then flips the drawer once it has covered a fifth
+            of its width — <span class="mono">0.22</span>, about 64 dp — or on a flick of
             <span class="mono">0.9</span> widths per second, measured from the end the gesture started at, so opening
             and closing feel alike. The same object decides where the drawer starts, which way a release settles and
             whether anything is still on screen, and eighteen unit tests hold all of it.</p>
@@ -680,35 +332,24 @@ vault moves with it</span></pre>
         </article>
 
         <article class="spec reveal">
-          <p class="sym">HomeTopBar · ⋮ anchor</p>
-          <h3>The menu opens under its own button</h3>
-          <p>The <span class="mono">⋮</span> menu was a <span class="mono">DropdownMenu</span> in a box at the start
-            of the screen's column, outside the top bar, so Material anchored the popup to the left edge of the screen:
-            a tap in the top-right corner unfolded the menu at the top-left. It now lives in the box that wraps the
-            glyph, so it opens under the button that was touched — new chat, import, export and settings, where they
-            were always meant to be.</p>
-          <span class="where">ui/HomeScreen.kt · HomeTopBar</span>
+          <p class="sym">search_notes(query) · NoteSearch</p>
+          <h3>The matcher Korean is typed with</h3>
+          <p>The tool returns the notes whose squashed text matches the query — spaces gone, the particle or filler at
+            the end of a word stripped, terms weighted by length — ranked exact title, then a substring in title, path
+            or body, then shared character 2-grams for a reordered question. It is still plain: no embedding index, no
+            server round trip, and the model is told what it got so it can say what it could not find.</p>
+          <span class="where">data/NoteSearch.kt · data/VaultStore.search()</span>
         </article>
 
         <article class="spec reveal">
-          <p class="sym">TesseractMarch · phase wraps at 8π</p>
-          <h3>One phase, every mark</h3>
-          <p>Every motion of the hypercube is a whole multiple of a quarter turn and the phase closes at
-            <span class="mono">8π</span>, where the projection returns to itself — so the tilt no longer jumps once
-            per revolution. A single shared phase advances once per frame and each mark reads it, so the mark under
-            <span class="mono">생각 중</span> and the one under <span class="mono">답변 중</span> are the same turn
-            rather than two restarts.</p>
-          <span class="where">ui/Tesseract.kt · TesseractMarch · TesseractTest</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">NoteOpening · refreshNow()</p>
-          <h3>A new note opens as itself</h3>
-          <p>The editor route resolves its note out of the vault snapshot, so the snapshot is rebuilt before the
-            "open it" callback runs — from the drawer and the top bar alike, with the drawer closing as the editor
-            opens. A created note opens; a note the vault does not hold sends the screen home. The two decisions live
-            in one object, tested without a device.</p>
-          <span class="where">ui/NoteOpening.kt · ui/CoradianViewModel.kt · NoteOpeningTest</span>
+          <p class="sym">VaultContext · before the answer</p>
+          <h3>The note is in front of the model</h3>
+          <p>For every question the vault is searched on the phone and the top three notes travel in the system prompt
+            with their path and text — about 3,000 characters — plus the rest of the vault as a path list. The block is
+            re-fitted with the model's own tokenizer, down to 1,600, 800, then names only, until a 1,024-token answer and
+            a 400-token tool result fit the 4,096-token window. The model no longer has to decide to call
+            <span class="mono">search_notes</span>; it starts with the note in front of it.</p>
+          <span class="where">ai/VaultContext.kt · ai/AiEngine.kt · buildConversation()</span>
         </article>
 
         <article class="spec reveal">
@@ -722,35 +363,43 @@ vault moves with it</span></pre>
         </article>
 
         <article class="spec reveal">
-          <p class="sym">VaultContext · before the answer</p>
-          <h3>The note is in front of the model</h3>
-          <p>For every question the vault is searched on the phone and the top three notes travel in the system prompt
-            with their path and text — about 3,000 characters — plus the rest of the vault as a path list. The block
-            is re-fitted with the model's own tokenizer, down to 1,600, 800, then names only, until a 1,024-token
-            answer and a 400-token tool result fit the 4,096-token window. The model no longer has to decide to call
-            <span class="mono">search_notes</span>; it starts with the note in front of it.</p>
-          <span class="where">ai/VaultContext.kt · ai/AiEngine.kt · buildConversation()</span>
+          <p class="sym">FastToggle · 384 tokens</p>
+          <h3>A mode of the next answer, not a setting</h3>
+          <p>One capsule beside the sidebar mark, at the start of the chat bar: the bolt, the word
+            <span class="mono">Fast</span> and a hairline border, <span class="mono">26.dp</span> tall so it reads as a
+            label, in a touch box the bar's full <span class="mono">48.dp</span>. On, a turn is capped at
+            <span class="mono">FAST_MAX_NEW_TOKENS = 384</span> — used for the answer and for the context reservation, so
+            the conversation is fitted to the answer it will actually write — with one instruction line asking for one or
+            two short sentences from what the model already has, excerpt budgets of
+            <span class="mono">1200 / 600 / 0</span> characters, a tool-result reserve of 280 tokens, no web lookup
+            (<span class="mono">webAllowed = webEnabled &amp;&amp; !fast</span>, refused at
+            <span class="mono">AgentTools</span> before a request is made) and up to six threads through
+            <span class="mono">nativeSetThreads</span> &rarr; <span class="mono">llama_set_n_threads</span> instead of a
+            reload. Off, a question gets the full answer.</p>
+          <span class="where">ui/HomeScreen.kt · ai/AiEngine.kt · ai/AgentTools.kt · ai/FastModeTest.kt</span>
         </article>
 
         <article class="spec reveal">
-          <p class="sym">search_notes(query) · NoteSearch</p>
-          <h3>The matcher Korean is typed with</h3>
-          <p>The tool returns the notes whose squashed text matches the query — spaces gone, the particle or filler
-            at the end of a word stripped, terms weighted by length — ranked exact title, then a substring in title,
-            path or body, then shared character 2-grams for a reordered question. It is still plain: no embedding
-            index, no server round trip, and the model is told what it got so it can say what it could not find.</p>
-          <span class="where">data/NoteSearch.kt · data/VaultStore.search()</span>
+          <p class="sym">CPU_THREADS_MAX · 4 (6 in Fast)</p>
+          <h3>One core stays with the UI</h3>
+          <p>The count is <span class="mono">(cores - 1).coerceIn(2, ceiling)</span> with a default ceiling of four: a
+            four-core phone gets three either way, never fewer than two, and the cluster is not held at its top
+            frequency for the whole answer. <span class="mono">Fast</span> raises the ceiling to
+            <span class="mono">FAST_CPU_THREADS_MAX = 6</span> for the turns the user asks to be quick — the same heat,
+            as a tap rather than as the default. The count is fixed when a llama context starts, so the mode is pushed
+            into the live context instead of freeing a gigabyte of weights to change one number; the call is a no-op
+            while a generation owns the context.</p>
+          <span class="where">ai/AiEngine.kt · CPU_THREADS_MAX · threadsFor() · ai/LlamaBridge.kt</span>
         </article>
 
         <article class="spec reveal">
           <p class="sym">utf8.h · complete_prefix</p>
           <h3>A character held, not printed as ?</h3>
           <p>A Korean syllable is three bytes, and a byte-level tokenizer may hand it over in pieces. The bridge holds
-            an unfinished sequence until the next token finishes it, and a character the model never finishes is
-            dropped rather than shown as a mark. Strings cross JNI as UTF-16 through
-            <span class="mono">NewString</span>, so an emoji survives and an unpaired surrogate becomes
-            <span class="mono">U+FFFD</span>. The same header is compiled on the build host and checked for split
-            syllables, split emoji, the round trip and the surrogate.</p>
+            an unfinished sequence until the next token finishes it, and a character the model never finishes is dropped
+            rather than shown as a mark. Strings cross JNI as UTF-16 through <span class="mono">NewString</span>, so an
+            emoji survives and an unpaired surrogate becomes <span class="mono">U+FFFD</span>. The same header is
+            compiled on the build host and checked for split syllables, split emoji, the round trip and the surrogate.</p>
           <span class="where">app/src/main/cpp/llama-jni/utf8.h · tools/utf8_test.cpp</span>
         </article>
 
@@ -758,28 +407,22 @@ vault moves with it</span></pre>
           <p class="sym">Prompt · repeat 1.1</p>
           <h3>Korean stays Korean, and nothing is invented</h3>
           <p>The system prompt forbids 한자 and Chinese words in a Korean answer and asks for a plain Korean paraphrase
-            when a word does not come. With notes in hand it says to answer from their text, to add nothing they do
-            not say, and never to claim a search or a read that did not happen. A repetition penalty of
-            <span class="mono">1.1</span> over the last 256 tokens breaks a small model out of a loop before it
-            drifts into Chinese characters.</p>
+            when a word does not come. With notes in hand it says to answer from their text, to add nothing they do not
+            say, and never to claim a search or a read that did not happen. A repetition penalty of
+            <span class="mono">1.1</span> over the last 256 tokens breaks a small model out of a loop before it drifts
+            into Chinese characters.</p>
           <span class="where">ai/Prompt.kt · llama-jni/coradian_llama.cpp</span>
         </article>
 
         <article class="spec reveal">
-          <p class="sym">read_note(path)</p>
-          <h3>One file, whole</h3>
-          <p>The note's Markdown comes back as it is on disk — headings, links, tags and all — so the answer is built
-            from the text you wrote rather than from a summary the app cached somewhere else.</p>
-          <span class="where">ai/AgentTools.kt · readNote()</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">create_note · append_note</p>
+          <p class="sym">read_note · create_note · append_note</p>
           <h3>A note it writes is a note</h3>
-          <p>The two writing tools take a title and body, or a path and a paragraph. What they produce is an ordinary
+          <p><span class="mono">read_note</span> returns the Markdown as it is on disk — headings, links, tags and all —
+            so an answer is built from the text you wrote rather than from a summary cached somewhere else. The two
+            writing tools take a title and body, or a path and a paragraph, and what they produce is an ordinary
             <span class="mono">.md</span> file in the folder tree: the drawer lists it, the editor opens it, and you can
             rename or delete it without the app noticing.</p>
-          <span class="where">ai/AgentTools.kt · createNote() · appendNote()</span>
+          <span class="where">ai/AgentTools.kt · readNote() · createNote() · appendNote()</span>
         </article>
 
         <article class="spec reveal">
@@ -793,29 +436,6 @@ vault moves with it</span></pre>
         </article>
 
         <article class="spec reveal">
-          <p class="sym">llama.cpp · qwen35</p>
-          <h3>An engine that reads the file</h3>
-          <p><span class="mono">Qwen3.5-2B-Q4_K_M</span> is a GGUF v3 of 320 tensors declaring
-            <span class="mono">general.architecture = qwen35</span>, and the engine has known that name since app
-            v1.1.1 (llama.cpp <span class="mono">1.1.1</span>). The header — the magic and the architecture — is parsed
-            out of a 256 KiB window before a gigabyte is
-            mapped, a download is checked before it is renamed into place (no HTML, no short body, the first four bytes
-            <span class="mono">GGUF</span>), and the JNI ABI marker is checked so a stale <span class="mono">.so</span> is
-            caught instead of crashing at the first question. Since v1.1.2 the native engines also rebuild whenever
-            their sources change: <span class="mono">ExternalProject_Add</span> for both JNI wrappers runs with
-            <span class="mono">BUILD_ALWAYS ON</span>, so a stamp file can no longer hand the build the previous
-            <span class="mono">libcoradian_*.so</span>. With v1.1.10 the marker is at 6 —
-            <span class="mono">nativeLoad</span> stopped taking the layer count at 5 and the bridge gained
-            <span class="mono">nativeSetThreads</span> — so a stale
-            <span class="mono">.so</span> beside a newer app is caught rather than asked for a number or a call it does
-            not have. v1.1.11 changes neither the bridge nor a native source, and its APK carries the identical
-            <span class="mono">libcoradian_llama.so</span> (4,308,096 bytes, SHA-256
-            <span class="mono">b86f8761ec3ace8db19149c71275ed9ebe2d5f5b7f69533831e8988d915ec6bc</span>) beside the same
-            whisper library.</p>
-          <span class="where">app/src/main/cpp/llama · ai/LlamaBridge.kt · ai/ModelStore.kt</span>
-        </article>
-
-        <article class="spec reveal">
           <p class="sym">Model shop</p>
           <h3>Ranked against the RAM you have</h3>
           <p>The shop scores GGUF repositories on a fit for the device: free memory first, then a
@@ -826,60 +446,15 @@ vault moves with it</span></pre>
         </article>
 
         <article class="spec reveal">
-          <p class="sym">AI OFF</p>
-          <h3>A freed model, and one it cannot reach</h3>
+          <p class="sym">AI OFF · ↻ Refresh</p>
+          <h3>A freed model, and a blank mark</h3>
           <p>Turning the agent off unloads the model and returns the home screen to the note list — no prompt, no cube,
-            no <span class="mono">Fast</span> capsule, just the vault. A conversation lives in memory and ends with the
-            app; there is no chat history to sync, because there is nothing to sync it to.</p>
-          <span class="where">ui/HomeScreen.kt · ai/AiEngine.kt</span>
+            no <span class="mono">Fast</span> capsule, just the vault. The <span class="mono">↻</span> in the top bar
+            appears once there is something to clear: one tap cancels the turn, drops the attachment, empties the
+            transcript and the model's context, and puts the empty mark and the welcome line back. A conversation lives
+            in memory and ends with the app; there is no chat history to sync, because there is nothing to sync it to.</p>
+          <span class="where">ui/HomeScreen.kt · ui/CoradianViewModel.kt · ai/AiEngine.kt</span>
         </article>
-
-        <article class="spec reveal">
-          <p class="sym">↻ Refresh</p>
-          <h3>Back to the blank mark</h3>
-          <p>The <span class="mono">↻</span> in the top bar appears once there is something to clear: one tap cancels
-            the turn, drops the attachment, empties the transcript and the model's context, and puts the empty mark and
-            the welcome line back. A conversation lives in memory either way — closing it is not a delete, because
-            there is nothing kept to delete.</p>
-          <span class="where">ui/HomeScreen.kt · ui/CoradianViewModel.kt · newChat()</span>
-        </article>
-      </div>
-
-      <p class="mono" style="color:var(--muted);font-size:11.5px;letter-spacing:.06em;margin-top:26px;line-height:1.9">
-        every picture on this page is a drawing of the layout, measured from the Compose sources and unchanged since
-        v1.1.2 except for the <span class="mono">Fast</span> capsule v1.1.10 added — which no picture here shows,
-        because all of them predate it — and none is a capture of an installed build. The two that move were rendered
-        frame by frame at v1.1.9: the launch at 25 frames a second, the drawer and the conversation at the same rate, with
-        the mark turning at the 0.26 rad/s <span class="mono">Tesseract.kt</span> drifts at and the welcome line typed at
-        the 28ms a character the screen uses. The launch's app mark was drawn from the launcher vector — the back card
-        from <span class="mono">x 30</span>, which is the rectangle v1.1.11 makes the splash use — but inside a
-        50.2 × 60.2 box, before the fix existed, so that frame is neither a capture of v1.1.10's splash nor a
-        pixel-exact render of v1.1.11's; the before-and-after figure further up is the one drawn from both sets of
-        numbers. The mark in the hero is the tesseract of
-        <span class="mono">Tesseract.kt</span>, <span class="mono">108.dp</span> at a <span class="mono">1.05.dp</span>
-        pen, not a screenshot of a phone. The two that move are drawn in the app's English strings
-        (<span class="mono">Strings.kt</span>, the <span class="mono">EN</span> table); the conversation still below is
-        the same layout in Korean.
-      </p>
-
-      <div class="two-col" style="margin-top:38px">
-        <figure class="shot" style="max-width:330px">
-          <img src="../assets/img/coradian-v1.1-chat.webp?v=2026-12-09d" width="824" height="1830" alt="The Coradian conversation, drawn from the app's own layout — the v1.1.2 layout, unchanged through v1.1.9 and without v1.1.10's Fast capsule: the question 내 노트에 비트코인 얘기 있어? in a bordered bubble on the right, one quiet tool line reading 노트 검색 중 · ok under a search glyph, the answer in mono cyan with its 12.4s · Qwen3.5-2B-Q4_K_M line under it, a second question 그 노트 요약해줘, then a streaming answer with a small 22dp hypercube turning beside the word 답변 중, and a stop square in the input pill" loading="lazy" decoding="async">
-          <figcaption>The conversation · a tool line, an answer, and the small mark</figcaption>
-        </figure>
-        <div class="prose">
-          <p>What the release changes is easiest to see in a conversation. The question goes out, the model asks for a
-            tool, the line <span class="mono">노트 검색 중 · ok</span> is the whole of the tool's report, and the answer
-            arrives in Korean — no <span class="mono">&lt;think&gt;</span>, no English reasoning, no wall of tags.
-            Under a streaming answer a <span class="mono">22.dp</span> hypercube turns beside
-            <span class="mono">답변 중</span>, where the three dots used to sit; before the first token the same row is
-            a <span class="mono">26.dp</span> mark beside <span class="mono">생각 중</span>. Both are the same
-            sixteen-corner projection as the welcome mark, with a <span class="mono">0.85.dp</span> pen and the halo
-            switched off, because a halo the size of a fingertip is only blur.</p>
-          <p>Nothing in that still is a capture of a phone: the layout, the type sizes and the mark's geometry are
-            measured from the Compose sources and drawn, as the rest of the page's images are. The elapsed
-            <span class="mono">12.4s</span> is the one number there that is a placeholder.</p>
-        </div>
       </div>
     </div>
   </section>
@@ -1021,8 +596,8 @@ vault moves with it</span></pre>
       <div class="sec-head">
         <span class="idx">05 / THE NETWORK</span>
         <h2>One permission, and what it pays for</h2>
-        <p>v1.0.0 declared no <span class="mono">INTERNET</span> permission at all. v1.1.0 added it and v1.1.11 keeps
-          it, for two jobs, both of which you start — and the notes stay where they were.</p>
+        <p>Coradian declares <span class="mono">INTERNET</span> for two jobs, both of which you start — and the notes
+          stay where they were.</p>
       </div>
 
       <div class="grid">
@@ -1097,28 +672,17 @@ vault moves with it</span></pre>
             <li><b>Allow “install unknown apps”</b> for the app you open it with, then install. Android 8.0 (API 26)
               or newer, <span class="mono">arm64-v8a</span> only — there is no x86_64 build, so it will not install on
               an Intel Chromebook or an x86 emulator.</li>
-            <li><b>Upgrading from v1.1.10</b> needs no uninstall — nor from v1.1.9, v1.1.8, v1.1.7, v1.1.6, v1.1.5, v1.1.4, v1.1.3, v1.1.2, v1.1.1, v1.1.0 or v1.0.0: the APK is signed with the
-              same release key, so it installs over the old one. The vault is untouched (same folder, same
+            <li><b>Upgrading needs no uninstall</b> — the APK is signed with the same release key every version has
+              used, so it installs over the old one. The vault is untouched (same folder, same
               <span class="mono">.md</span> files, same links) and the 1.2 GB
               <span class="mono">Qwen3.5-2B-Q4_K_M</span> already on the phone is the model it runs, so there is
-              nothing to download again. An order the drawer already saved is left as it was, the GPU settings section
-              stays gone, and <span class="mono">Fast</span> arrives off.</li>
-            <li><b>The launch is the icon</b> — on a phone that is updated, the splash mark gains the left and top
-              edge of the back card it was missing, and its box becomes the launcher icon's 48 × 58, so the mark is
-              a little wider and full height in the same 132 dp. Nothing else in the app was redrawn: the same
-              <span class="mono">8,010,512 bytes</span>, the same two native libraries as v1.1.10, and in the dex the
-              only change is Kotlin — no engine was rebuilt.</li>
+              nothing to download again.</li>
             <li><b>Fast is a trade you switch on</b> — the capsule sits at the start of the chat bar and does nothing
               until it is tapped. On, that turn is capped at 384 tokens instead of 1,024, the vault excerpt is one short
               page instead of three notes, <span class="mono">web_search</span> is left out even while
-              <span class="mono">Web</span> is on in Settings, and the engine may take six threads instead of four;
-              off, the app answers exactly as v1.1.9 did. Six threads is the heat the v1.1.9 notes warned about, so on a
-              phone that throttles Fast can be slower than the default after the first minute. The toggle was not
-              tapped on a device for this build — no arm64 phone was available — so what is certain is the code path and
-              the tests, not a stopwatch; see Limits.</li>
-            <li><b>A smaller install, the same answers</b> — v1.1.9 is 20 MB lighter than v1.1.8 because the Vulkan
-              backend is not in it, and v1.1.11 changes nothing there: the APK is <span class="mono">8,010,512
-              bytes</span> again, with no GPU driver reachable from a turn.</li>
+              <span class="mono">Web</span> is on in Settings, and the engine may take six threads instead of four; off,
+              the app answers with the full budget. Six threads is heat, so on a phone that throttles Fast can be slower
+              than the default after the first minute. See Limits.</li>
             <li><b>The APK carries no model</b> — both engines are inside the 7.64 MB, but the weights are not. The
               model shop downloads one you choose (the default is about 1.2 GB), or you import a
               <span class="mono">.gguf</span> you already have.</li>
@@ -1150,31 +714,13 @@ vault moves with it</span></pre>
 <span class="p">#</span> signer CN=Coradian, OU=Mobile, O=Coradian, L=Gumi, C=KR · v2 scheme · RSA 4096
 <span class="p">#</span> certificate SHA-256 1a5e1aec517513901bbee5683f7ae4bc500ca7e3567c95bf9eacdfa8a6d59e6e
 <span class="p">#</span> com.corejbh.coradian · versionCode 13 · label Coradian</pre>
-          <p class="mono" style="margin:16px 0 0">296 JVM unit tests pass on this tree — v1.1.10's 287 and nine more in
-            <span class="mono">ui/AppMarkTest.kt</span>: the tight box of the three shapes, the back card's drawn left
-            edge of 30, the gap never enlarging the box, the 48 × 58 aspect, a tall canvas and a wide one each filling
-            one axis and centring the other, nothing drawn outside the canvas at 132 dp at any density, one axis
-            always filled exactly, and the proportions held at every canvas size. Behind them, v1.1.10's eight in
-            <span class="mono">ai/FastModeTest.kt</span>: the 384-token cap against 1,024, six threads in Fast and four
-            as the default ceiling (3 on a four-core phone either way, never fewer than 2), the lighter excerpt and
-            tool-result budgets tried largest first, <span class="mono">webAllowed</span> in all four combinations, a
-            refused <span class="mono">web_search</span> making zero lookups, the FAST MODE line present only in the
-            Fast prompt, and a Korean Fast prompt that is still Korean-only with the Hanja rule and no vendor name.
-            Behind them are the rest of the suite —
-            <span class="mono">DrawerMotion</span>'s release rule (a fifth of the width in either direction, a flick
-            either way, and the same release asked of an open drawer and a closed one),
-            <span class="mono">NoteOpening</span>'s two decisions (a created note opens; a note the vault does not
-            hold does not) and <span class="mono">TesseractMarch</span>'s phase across the whole 8π cycle — the mark
-            moving, the cycle closing on itself, the shared phase never jumping and the silhouette holding for all of
-            it — beside the Markdown parser and its
-            inline runs, <span class="mono">[[WikiLink]]</span> and <span class="mono">#tag</span> extraction, the
-            backlink index, the tesseract's silhouette over a full turn, the drawer's saved order, vault file CRUD
-            including the rename rewrite, the ZIP round trip with its path-traversal rejection, the tool-call parser,
-            the thinking prefill and the streaming filter, the model ranking and the Office and PDF readers — and
-            <span class="mono">:app:lintDebug</span> reports 0 errors (25 warnings; the extra one is the same
-            <span class="mono">UseKtx</span> note the other preference setters already carry) before the APK is built.
-            It is signed with the Coradian release key, never the debug key: the build stops rather than produce an
-            unsigned artifact.</p>
+          <p class="mono" style="margin:16px 0 0">296 JVM unit tests pass on this tree — the drawer's release rule, the
+            tesseract's phase across its cycle, a created note opening as itself, the search fit and the squashed matcher, Fast mode's
+            token and excerpt budgets, the UTF-16 prefix that holds a split syllable, the thinking prefill and the
+            streaming filter, the ZIP round trip with its path-traversal rejection, the tool-call parser, the model
+            ranking and the Office and PDF readers — and <span class="mono">:app:lintDebug</span> reports 0 errors
+            (25 warnings) before the APK is built. It is signed with the Coradian release key, never the debug key: the
+            build stops rather than produce an unsigned artifact.</p>
         </div>
       </div>
     </div>
@@ -1189,10 +735,9 @@ vault moves with it</span></pre>
           every day.</p>
       </div>
       <div class="limits">
-        <div class="limit"><h3>The pictures are drawings</h3><p>Every image on this page is measured from the Compose sources and drawn from them — the layout is unchanged since v1.1.2 apart from the <span class="mono">Fast</span> capsule, which v1.1.10 added and no picture here shows, because every one of them was drawn before it — with no phone held up to a camera for this release. The two that move were rendered frame by frame rather than recorded: 150 frames for the launch and 222 for the drawer and the conversation, at 25 a second. The before-and-after figure is the one picture here made for v1.1.11, and it is a render of <span class="mono">drawAppMark()</span>'s numbers on both sides, not a photograph of either splash; the launch GIF's mark was drawn from the launcher vector in a 50.2 × 60.2 box, so it matches neither build exactly. Layout, colour and the tesseract's geometry come from the code; how warm the phone gets and how long the first token takes are not measured numbers on this page, because nothing here timed them. The <span class="mono">12.4s</span> line is a placeholder, in the GIF and in the still.</p></div>
-        <div class="limit"><h3>The splash was not seen on a phone</h3><p>No arm64 phone or emulator was available to v1.1.11 either, so the launch was not looked at on a device: the fix is certain in the code and held by nine unit tests, and the before-and-after figure is drawn from the same numbers the Kotlin uses at 412 × 915 dp and 2x, but nobody watched the system splash hand over to this screen on hardware. What the change does to what you see is arithmetic — 195 → 218 px wide at 2x, 128.8 → 132 dp of drawing — not a measurement of a frame on glass.</p></div>
-        <div class="limit"><h3>The engine and the switch were not re-run on a device</h3><p>No arm64 device was available to this build: that the phone asks and answers without a GPU is the path it already ran whenever the switch was off in v1.1.8, and the shipped library contains no GPU backend — no <span class="mono">ggml_backend_vk</span>, no <span class="mono">GGML_VK_DISABLE_*</span>, no <span class="mono">nativeGpuDevice</span> string — but the removal itself was not re-observed on hardware here. v1.1.10's toggle was not tapped on a phone either: the wiring is the path a question already took plus one native call that is a no-op while the engine is busy, and the thread change was not felt on hardware. What is certain is what the build contains and what the tests hold, not a stopwatch. Taking Vulkan out does not speed the CPU path up, and Fast is a trade rather than an upgrade — the saving is structural (384 instead of 1,024 tokens, a shorter prompt, no web wait, more threads) and no speed number is claimed.</p></div>
-        <div class="limit"><h3>The gesture is tested, not felt</h3><p>The gesture was tested on the JVM, not on a phone: the composition, the gesture arithmetic and the menu's anchor are fixed in code, and the touch slop, the fifth of a width, the flick and the abandoned vertical drag are unit tests. “The drawer follows a thumb” and “the menu opens under the button” were not reported by the v1.1.7 device test either — that run was about the GPU. The system back gesture still owns the left edge of the screen; the drawer no longer depends on touching it.</p></div>
+        <div class="limit"><h3>The pictures are drawings</h3><p>Every image on this page is measured from the Compose sources and drawn from them — with no phone held up to a camera for it. The two that move were rendered frame by frame rather than recorded, at 25 a second, and both predate the <span class="mono">Fast</span> capsule, which no picture here shows. Layout, colour and the mark's geometry come from the code; how warm the phone gets and how long the first token takes are not measured numbers on this page, because nothing here timed them. The <span class="mono">12.4s</span> line is a placeholder, in the GIF and in the still.</p></div>
+        <div class="limit"><h3>No speed is claimed</h3><p>There is no stopwatch behind a number on this page. <span class="mono">Fast</span> is a trade rather than an upgrade — the saving is structural (384 instead of 1,024 tokens, a shorter prompt, no web wait) and six threads spend more heat for it, so on a phone that throttles it can end up slower after the first minute. A CPU-only engine is not a faster engine: there is no GPU path to fall back to, and no driver crash to fall into either.</p></div>
+        <div class="limit"><h3>The gesture is tested, not felt</h3><p>The drawer's gesture, its release rule and the menu's anchor are held by JVM tests: the composition and the gesture arithmetic are fixed in code, but the touch slop, the fifth of a width, the flick and the abandoned vertical drag were not measured on a thumb. The system back gesture still owns the left edge of the screen; the drawer no longer depends on touching it.</p></div>
         <div class="limit"><h3>arm64-v8a only</h3><p>There is no x86_64 build, so the app does not install on an x86 emulator or an Intel Chromebook. The native engines are the reason.</p></div>
         <div class="limit"><h3>A small model, answering</h3><p>A 2B model at <span class="mono">Q4_K_M</span> is a phone-sized model: it is useful over notes it just read and unreliable outside them. The tools are what keep it honest, and the limits are why it needs them. A model that genuinely writes Hanja is narrowed by the prompt and the repetition penalty, but only the byte fix guarantees the <span class="mono">?</span>.</p></div>
         <div class="limit"><h3>Words, not meaning</h3><p><span class="mono">NoteSearch</span> matches squashed text, particle-stripped words and shared character pairs. A question that shares no word or character pair with the note it is about — a synonym only — still misses.</p></div>
