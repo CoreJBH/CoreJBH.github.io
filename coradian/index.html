@@ -28,7 +28,7 @@
 <meta property="og:title" content="Coradian — a Markdown vault with an on-device agent">
 <meta property="og:description" content="Notes are .md files in filesDir/vault/, and a llama.cpp model on the phone's CPU reads and writes them. The vault is searched so the matching notes sit in front of the model before it answers, whisper.cpp turns a voice memo into a note, and Office and PDF text is read locally. One permission: INTERNET, for a model you chose and an optional web search. Note text never leaves the phone.">
 <meta property="og:url" content="https://corejbh.github.io/coradian/">
-<meta property="og:image" content="https://corejbh.github.io/assets/img/og-coradian.png?v=2026-12-10b">
+<meta property="og:image" content="https://corejbh.github.io/assets/img/og-coradian.png?v=2026-12-10c">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://corejbh.github.io/coradian/">
 <link rel="icon" href="../assets/img/icon-coradian-32.png?v=2026-12-08a" sizes="32x32" type="image/png">
@@ -65,10 +65,10 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <div class="badge-row">
-          <span class="badge live">v1.1.11 released</span>
+          <span class="badge live">v1.1.12 released</span>
           <span class="badge">on-device agent</span>
           <span class="badge">CPU only &middot; four threads, six in Fast</span>
-          <span class="badge">296 unit tests &middot; 0 lint errors</span>
+          <span class="badge">302 unit tests &middot; 0 lint errors</span>
           <span class="badge">Android 8.0+ &middot; arm64-v8a</span>
           <span class="badge">7.64 MB</span>
           <span class="badge">MIT</span>
@@ -89,9 +89,9 @@
           permission — <span class="mono">INTERNET</span> — which pays for a model you chose to download and a DuckDuckGo
           lookup while <span class="mono">Web</span> is on. The notes themselves never leave the phone.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/CoreJBH/coradian/releases/download/v1.1.11/coradian-v1.1.11.apk" rel="noopener">
+          <a class="btn btn-primary" href="https://github.com/CoreJBH/coradian/releases/download/v1.1.12/coradian-v1.1.12.apk" rel="noopener">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
-            Download APK · v1.1.11
+            Download APK · v1.1.12
           </a>
           <a class="btn btn-ghost" href="#install">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8 13 3.6v4.1c0 3-2 5.4-5 6.5-3-1.1-5-3.5-5-6.5V3.6L8 1.8Z"/><path d="m5.9 7.9 1.5 1.5 2.9-3"/></svg>
@@ -154,7 +154,7 @@
         <div>
           <dl class="facts">
             <div><dt>package</dt><dd>com.corejbh.coradian</dd></div>
-            <div><dt>version</dt><dd>1.1.11 · versionCode 13</dd></div>
+            <div><dt>version</dt><dd>1.1.12 · versionCode 14</dd></div>
             <div><dt>Android</dt><dd>8.0+ (API 26)</dd></div>
             <div><dt>built against</dt><dd>API 36 (Android 16)</dd></div>
             <div><dt>vault</dt><dd>filesDir/vault/*.md</dd></div>
@@ -666,9 +666,9 @@ vault moves with it</span></pre>
       <div class="two-col">
         <div>
           <ul class="checks steps">
-            <li><b>Download</b> <span class="mono">coradian-v1.1.11.apk</span> from
-              <a href="https://github.com/CoreJBH/coradian/releases/tag/v1.1.11" rel="noopener">Releases</a> — v1.1.11,
-              versionCode 13, <span class="mono">8,010,512 bytes</span>.</li>
+            <li><b>Download</b> <span class="mono">coradian-v1.1.12.apk</span> from
+              <a href="https://github.com/CoreJBH/coradian/releases/tag/v1.1.12" rel="noopener">Releases</a> — v1.1.12,
+              versionCode 14, <span class="mono">8,010,512 bytes</span>.</li>
             <li><b>Allow “install unknown apps”</b> for the app you open it with, then install. Android 8.0 (API 26)
               or newer, <span class="mono">arm64-v8a</span> only — there is no x86_64 build, so it will not install on
               an Intel Chromebook or an x86 emulator.</li>
@@ -700,22 +700,23 @@ vault moves with it</span></pre>
 
         <div class="verify">
           <div class="verify-head">
-            <h3>SHA-256 · coradian-v1.1.11.apk</h3>
+            <h3>SHA-256 · coradian-v1.1.12.apk</h3>
             <button class="copy" type="button" data-copy="apk-sha">copy</button>
           </div>
           <p class="mono" style="margin:0">Check this before you install. If the hash differs, the file is not the
             build that was published.</p>
           <div class="hash">
-            <code id="apk-sha">0ee0f88ac21cfc36be7c327645f420493cc8ab6a5ba9c83bcfb7826d9892d40f</code>
+            <code id="apk-sha">db9fe5c3565556e11a536f0f575d252bac13a30bbdd59cda6d3ee701cb7d25e4</code>
           </div>
-          <pre class="cmd wrap"><span class="p">$</span> sha256sum coradian-v1.1.11.apk
-0ee0f88ac21cfc36be7c327645f420493cc8ab6a5ba9c83bcfb7826d9892d40f</pre>
-          <pre class="cmd wrap"><span class="p">$</span> apksigner verify --print-certs coradian-v1.1.11.apk
+          <pre class="cmd wrap"><span class="p">$</span> sha256sum coradian-v1.1.12.apk
+db9fe5c3565556e11a536f0f575d252bac13a30bbdd59cda6d3ee701cb7d25e4</pre>
+          <pre class="cmd wrap"><span class="p">$</span> apksigner verify --print-certs coradian-v1.1.12.apk
 <span class="p">#</span> signer CN=Coradian, OU=Mobile, O=Coradian, L=Gumi, C=KR · v2 scheme · RSA 4096
 <span class="p">#</span> certificate SHA-256 1a5e1aec517513901bbee5683f7ae4bc500ca7e3567c95bf9eacdfa8a6d59e6e
-<span class="p">#</span> com.corejbh.coradian · versionCode 13 · label Coradian</pre>
-          <p class="mono" style="margin:16px 0 0">296 JVM unit tests pass on this tree — the drawer's release rule, the
-            tesseract's phase across its cycle, a created note opening as itself, the search fit and the squashed matcher, Fast mode's
+<span class="p">#</span> com.corejbh.coradian · versionCode 14 · label Coradian</pre>
+          <p class="mono" style="margin:16px 0 0">302 JVM unit tests pass on this tree — the drawer's release rule, the
+            tesseract's phase across its cycle, a created note opening as itself, the launch window that keeps the keyboard
+            down, the search fit and the squashed matcher, Fast mode's
             token and excerpt budgets, the UTF-16 prefix that holds a split syllable, the thinking prefill and the
             streaming filter, the ZIP round trip with its path-traversal rejection, the tool-call parser, the model
             ranking and the Office and PDF readers — and <span class="mono">:app:lintDebug</span> reports 0 errors
@@ -764,12 +765,12 @@ vault moves with it</span></pre>
       <nav class="foot-links" aria-label="Footer">
         <a href="../">CoreJBH</a>
         <a href="https://github.com/CoreJBH/coradian" rel="noopener">Source</a>
-        <a href="https://github.com/CoreJBH/coradian/releases/tag/v1.1.11" rel="noopener">Releases</a>
+        <a href="https://github.com/CoreJBH/coradian/releases/tag/v1.1.12" rel="noopener">Releases</a>
         <a href="https://github.com/CoreJBH/coradian/issues" rel="noopener">Issues</a>
       </nav>
     </div>
     <div class="foot-note">
-      <span>Coradian v1.1.11 · com.corejbh.coradian · Android 8.0+</span>
+      <span>Coradian v1.1.12 · com.corejbh.coradian · Android 8.0+</span>
       <span>this page loads nothing from another host · no cookies · no analytics</span>
     </div>
   </div>
