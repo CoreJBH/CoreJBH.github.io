@@ -203,7 +203,7 @@ The repository is the site: commit to `main` and GitHub Pages publishes it
   with ffmpeg at 412×915. The images have version-neutral names (`coradian-welcome.gif`, `coradian-flow.gif`,
   `coradian-chat.webp`), so a new render replaces a file instead of adding a version to the folder
 - ShadowCore `v1.0.2` (versionCode 3, versionName `1.0.2`), `shadowcore-v1.0.2-arm64-release.apk`,
-  34,396,843 bytes, SHA-256 `9e0a9e13ef217a0f0a73c8246a44ada7104c43f748151775e26bf452e85b14a2`,
+  34,396,843 bytes, SHA-256 `ab606fbafc587cd95838268ff58243d822ef1327c79bbc851fdb23e8a72488c4`,
   signer certificate SHA-256 `0bcfdef6741d10c6eedf17240f78f8bfad44c0351bd7f96db3196df223cfcaa2`
   (`CN=CoreJBH, OU=ShadowCore, O=CoreJBH, L=Gumi, ST=Gyeongsangbuk-do, C=KR`, RSA 4096, the same key as
   v1.0.0 and v1.0.1), `arm64-v8a`, Android 8.0+ (API 26), `MINER_ABI v3`; `libxmrig.so` is 8,302,832 bytes
