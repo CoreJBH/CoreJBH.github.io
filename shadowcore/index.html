@@ -57,8 +57,9 @@
           <h1 class="wordmark">SHADOWCORE</h1>
         </div>
         <div class="badge-row" style="margin-top:22px">
-          <span class="badge live">v1.0.1 released</span>
+          <span class="badge live">v1.0.2 released</span>
           <span class="badge">Monero · RandomX</span>
+          <span class="badge">pool cert pin</span>
           <span class="badge">arm64-v8a</span>
           <span class="badge">Android 8.0+</span>
         </div>
@@ -67,9 +68,9 @@
           chain's live pulse, a local wallet whose keys never leave the device, and a remote
           <code class="mono">monerod</code> console.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/CoreJBH/shadowcore/releases/download/v1.0.1/shadowcore-v1.0.1-arm64-release.apk" rel="noopener">
+          <a class="btn btn-primary" href="https://github.com/CoreJBH/shadowcore/releases/download/v1.0.2/shadowcore-v1.0.2-arm64-release.apk" rel="noopener">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
-            Download APK · v1.0.1
+            Download APK · v1.0.2
           </a>
           <a class="btn btn-ghost" href="#install">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8 13 3.6v4.1c0 3-2 5.4-5 6.5-3-1.1-5-3.5-5-6.5V3.6L8 1.8Z"/><path d="m5.9 7.9 1.5 1.5 2.9-3"/></svg>
@@ -89,6 +90,7 @@
       <span><b>RandomX · XMRig 6.27.0</b></span>
       <span>monero_c 0.18.4.6 wallet</span>
       <span>monerod JSON-RPC</span>
+      <span>pool TLS · DER SHA-256 pin</span>
       <span>Orbot · SOCKS5</span>
       <span>AES-256-GCM vault</span>
       <span>English only · USD</span>
@@ -260,7 +262,7 @@
           </figcaption>
         </figure>
       </div>
-      <p class="shelf-note">Rendered from the app's own layout, v1.0.1 — balance, heights and hashes are example values.</p>
+      <p class="shelf-note">Rendered from the app's own layout, v1.0.2 — balance, heights and hashes are example values.</p>
     </div>
   </section>
 
@@ -279,7 +281,10 @@
             <code class="mono">:miner</code> process, so a stuck hash cannot freeze the screen. The service writes
             an atomic snapshot once a second and the UI reads it; the badge says <code class="mono">JIT</code> or
             <code class="mono">INTERPRETER</code>, whichever the engine actually got, and the session row carries
-            the pool, shares found and rejected, the last share and the uptime.</p>
+            the pool, shares found and rejected, the last share and the uptime. A TLS pool carries its
+            certificate state beside it — <code class="mono">PINNED</code>,
+            <code class="mono">UNPINNED</code>, <code class="mono">UNVERIFIED</code> or
+            <code class="mono">MISMATCH</code> — and a mismatch keeps START dark.</p>
           <p style="color:var(--ink-dim)"><b>PULSE</b> reads the chain from the node configured in NODE: block
             height and the countdown to the next block, the reward, network hashrate and difficulty, the mempool with its
             fee. The block feed speaks in <code class="mono">kB</code> and weight, never “gas”, because that is what
@@ -295,7 +300,7 @@
             xmrchain fallback answers instead of your node, a <code class="mono">PUBLIC API · PRIVACY ↓</code>
             badge says so.</p>
           <p style="color:var(--ink-dim)"><b>SETTINGS</b> is where the session is bounded: pool and threads,
-            RandomX mode, the power gates, Tor, an optional TLS pin, the encrypted vault, and a diagnostics log
+            the pool certificate pin, RandomX mode, the power gates, Tor, the encrypted vault, and a diagnostics log
             that never leaves the device.</p>
 
           <dl class="facts">
@@ -304,6 +309,8 @@
             <div><dt>chain</dt><dd>Monero mainnet</dd></div>
             <div><dt>transport</dt><dd>Direct / Orbot</dd></div>
             <div><dt>ABI</dt><dd>arm64-v8a</dd></div>
+            <div><dt>engine ABI</dt><dd>3</dd></div>
+            <div><dt>unit tests</dt><dd>196</dd></div>
             <div><dt>Android</dt><dd>8.0+ (API 26)</dd></div>
           </dl>
         </div>
@@ -382,7 +389,21 @@
           <p>A light RandomX session — a few megabytes of scratchpad, not the 2 GB dataset — built for
             <span class="mono">arm64-v8a</span> with 16 KB ELF pages, so it runs on Android 15's page size as well
             as the older 4 KB one. Compiled from the source, patches and build scripts that ship in the repository.</p>
-          <span class="where">app/src/main/jniLibs/arm64-v8a/libxmrig.so · 8,301,880 B · native/</span>
+          <span class="where">app/src/main/jniLibs/arm64-v8a/libxmrig.so · 8,302,832 B · native/</span>
+        </article>
+
+        <article class="spec reveal">
+          <p class="sym">Pool · TLS pin</p>
+          <h3>The pool's certificate is the pool</h3>
+          <p>A <span class="mono">stratum+ssl://</span> pool is encrypted, but a certificate nobody checks
+            proves nothing: an attacker on the path can present their own. The engine takes the certificate's DER
+            SHA-256 as its <span class="mono">tls-fingerprint</span>, compares it inside XMRig during the
+            handshake, and closes the connection before login — so the wallet address and the worker never reach
+            an impostor. SETTINGS → POOL CERT PIN fetches the certificate in one handshake and shows its DER
+            SHA-256, SPKI, subject, issuer, expiry and whether the chain is publicly trusted; a typed 64-hex
+            digest works when the fetch cannot be made. A TLS pool does not start until a pin exists for that
+            host, a pin captured for another host is never reused, and a mismatch disables START.</p>
+          <span class="where">NO TLS · UNPINNED · PIN SET · NOT VERIFIED · PINNED &amp; VERIFIED · PIN MISMATCH — BLOCKED · PIN SET · OTHER HOST · TLS FAILED</span>
         </article>
 
         <article class="spec reveal">
@@ -494,13 +515,16 @@
       <div class="two-col">
         <div>
           <ul class="checks steps">
-            <li><b>Download</b> <span class="mono">shadowcore-v1.0.1-arm64-release.apk</span> from
-              <a href="https://github.com/CoreJBH/shadowcore/releases/tag/v1.0.1" rel="noopener">Releases</a> — v1.0.1,
-              versionCode 2, <span class="mono">34,379,511 bytes</span>.</li>
+            <li><b>Download</b> <span class="mono">shadowcore-v1.0.2-arm64-release.apk</span> from
+              <a href="https://github.com/CoreJBH/shadowcore/releases/tag/v1.0.2" rel="noopener">Releases</a> — v1.0.2,
+              versionCode 3, <span class="mono">34,396,843 bytes</span>.</li>
             <li><b>Allow “install unknown apps”</b> for the app you open it with, then install. Android 8.0
               (API 26) or newer, <span class="mono">arm64-v8a</span> only.</li>
             <li><b>Point NODE at a daemon</b> — MoneroWorld, your LAN node or a <code class="mono">.onion</code>
               address — or leave the public fallback, which is labelled.</li>
+            <li><b>Pin the pool's certificate</b> if the pool speaks TLS: SETTINGS → POOL CERT PIN → FETCH CERT,
+              after checking that the address is the pool you mean. START stays dark on an unpinned or mismatched
+              pool.</li>
             <li><b>Create or restore a wallet</b> if you want the links: the payout address then follows it.</li>
             <li><b>Press START on MINE.</b> The session lives in a foreground notification with the live rate, and
               stops when you stop it — never on its own.</li>
@@ -512,23 +536,24 @@
 
         <div class="verify">
           <div class="verify-head">
-            <h3>SHA-256 · v1.0.1 APK</h3>
+            <h3>SHA-256 · v1.0.2 APK</h3>
             <button class="copy" type="button" data-copy="apk-sha">copy</button>
           </div>
           <p class="mono" style="margin:0">Check this before you install. If the hash differs, the file is not the
             build we published.</p>
           <div class="hash">
-            <code id="apk-sha">94f1345df9f68216d251f9d00fe85b2c66e46cb470817226992b0ecd155fea60</code>
+            <code id="apk-sha">9e0a9e13ef217a0f0a73c8246a44ada7104c43f748151775e26bf452e85b14a2</code>
           </div>
-          <pre class="cmd wrap"><span class="p">$</span> sha256sum shadowcore-v1.0.1-arm64-release.apk
-94f1345df9f68216d251f9d00fe85b2c66e46cb470817226992b0ecd155fea60</pre>
-          <pre class="cmd wrap"><span class="p">$</span> apksigner verify --print-certs shadowcore-v1.0.1-arm64-release.apk
+          <pre class="cmd wrap"><span class="p">$</span> sha256sum shadowcore-v1.0.2-arm64-release.apk
+9e0a9e13ef217a0f0a73c8246a44ada7104c43f748151775e26bf452e85b14a2</pre>
+          <pre class="cmd wrap"><span class="p">$</span> apksigner verify --print-certs shadowcore-v1.0.2-arm64-release.apk
 <span class="p">#</span> Signer #1 certificate SHA-256 digest: 0bcfdef6741d10c6eedf17240f78f8bfad44c0351bd7f96db3196df223cfcaa2
-<span class="p">#</span> CN=CoreJBH, OU=ShadowCore, RSA 4096</pre>
+<span class="p">#</span> CN=CoreJBH, OU=ShadowCore, O=CoreJBH, L=Gumi, ST=Gyeongsangbuk-do, C=KR, RSA 4096</pre>
           <p class="mono" style="margin:16px 0 0">Built from
-            <a href="https://github.com/CoreJBH/shadowcore/tree/v1.0.1" rel="noopener">the tagged source</a> with the pinned
-            NDK and CMake, and signed with the release key — never the debug key. Obtainium can follow this
-            repository and install each new release.</p>
+            <a href="https://github.com/CoreJBH/shadowcore/tree/v1.0.2" rel="noopener">the tagged source</a> with the pinned
+            NDK and CMake, and signed with the release key — never the debug key — so it installs over an
+            installed copy. 196 unit tests and 0 lint errors in the build. Obtainium can follow this repository and
+            install each new release.</p>
         </div>
       </div>
     </div>
@@ -543,7 +568,7 @@
       </div>
       <div class="limits">
         <div class="limit"><h3>No income promised</h3><p>A phone's RandomX rate is a fraction of a cent a day against the whole network. The screen says so, and the estimate is honest about the rate it was computed at.</p></div>
-        <div class="limit"><h3>A pool link is private, not proven</h3><p>The engine's stratum TLS has no certificate fingerprint in its ABI, so a hostile pool or a network attacker can read and replace the session. The traffic is encrypted; it is not impersonation-proof. Mine to a pool you trust.</p></div>
+        <div class="limit"><h3>The first certificate is taken on trust</h3><p>FETCH CERT is trust-on-first-use: an attacker on the path during that one handshake could show its own certificate, which is why the dialog makes you confirm the pool address and shows the subject, issuer, expiry and whether the chain is publicly trusted. A pin is only as good as the certificate you captured, and a plaintext pool has no certificate to pin at all.</p></div>
         <div class="limit"><h3>ARM64 only</h3><p>Built for <span class="mono">arm64-v8a</span> Android phones. There is no x86 build and no 32-bit ARM build, because the engines are not built for them.</p></div>
         <div class="limit"><h3>A public API is still a fallback</h3><p>xmrchain answers when your node does not, and the badge says so. Your wallet syncs through its node, never through that fallback, and no wallet data goes to a public API.</p></div>
         <div class="limit"><h3>The wallet password is kept</h3><p>The tab opens without a prompt, which is convenient and means an unlocked phone can spend. Lock the screen; the seed is the only recovery after a reinstall, because the encrypted wallet file is excluded from backup.</p></div>
@@ -572,12 +597,12 @@
       </nav>
     </div>
     <div class="foot-note">
-      <span>ShadowCore v1.0.1 · RandomX · arm64-v8a</span>
+      <span>ShadowCore v1.0.2 · RandomX · arm64-v8a</span>
       <span>this page loads nothing from another host · no cookies · no analytics</span>
     </div>
   </div>
 </footer>
 
-<script src="../assets/js/site.js?v=2026-11-22f" defer></script>
+<script src="../assets/js/site.js?v=2026-12-11a" defer></script>
 </body>
 </html>
