@@ -14,6 +14,7 @@ pocketcore/privacy/index.html  Privacy policy (canonical)
 pocketcore/privacy.html        alias that redirects to the policy
 hashes/index.html              Hashes landing page
 hashes/privacy/index.html      Hashes privacy policy
+zerowallet/index.html          ZeroWallet landing page
 coradian/index.html            Coradian landing page
 shadowcore/index.html          ShadowCore landing page
 shadowcore/privacy/index.html  ShadowCore privacy policy
@@ -56,7 +57,7 @@ preview inside a card.
 | Coradian | v1.1.12 | <https://github.com/CoreJBH/coradian/releases/tag/v1.1.12> |
 | Hashes | v1.0.2 | <https://github.com/CoreJBH/hashes/releases/latest> |
 | ShadowCore | v1.0.1 | <https://github.com/CoreJBH/shadowcore/releases/tag/v1.0.1> |
-| ZeroWallet | v1.2.3 | <https://github.com/CoreJBH/zerowallet/releases/latest> |
+| ZeroWallet | v1.3.1 | <https://github.com/CoreJBH/zerowallet/releases/latest> |
 | TransAct | v0.7.3 | <https://github.com/CoreJBH/transact/releases/tag/v0.7.3> |
 | NodePulse | v1.2.2 | <https://github.com/CoreJBH/nodepulse/releases/tag/v1.2.2> |
 
@@ -216,3 +217,14 @@ The repository is the site: commit to `main` and GitHub Pages publishes it
   the default chain, Arbitrum One is reached only through a risk sheet whose button stays dark
   until it is ticked, a slim `MAINNET — UNAUDITED CONTRACT · REAL FUNDS AT RISK` strip stands on
   every screen while One is selected, and the network switch is held while a wallet swap runs
+- ZeroWallet `v1.3.1` (versionCode 26), `zerowallet-v1.3.1-vc26.apk`, 47,632,251 bytes,
+  SHA-256 `a1b8d66c49ee3305f018a935c71ec1ec05fbb93447e205084eee9a8bde453e2d`,
+  signer certificate SHA-256 `64:58:AE:51:18:0A:19:F0:8F:FB:C0:42:2F:DC:49:BC:DB:63:66:F1:32:E5:12:DC:79:D9:C7:D6:78:8F:3B:A7`
+  (the release key every build since 1.2.0 is signed with, so it updates an installed 1.3.0 in place),
+  `com.corejbh.zerowallet`, Android 8.0+ (API 26), `arm64-v8a` and `armeabi-v7a`; **413 unit tests, 0 lint errors (7 warnings)**.
+  `/zerowallet/` publishes that hash and the homepage card must carry the same asset name and version
+- **`/zerowallet/` carries no patch log**, for the same reason `/coradian/` does not: the page says what the wallet is at
+  the shipped version — the node store sealed into `<chain>.zwsealed` while the node is stopped, the automatic channel
+  backups with their six-badge card and `Test backup`, the six-step restore sheet — and never a per-version chronicle
+- the node store key (`NodeStoreKeys`) is a second Keystore key, `setUserAuthenticationRequired(false)` on purpose, and
+  the page, the Settings screen and `docs/at-rest.md` all say the same thing about what it does and does not cover
