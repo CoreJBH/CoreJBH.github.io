@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZeroWallet — a Lightning and on-chain wallet that keeps its own keys</title>
-<meta name="description" content="ZeroWallet is a native Android Bitcoin wallet on LDK Node 0.7.0: P2P Lightning and on-chain in one app, the BIP-39 phrase in 12 or 24 numbered boxes, channels in one encrypted .zwbackup file. No LSP, no backend, no custodian, no telemetry.">
+<meta name="description" content="ZeroWallet is a native Android Bitcoin wallet on LDK Node 0.7.0: P2P Lightning and on-chain in one app, the BIP-39 phrase in 12 or 24 numbered boxes, the node store sealed on disk while it is stopped, channel backups in one encrypted .zwbackup. No LSP, no backend, no custodian, no telemetry.">
 <meta name="author" content="CoreJBH">
 <meta name="theme-color" content="#050811">
 <meta name="color-scheme" content="dark">
@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="CoreJBH">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ZeroWallet — P2P Lightning and on-chain wallet for Android">
-<meta property="og:description" content="The node, the wallet and the keys live on the phone. LDK Node 0.7.0, a phrase in numbered boxes, channels in one encrypted backup, no LSP and no backend.">
+<meta property="og:description" content="The node, the wallet and the keys live on the phone. LDK Node 0.7.0, a phrase in numbered boxes, the node store sealed while it is stopped, channel backups in one encrypted file, no LSP and no backend.">
 <meta property="og:url" content="https://corejbh.github.io/zerowallet/">
 <meta property="og:image" content="https://corejbh.github.io/assets/img/icon-zerowallet-512.png">
 <meta name="twitter:card" content="summary">
@@ -51,7 +51,7 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <div class="badge-row">
-          <span class="badge live">v1.3.0 released</span>
+          <span class="badge live">v1.3.1 released</span>
           <span class="badge">LDK Node 0.7.0</span>
           <span class="badge">arm64-v8a · armeabi-v7a</span>
           <span class="badge">Android 8.0+</span>
@@ -64,11 +64,12 @@
           the wallet and the keys are one app built on LDK Node: no account, no backend, no LSP, no custodian
           anywhere in the payment path. Channels open peer to peer, the recovery phrase is entered in numbered
           boxes rather than one long field, and the stored copy is ciphertext a Keystore key the screen lock
-          opens.</p>
+          opens — and while no node is running, the node store on disk is a sealed container rather than plain
+          files.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/CoreJBH/zerowallet/releases/latest/download/zerowallet-v1.3.0-vc25.apk" rel="noopener">
+          <a class="btn btn-primary" href="https://github.com/CoreJBH/zerowallet/releases/latest/download/zerowallet-v1.3.1-vc26.apk" rel="noopener">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
-            Download APK · v1.3.0
+            Download APK · v1.3.1
           </a>
           <a class="btn btn-ghost" href="#install">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8 13 3.6v4.1c0 3-2 5.4-5 6.5-3-1.1-5-3.5-5-6.5V3.6L8 1.8Z"/><path d="m5.9 7.9 1.5 1.5 2.9-3"/></svg>
@@ -88,7 +89,7 @@
       <span><b>LDK Node 0.7.0</b></span>
       <span>BOLT11 · BOLT12</span>
       <span>Esplora, three endpoints</span>
-      <span>AES-256-GCM · .zwbackup</span>
+      <span>AES-256-GCM · .zwbackup · .zwsealed</span>
       <span>one fiat figure, in USD</span>
     </div>
   </div>
@@ -122,6 +123,7 @@
             <div><dt>lightning</dt><dd>LDK Node 0.7.0</dd></div>
             <div><dt>networks</dt><dd>mainnet · signet · testnet3</dd></div>
             <div><dt>backup</dt><dd>one sealed .zwbackup</dd></div>
+            <div><dt>at rest</dt><dd>.zwsealed per chain</dd></div>
             <div><dt>phrase</dt><dd>12 or 24 words</dd></div>
             <div><dt>fiat</dt><dd>USD only</dd></div>
             <div><dt>ABI</dt><dd>arm64-v8a · armeabi-v7a</dd></div>
@@ -203,7 +205,7 @@
     <div class="wrap">
       <div class="sec-head">
         <span class="idx">03 / KEYS &amp; RECOVERY</span>
-        <h2>The phrase is stored as ciphertext a lock has to open</h2>
+        <h2>Keys, the node store and backups are ciphertext on disk</h2>
         <p>Every privileged action asks for the device first, and the answer is what runs the action.</p>
       </div>
 
@@ -215,6 +217,19 @@
             phone with a screen lock it is created <span class="mono">setUserAuthenticationRequired(true)</span> with
             a 60-second window, so a shell, a hooked callback or a bypassed screen cannot read the phrase.</p>
           <span class="where">core/SecureStore.kt · fail-closed: a seal it cannot make is not written</span>
+        </article>
+
+        <article class="spec reveal">
+          <p class="sym">Store · .zwsealed</p>
+          <h3>Plain files only while the node runs</h3>
+          <p>ldk-node reads and writes a real filesystem, so <span class="mono">files/ldk-node/&lt;chain&gt;/</span> is
+            plain while the node is up. Every stop packs it into one <span class="mono">&lt;chain&gt;.zwsealed</span>
+            container under AES-256-GCM with a key generated inside the Android Keystore, then zeroes and deletes the
+            plaintext; every start opens the container back into the chain's directory before ldk-node is handed the
+            path. The container is written to a temporary file and renamed before the plaintext goes, so a phone that
+            dies part way still leaves the copy that was complete — and a container that fails its tag stops the start
+            and deletes nothing, instead of building an empty node over it.</p>
+          <span class="where">core/NodeStoreVault.kt · the key opens without the lock: a node nobody leaves running is no node</span>
         </article>
 
         <article class="spec reveal">
@@ -231,8 +246,40 @@
           <h3>PBKDF2, 210,000 iterations</h3>
           <p>The node store — channel manager and monitors, on-chain wallet, node keys — is packed into one file
             sealed with AES-256-GCM under a key derived from the recovery phrase: PBKDF2-HMAC-SHA256, 210,000
-            iterations, a random 16-byte salt in the header (format 3). Older format 2 and format 1 files still open.</p>
+            iterations, a random 16-byte salt in the header (format 3), and the file's own SHA-256 computed as it is
+            written. Older format 2 and format 1 files still open.</p>
           <span class="where">core/BackupLayer.kt · Android's own file picker, no Play Services</span>
+        </article>
+
+        <article class="spec reveal">
+          <p class="sym">Backup · automatic</p>
+          <h3>Saves itself while the wallet is open</h3>
+          <p>A channel that opens, closes or becomes ready schedules a save a minute later, and leaving the screen
+            runs one if it is due. Both go through the interval you pick —
+            <span class="mono">AT MOST ONCE PER</span> 15 minutes, an hour or a day — at most three saves a day, and
+            the folder you chose once with the system picker keeps its newest three files. There is no WorkManager job
+            and no background service: a save that needs you for the phrase waits for the next authentication. The
+            card carries one of six badges
+            — <span class="mono">BACKED UP</span>, <span class="mono">BACKUP DUE</span>,
+            <span class="mono">NO CHANNEL BACKUP</span>, <span class="mono">LAST BACKUP FAILED</span>,
+            <span class="mono">RESTORED FROM OLD FORMAT</span>, <span class="mono">NO CHANNELS YET</span> — the time
+            it was saved and the channels that moved since, and <span class="mono">Test backup</span>, which writes a
+            real file, reads that same document back, compares its SHA-256 with the one the export computed and opens
+            it with the phrase.</p>
+          <span class="where">core/AutoBackupPolicy.kt · ui/sheets/ChannelBackupCard.kt</span>
+        </article>
+
+        <article class="spec reveal">
+          <p class="sym">Restore · channels</p>
+          <h3>Six steps, each one shown as it happens</h3>
+          <p>A channel restore is a sheet with its steps on it: entry, inspect, review, the device lock, a five-row
+            checklist that advances as the work really happens, and the result. A file this phone's phrase cannot open
+            is refused before anything is touched, a backup of another chain or another wallet is refused with the
+            reason, and the confirmation says the one thing the app cannot know — that it cannot tell whether the file
+            is the newest state of the channels. A restore that is in place but whose node could not start yet is
+            reported as exactly that, and a wallet restored from its phrase is asked whether it wants its channel
+            backup restored too.</p>
+          <span class="where">ui/sheets/ChannelRestoreSheet.kt · the live store is moved aside, never overwritten</span>
         </article>
 
         <article class="spec reveal">
@@ -289,15 +336,15 @@
       <div class="two-col">
         <div>
           <ul class="checks steps">
-            <li><b>Download</b> <span class="mono">zerowallet-v1.3.0-vc25.apk</span> from
-              <a href="https://github.com/CoreJBH/zerowallet/releases/latest" rel="noopener">Releases</a> — v1.3.0,
-              versionCode 25, <span class="mono">47,615,871 bytes</span>.</li>
+            <li><b>Download</b> <span class="mono">zerowallet-v1.3.1-vc26.apk</span> from
+              <a href="https://github.com/CoreJBH/zerowallet/releases/latest" rel="noopener">Releases</a> — v1.3.1,
+              versionCode 26, <span class="mono">47,632,251 bytes</span>.</li>
             <li><b>Allow “install unknown apps”</b> for the app you open it with, then install. Android 8.0 (API 26)
               or newer, <span class="mono">arm64-v8a</span> or <span class="mono">armeabi-v7a</span>.</li>
             <li><b>Create a wallet</b> on 12 or 24 words and write the phrase down. It is sealed with a key bound to
               the phone's lock, so removing that lock makes the stored copy unreadable — the words are the way back.</li>
             <li><b>Coming from 1.1.x?</b> That build was debug-signed and carries another package id, so it cannot be
-              updated in place. Write the recovery phrase down, install 1.3.0, restore from the words or from a
+              updated in place. Write the recovery phrase down, install 1.3.1, restore from the words or from a
               <span class="mono">.zwbackup</span>, and only then uninstall the old one.</li>
           </ul>
           <p class="mono" style="margin-top:22px">Channel funds need an on-chain reserve of about 1% of the channel
@@ -307,23 +354,24 @@
 
         <div class="verify">
           <div class="verify-head">
-            <h3>SHA-256 · zerowallet-v1.3.0-vc25.apk</h3>
+            <h3>SHA-256 · zerowallet-v1.3.1-vc26.apk</h3>
             <button class="copy" type="button" data-copy="apk-sha">copy</button>
           </div>
           <p class="mono" style="margin:0">Check this before you install. If the hash differs, the file is not the
             build that was published.</p>
           <div class="hash">
-            <code id="apk-sha">79601ff263eb3033247b0961856fce062eb1b99beaea9a945253a0e417cfbb13</code>
+            <code id="apk-sha">a1b8d66c49ee3305f018a935c71ec1ec05fbb93447e205084eee9a8bde453e2d</code>
           </div>
-          <pre class="cmd wrap"><span class="p">$</span> sha256sum zerowallet-v1.3.0-vc25.apk
-79601ff263eb3033247b0961856fce062eb1b99beaea9a945253a0e417cfbb13</pre>
-          <pre class="cmd"><span class="p">$</span> apksigner verify --print-certs zerowallet-v1.3.0-vc25.apk
+          <pre class="cmd wrap"><span class="p">$</span> sha256sum zerowallet-v1.3.1-vc26.apk
+a1b8d66c49ee3305f018a935c71ec1ec05fbb93447e205084eee9a8bde453e2d</pre>
+          <pre class="cmd"><span class="p">$</span> apksigner verify --print-certs zerowallet-v1.3.1-vc26.apk
 <span class="p">#</span> certificate SHA-256 64:58:AE:51:18:0A:19:F0:…:8F:3B:A7
-<span class="p">#</span> com.corejbh.zerowallet · versionCode 25</pre>
+<span class="p">#</span> com.corejbh.zerowallet · versionCode 26</pre>
           <p class="mono" style="margin:16px 0 0">The APK comes from the project's signed
-            <span class="mono">assembleRelease</span> build: 380 unit tests, <span class="mono">lintDebug</span> with no
+            <span class="mono">assembleRelease</span> build: 413 unit tests, <span class="mono">lintDebug</span> with no
             errors and <span class="mono">verify-english.py</span> pass on the source it was built from. It is signed
-            with the same release key as every build since 1.2.0, so 1.3.0 installs over 1.2.3 and keeps the wallet.</p>
+            with the same release key as every build since 1.2.0, so 1.3.1 installs over 1.3.0 and keeps the wallet —
+            do not uninstall to upgrade.</p>
         </div>
       </div>
     </div>
@@ -338,11 +386,11 @@
       </div>
       <div class="limits">
         <div class="limit"><h3>The phrase restores coins, not channels</h3><p>Open channels live in this phone's node store. Without a <span class="mono">.zwbackup</span> a lost phone loses the funds in them, and a backup is a snapshot — a channel that moved after it may force-close on restore.</p></div>
-        <div class="limit"><h3>The node store is not encrypted at rest</h3><p>ldk-node 0.7.0 writes channel monitors and the BDK wallet as plain SQLite under the app's private directory. The sandbox, <span class="mono">allowBackup="false"</span> and file-based encryption protect it from other apps and from a locked phone; a rooted or unlocked phone hands over the channel balance.</p></div>
+        <div class="limit"><h3>The node store is plaintext while the node runs</h3><p>ldk-node reads and writes real files, so the store sits in the clear under the app's private directory for as long as the node is up; it is sealed into a Keystore-bound container just after each stop. That key opens without the device lock, on purpose — a node that asked for a fingerprint on every start is a node nobody leaves running — so the seal keeps a copy of these files from being read on another device (an adb pull, a backup tool, a forensic image), not code running inside this app's uid on a rooted phone.</p></div>
         <div class="limit"><h3>Not a hosted wallet</h3><p>Nobody recovers a channel for you and no service keeps a copy. Backups exist when you save one, from the phone, yourself.</p></div>
         <div class="limit"><h3>Inbound Lightning needs reachability</h3><p>A phone behind carrier NAT cannot accept inbound connections without port forwarding, which is most of what BOLT12 and receiving a first channel needs.</p></div>
         <div class="limit"><h3>Testnet3, not Testnet4</h3><p>ldk-node 0.7.0 exposes Testnet3; the wallet offers mainnet, signet and testnet3 only.</p></div>
-        <div class="limit"><h3>A wallet at 1.3.0</h3><p>Self-custody software under active development: keep only amounts you are willing to lose while the peer-to-peer flows get mileage.</p></div>
+        <div class="limit"><h3>A wallet at 1.3.1</h3><p>Self-custody software under active development: keep only amounts you are willing to lose while the peer-to-peer flows get mileage.</p></div>
       </div>
     </div>
   </section>
@@ -367,7 +415,7 @@
       </nav>
     </div>
     <div class="foot-note">
-      <span>ZeroWallet v1.3.0 · LDK Node 0.7.0 · com.corejbh.zerowallet</span>
+      <span>ZeroWallet v1.3.1 · LDK Node 0.7.0 · com.corejbh.zerowallet</span>
       <span>this page loads nothing from another host · no cookies · no analytics</span>
     </div>
   </div>
