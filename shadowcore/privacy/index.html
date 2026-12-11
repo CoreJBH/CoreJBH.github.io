@@ -41,7 +41,7 @@
   <div class="wrap doc">
     <p class="eyebrow">Legal · <span class="nm">ShadowCore</span></p>
     <h1>Privacy Policy</h1>
-    <p class="updated">App: <span class="nm">ShadowCore</span> — Monero workbench for Android · Package <code>com.corejbh.shadowcore</code> · Developer CoreJBH · Effective 29 November 2026 · covers v1.0.1</p>
+    <p class="updated">App: <span class="nm">ShadowCore</span> — Monero workbench for Android · Package <code>com.corejbh.shadowcore</code> · Developer CoreJBH · Effective 29 November 2026 · last updated 11 December 2026 · covers v1.0.2</p>
 
     <h2>The short version</h2>
     <p>ShadowCore keeps the mining session, the wallet and its keys on the phone. It has <strong>no account, no
@@ -54,7 +54,8 @@
       <tr><th>Traffic</th><th>Destination</th><th>Control</th></tr>
       <tr><td>Chain reads</td><td>The node configured in NODE, or <code>xmrchain.net</code> as a labelled fallback</td><td>Transport: Direct or Orbot SOCKS5; the fallback is announced on screen</td></tr>
       <tr><td>Wallet sync</td><td>The same node as NODE, or a wallet-only node you set</td><td>Direct or Orbot SOCKS5; a <code>.onion</code> node forces Tor</td></tr>
-      <tr><td>Mining</td><td>The pool set in SETTINGS</td><td>Plaintext only if you enable <code>ALLOW INSECURE STRATUM</code>; the engine connects directly</td></tr>
+      <tr><td>Mining</td><td>The pool set in SETTINGS</td><td>A TLS pool needs a certificate pin for that host before START; plaintext only if you enable <code>ALLOW INSECURE STRATUM</code>; the engine connects directly</td></tr>
+      <tr><td>Pool certificate fetch</td><td>The pool address you typed, in one TLS handshake when you press <code>FETCH CERT</code></td><td>SETTINGS → POOL CERT PIN; the handshake carries no login, no wallet address and no worker</td></tr>
       <tr><td>Market price</td><td><code>api.coingecko.com</code>, for XMR/USD</td><td>PRIVACY → MARKET PRICE; off means no request at all</td></tr>
     </table>
     <p>There is no analytics SDK, no crash reporter, no advertising identifier, no update check and no request to a
@@ -67,8 +68,8 @@
         the backup sheet is open.</li>
       <li><strong>The wallet password, public metadata and send journal</strong> — name, network, address, restore
         height, subaddress labels and what this device sent — in the encrypted vault.</li>
-      <li><strong>Settings and secrets</strong> — pool password, worker id, node TLS pin, the chosen endpoints — in the
-        same vault.</li>
+      <li><strong>Settings and secrets</strong> — pool password, worker id, the pool certificate pin, node TLS pin, the
+        chosen endpoints — in the same vault.</li>
       <li><strong>A local diagnostics log</strong>, a fixed-size buffer in memory. Addresses, txids and long
         base64-looking tokens are elided as they are written; export is a share action you trigger, and nothing is
         uploaded.</li>
@@ -92,9 +93,12 @@
       <code>*.onion</code>. A LAN node is reached over TLS on 18089 and never falls back to plaintext; the same
       allowlist is enforced a second time in code. A <code>.onion</code> node goes through Orbot's SOCKS5 proxy with
       remote DNS, so the host name reaches Tor and not the network around you.</p>
-    <p>Pool TLS is encryption without authentication: the engine cannot take a certificate fingerprint, so a pool
-      session is private on the wire but not impersonation-proof. What the engine never does is send the wallet's
-      seed or signing material to a pool, in any mode.</p>
+    <p>Pool TLS is pinned, not trusted: a <code>stratum+ssl://</code> pool is verified against the certificate's own
+      DER SHA-256, compared inside the engine during the handshake. A certificate that differs closes the connection
+      before login, so the wallet address is not sent to an impostor. The pin is captured by <code>FETCH CERT</code>,
+      one read-only handshake with the address you typed, and saved only after you confirm that address; a plaintext
+      pool has no certificate to pin and is allowed only through <code>ALLOW INSECURE STRATUM</code>. What the engine
+      never does is send the wallet's seed or signing material to a pool, in any mode.</p>
 
     <h2>Permissions</h2>
     <table>
@@ -140,12 +144,12 @@
       </nav>
     </div>
     <div class="foot-note">
-      <span>ShadowCore v1.0.1 · privacy policy</span>
+      <span>ShadowCore v1.0.2 · privacy policy</span>
       <span>this page loads nothing from another host · no cookies · no analytics</span>
     </div>
   </div>
 </footer>
 
-<script src="../../assets/js/site.js?v=2026-11-22f" defer></script>
+<script src="../../assets/js/site.js?v=2026-12-11a" defer></script>
 </body>
 </html>

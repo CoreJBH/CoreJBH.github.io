@@ -79,7 +79,7 @@
             '<img class="shadow-icon" src="assets/img/icon-shadowcore.png?v=2026-11-29a" width="96" height="96" alt="ShadowCore app icon: a black tesseract with a glowing Monero orange core" decoding="async">' +
             '<div class="shadow-intro">' +
               '<h2 class="shadow-title" id="shadowcore-title">ShadowCore</h2>' +
-              '<p class="shadow-badge">V1.0.1 · MINE / PULSE / WALLET / NODE</p>' +
+              '<p class="shadow-badge">V1.0.2 · MINE / PULSE / WALLET / NODE</p>' +
             '</div>' +
           '</div>' +
           '<p class="shadow-lead">The dark twin of PocketCore. Monero CPU solo/P2Pool mining (RandomX), live network ' +
@@ -87,12 +87,13 @@
             'zero telemetry, GitHub &amp; Obtainium only.</p>' +
           '<div class="shadow-cols">' +
             '<div>' +
-              '<h3>What v1.0.1 ships</h3>' +
+              '<h3>What it ships</h3>' +
               '<ul class="checks shadow-list">' +
                 '<li><b>MINE</b> — the XMRig 6.27.0 RandomX engine in the APK, on the phone&rsquo;s own cores: solo against a monerod you run, or P2Pool.</li>' +
                 '<li><b>PULSE</b> — the Monero network as your node sees it: height, difficulty, hash rate, mempool.</li>' +
                 '<li><b>WALLET</b> — a monero_c wallet with a 25-word seed, subaddresses and a fee quoted before you send; keys never leave the phone.</li>' +
                 '<li><b>NODE</b> — drive a monerod that already runs: sync, peers, block and transaction lookup, Tor.</li>' +
+                '<li><b>POOL TLS</b> — the pool&rsquo;s certificate is pinned by its DER SHA-256 and checked inside the engine before login.</li>' +
               '</ul>' +
             '</div>' +
             '<div>' +
@@ -106,10 +107,10 @@
           '</div>' +
           '<div class="actions" style="margin-top:26px">' +
             '<a class="btn btn-primary" href="shadowcore/">Open the ShadowCore page</a>' +
-            '<a class="btn btn-ghost" href="https://github.com/CoreJBH/shadowcore/releases/download/v1.0.1/shadowcore-v1.0.1-arm64-release.apk" rel="noopener">Download APK · v1.0.1</a>' +
+            '<a class="btn btn-ghost" href="https://github.com/CoreJBH/shadowcore/releases/download/v1.0.2/shadowcore-v1.0.2-arm64-release.apk" rel="noopener">Download APK · v1.0.2</a>' +
           '</div>' +
-          '<p class="shadow-foot">v1.0.1 fixes the CREATE WALLET crash, the hidden tab labels, the icon ratio and the ' +
-            'header mark. Source on GitHub, updates through Obtainium.</p>' +
+          '<p class="shadow-foot">Mining, the chain, the wallet and the node, with the pool&rsquo;s certificate pinned ' +
+            'before the first share. Source on GitHub, updates through Obtainium.</p>' +
         '</article>' +
       '</div>' +
     '</section>';
@@ -123,9 +124,9 @@
       '<p class="desc">The dark twin of PocketCore. A Monero workbench: XMRig RandomX mining on the phone, the chain&rsquo;s live pulse, a local wallet whose keys stay on the device, and a remote monerod console over Tor.</p>' +
       '<span class="meta">XMRig · monero_c · Kotlin · arm64</span>' +
       '<div class="card-links">' +
-        '<span class="ver">v1.0.1</span>' +
+        '<span class="ver">v1.0.2</span>' +
         '<a href="shadowcore/">The page</a>' +
-        '<a href="https://github.com/CoreJBH/shadowcore/releases/download/v1.0.1/shadowcore-v1.0.1-arm64-release.apk" rel="noopener">APK <span aria-hidden="true">&#8599;</span></a>' +
+        '<a href="https://github.com/CoreJBH/shadowcore/releases/download/v1.0.2/shadowcore-v1.0.2-arm64-release.apk" rel="noopener">APK <span aria-hidden="true">&#8599;</span></a>' +
       '</div>' +
     '</article>';
 

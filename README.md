@@ -56,7 +56,7 @@ preview inside a card.
 | PocketCore | v1.4.1-vc32 | <https://github.com/CoreJBH/pocketcore/releases/latest> |
 | Coradian | v1.1.12 | <https://github.com/CoreJBH/coradian/releases/tag/v1.1.12> |
 | Hashes | v1.0.2 | <https://github.com/CoreJBH/hashes/releases/latest> |
-| ShadowCore | v1.0.1 | <https://github.com/CoreJBH/shadowcore/releases/tag/v1.0.1> |
+| ShadowCore | v1.0.2 | <https://github.com/CoreJBH/shadowcore/releases/tag/v1.0.2> |
 | ZeroWallet | v1.3.1 | <https://github.com/CoreJBH/zerowallet/releases/latest> |
 | TransAct | v0.7.3 | <https://github.com/CoreJBH/transact/releases/tag/v0.7.3> |
 | NodePulse | v1.2.2 | <https://github.com/CoreJBH/nodepulse/releases/tag/v1.2.2> |
@@ -64,7 +64,7 @@ preview inside a card.
 PocketCore's card downloads the APK straight from
 `releases/latest/download/pocketcore-v1.4.1-vc32.apk`; the Hashes page uses
 the same shape, `releases/latest/download/hashes-v1.0.2-arm64-release.apk`. ShadowCore's
-two links point at the tag instead, `releases/download/v1.0.1/shadowcore-v1.0.1-arm64-release.apk`,
+two links point at the tag instead, `releases/download/v1.0.2/shadowcore-v1.0.2-arm64-release.apk`,
 because the page publishes the SHA-256 of that exact file. TransAct's card points at the
 versioned asset too, `releases/download/v0.7.3/transact-v0.7.3-vc26.apk`, because v0.7.0
 renamed the asset - `releases/latest/download/cleanswap.apk` no longer resolves - and since
@@ -202,12 +202,14 @@ The repository is the site: commit to `main` and GitHub Pages publishes it
   `handoffs/🎬-coradian-상세-페이지-gif-제작-반영/render_v119.py` with `make_welcome.py` and `make_flow.py`, then encoded
   with ffmpeg at 412×915. The images have version-neutral names (`coradian-welcome.gif`, `coradian-flow.gif`,
   `coradian-chat.webp`), so a new render replaces a file instead of adding a version to the folder
-- ShadowCore `v1.0.1` (versionCode 2, versionName `1.0.1`), `shadowcore-v1.0.1-arm64-release.apk`,
-  34,379,511 bytes, SHA-256 `94f1345df9f68216d251f9d00fe85b2c66e46cb470817226992b0ecd155fea60`,
+- ShadowCore `v1.0.2` (versionCode 3, versionName `1.0.2`), `shadowcore-v1.0.2-arm64-release.apk`,
+  34,396,843 bytes, SHA-256 `9e0a9e13ef217a0f0a73c8246a44ada7104c43f748151775e26bf452e85b14a2`,
   signer certificate SHA-256 `0bcfdef6741d10c6eedf17240f78f8bfad44c0351bd7f96db3196df223cfcaa2`
-  (`CN=CoreJBH, OU=ShadowCore, RSA 4096`, the same key as v1.0.0), `arm64-v8a`, Android 8.0+ (API 26);
-  the page, the homepage tile and the egg teaser (both in `assets/js/site.js`) must carry the same
-  asset name and hash
+  (`CN=CoreJBH, OU=ShadowCore, O=CoreJBH, L=Gumi, ST=Gyeongsangbuk-do, C=KR`, RSA 4096, the same key as
+  v1.0.0 and v1.0.1), `arm64-v8a`, Android 8.0+ (API 26), `MINER_ABI v3`; `libxmrig.so` is 8,302,832 bytes
+  (SHA-256 `f8eb87f7bbe2e82640585d13fe5e49773af8873af717a8e6e295ae32868b15c4`), and the build carries 196 unit
+  tests with 0 lint errors; the page, the homepage tile and the egg teaser (both in `assets/js/site.js`) must
+  carry the same asset name and hash
 - TransAct `v0.7.3` (versionCode 26), `transact-v0.7.3-vc26.apk`, 230,175 bytes,
   SHA-256 `7bf75d419d3c30a7d426c94c0850ec0baa47ac176d692193ee337f0ffbe8bbf8`,
   signer certificate SHA-256 `888a76ed67b3def1ffdf815e5274848bc2f9de9cdf1a8c94b8d8fb29e68d1bc2`
