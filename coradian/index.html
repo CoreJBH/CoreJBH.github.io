@@ -15,7 +15,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coradian — a Markdown vault with an on-device agent</title>
-<meta name="description" content="Coradian keeps every note as a plain .md file under filesDir/vault/, in a folder tree you shape, with [[WikiLinks]], #tags and backlinks rebuilt from the files. A llama.cpp Qwen3.5-2B agent runs on the phone's CPU: it searches the vault, reads and writes the notes, and answers in one or two sentences in Fast mode. whisper.cpp transcribes voice memos and .docx/.hwpx/.pdf text is read locally. One permission — INTERNET — for a model you chose and an optional DuckDuckGo lookup; note text never leaves the phone.">
+<meta name="description" content="Coradian keeps every note as a plain .md file under filesDir/vault/, in a folder tree you shape, with [[WikiLinks]], #tags and backlinks rebuilt from the files. A llama.cpp Qwen3.5-2B agent runs on the phone's CPU: it searches the vault, reads and writes the notes, and answers in one or two sentences in Fast mode. whisper.cpp transcribes voice memos and .docx/.hwpx/.pdf text is read locally. One permission — INTERNET — for a model you chose and an optional DuckDuckGo lookup; notes are never uploaded.">
 <meta name="author" content="CoreJBH">
 <meta name="theme-color" content="#05080F">
 <meta name="color-scheme" content="dark">
@@ -26,7 +26,7 @@
 <meta name="apple-mobile-web-app-title" content="CoreJBH">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Coradian — a Markdown vault with an on-device agent">
-<meta property="og:description" content="Notes are .md files in filesDir/vault/, and a llama.cpp model on the phone's CPU reads and writes them. The vault is searched so the matching notes sit in front of the model before it answers, whisper.cpp turns a voice memo into a note, and Office and PDF text is read locally. One permission: INTERNET, for a model you chose and an optional web search. Note text never leaves the phone.">
+<meta property="og:description" content="Notes are .md files in filesDir/vault/, and a llama.cpp model on the phone's CPU reads and writes them. The vault is searched so the matching notes sit in front of the model before it answers, whisper.cpp turns a voice memo into a note, and Office and PDF text is read locally. One permission: INTERNET, for a model you chose and an optional web search. Notes are never uploaded.">
 <meta property="og:url" content="https://corejbh.github.io/coradian/">
 <meta property="og:image" content="https://corejbh.github.io/assets/img/og-coradian.png?v=2026-12-10c">
 <meta name="twitter:card" content="summary_large_image">
@@ -87,7 +87,7 @@
           <span class="mono">whisper.cpp</span> turns a voice memo into a note, and <span class="mono">.docx</span>,
           <span class="mono">.hwpx</span> and <span class="mono">.pdf</span> text is read locally. The APK asks for one
           permission — <span class="mono">INTERNET</span> — which pays for a model you chose to download and a DuckDuckGo
-          lookup while <span class="mono">Web</span> is on. The notes themselves never leave the phone.</p>
+          lookup while <span class="mono">Web</span> is on. The notes themselves are never uploaded.</p>
         <div class="actions">
           <a class="btn btn-primary" href="https://github.com/CoreJBH/coradian/releases/download/v1.1.12/coradian-v1.1.12.apk" rel="noopener">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
@@ -429,7 +429,8 @@ vault moves with it</span></pre>
           <p class="sym">web_search(query)</p>
           <h3>A switch around one GET</h3>
           <p>DuckDuckGo's no-JavaScript endpoint, up to five hits, no cookie jar and no history kept. Only the query
-            string is sent — the tool never receives note text, titles or paths. With <span class="mono">Web</span> off
+            string is sent. The model writes it after reading your notes and is told to keep them out of it, but a word
+            from a note can still end up in a query. With <span class="mono">Web</span> off
             it refuses to run and says so, and while <span class="mono">Fast</span> is on it refuses for that turn
             without the Settings switch being touched.</p>
           <span class="where">ai/WebSearch.kt · html.duckduckgo.com</span>
@@ -613,8 +614,8 @@ vault moves with it</span></pre>
           <p class="kicker">WHAT LEAVES</p>
           <h3>A file name, and a query</h3>
           <p>From the model shop, the name of the Hugging Face file you chose to download and the request for it. While
-            <span class="mono">Web</span> is on, the text you searched for. The web tool receives only that query —
-            never note contents, titles or paths — and with the switch off <span class="mono">web_search</span>
+            <span class="mono">Web</span> is on, the search text the model wrote. It is told to leave your notes
+            out, but a word from one can end up in it. With the switch off <span class="mono">web_search</span>
             refuses to run.</p>
         </div>
         <div class="card">
