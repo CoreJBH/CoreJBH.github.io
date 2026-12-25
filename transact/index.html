@@ -90,7 +90,7 @@
       <span><b>sha256 hashlock</b></span>
       <span>solc 0.8.26 · no owner · no fees</span>
       <span>two endpoints, cross-checked</span>
-      <span>30 min – 7 day window</span>
+      <span>48-hour window</span>
       <span>one file, zero dependencies</span>
     </div>
   </div>
@@ -117,15 +117,16 @@
             <span class="mono">sha256(hashlock, sender, receiver, token, amount, timelock)</span> — the funding address
             is part of it, so copying the terms does not let a stranger lock them first and burn the id by
             refunding.</p>
-          <p style="color:var(--ink-dim)">The window has a floor, a ceiling and a margin: no less than 30 minutes, no
-            more than 7 days, and the Lightning invoice has to stay payable at least an hour past the window. A
+          <p style="color:var(--ink-dim)">The window outlasts the payment: the Lightning side has to be over at least
+            three hours before the escrow closes, so a new swap asks for 48 hours, or longer when the invoice needs
+            it, up to 7 days. An ordinary swap settles in seconds. A
             record past its timelock reads as <span class="mono">window closed</span>, not as locked.</p>
 
           <dl class="facts">
             <div><dt>hashlock</dt><dd>SHA-256, 32 bytes</dd></div>
             <div><dt>escrow</dt><dd>Arbitrum HTLC</dd></div>
             <div><dt>chains</dt><dd>Sepolia · One</dd></div>
-            <div><dt>window</dt><dd>30 min – 7 days</dd></div>
+            <div><dt>window</dt><dd>48 h, 7 days at most</dd></div>
             <div><dt>invoice</dt><dd>BOLT11 hold</dd></div>
             <div><dt>key</dt><dd>yours, in your wallet</dd></div>
           </dl>
@@ -381,7 +382,7 @@
         <div class="limit"><h3>One endpoint is trusted</h3><p>With a single RPC endpoint there is no cross-check, and the screen says so. Run your own node for real value.</p></div>
         <div class="limit"><h3>BOLT12 is refused</h3><p>An <span class="mono">lni1</span> invoice carries a Schnorr signature this page cannot verify, so it is refused and an ordinary hold invoice is asked for.</p></div>
         <div class="limit"><h3>Practice invoices cannot be paid</h3><p>They are real BOLT11 strings signed by a key that ships in the page. They verify and they parse, and no node holds that key.</p></div>
-        <div class="limit"><h3>Two clocks, one order</h3><p>The payment has to outlive the escrow. An invoice whose final delta would end before the window plus an hour is refused, because otherwise one secret could collect both legs.</p></div>
+        <div class="limit"><h3>Two clocks, one order</h3><p>The escrow has to outlive the payment. The USDT side knows the secret from the start, so if the escrow closed first it could take the USDT back and still collect the bitcoin. The price is time: when the other side vanishes, the USDT stays locked until the window ends.</p></div>
       </div>
     </div>
   </section>
