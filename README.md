@@ -53,7 +53,7 @@ preview inside a card.
 
 | Project | Version shown | Release link |
 | --- | --- | --- |
-| PocketCore | v1.4.1-vc32 | <https://github.com/CoreJBH/pocketcore/releases/latest> |
+| PocketCore | v1.5.2 | <https://github.com/CoreJBH/pocketcore/releases/latest> |
 | Coradian | v1.1.12 | <https://github.com/CoreJBH/coradian/releases/tag/v1.1.12> |
 | Hashes | v1.0.2 | <https://github.com/CoreJBH/hashes/releases/latest> |
 | ShadowCore | v1.0.2 | <https://github.com/CoreJBH/shadowcore/releases/tag/v1.0.2> |
@@ -62,7 +62,7 @@ preview inside a card.
 | NodePulse | v1.2.2 | <https://github.com/CoreJBH/nodepulse/releases/tag/v1.2.2> |
 
 PocketCore's card downloads the APK straight from
-`releases/latest/download/pocketcore-v1.4.1-vc32.apk`; the Hashes page uses
+`releases/latest/download/pocketcore-v1.5.2-vc38.apk`; the Hashes page uses
 the same shape, `releases/latest/download/hashes-v1.0.2-arm64-release.apk`. ShadowCore's
 two links point at the tag instead, `releases/download/v1.0.2/shadowcore-v1.0.2-arm64-release.apk`,
 because the page publishes the SHA-256 of that exact file. TransAct's card points at the

@@ -990,7 +990,7 @@ pre.cmd.wrap { white-space: pre-wrap; word-break: break-all; overflow-x: visible
 .doc {
   max-width: 800px;
   margin: 0 auto;
-  padding: clamp(36px, 6vw, 72px) 0 0;
+  padding: clamp(36px, 6vw, 72px) 24px 0;
 }
 .doc h1 { font-size: clamp(2rem, 4.4vw, 3rem); letter-spacing: -0.035em; }
 .doc .updated {

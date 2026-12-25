@@ -216,9 +216,9 @@
       <div class="principles five">
         <div class="principle reveal">
           <span class="n">01</span>
-          <h3>Zero-trust consensus</h3>
-          <p>No header, balance or confirmation is taken from a peer, an RPC endpoint or an API. Proof of work, Merkle
-            roots, scripts and signatures are checked by code that ships in the app.</p>
+          <h3>Verified, or named</h3>
+          <p>PocketCore checks every header, script and signature itself. The other apps ask a server for chain data, a
+            public one by default, and you can point the wallets at your own node. A number says where it came from.</p>
         </div>
         <div class="principle reveal">
           <span class="n">02</span>
@@ -235,15 +235,15 @@
         <div class="principle reveal">
           <span class="n">04</span>
           <h3>Local-first encryption</h3>
-          <p>Indexes, vaults and backups are AES-256-GCM ciphertext: a wallet's channel backup key is derived from its
-            BIP-39 phrase, and its stored phrase is sealed by a key inside the Android Keystore the screen lock opens.
-            None of it is escrowed, and none of it goes into cloud backup or device transfer.</p>
+          <p>Wallet vaults, node indexes and channel backups are AES-256-GCM ciphertext: the backup key is derived from
+            the BIP-39 phrase, and the stored phrase is sealed by a key inside the Android Keystore the screen lock opens.
+            Nothing is escrowed. Coradian's notes are plain files, kept private by Android itself.</p>
         </div>
         <div class="principle reveal">
           <span class="n">05</span>
-          <h3>Reproducible by record</h3>
-          <p>Each release publishes its build record, the APK's hash and its signer, and the source it came from.
-            Rebuild it and compare, or install it and check the hash first.</p>
+          <h3>Released on record</h3>
+          <p>Each release publishes the APK, its hash and the source it came from. Check the hash before you install, or
+            build the app yourself. A rebuild will not match the published file byte for byte.</p>
         </div>
       </div>
 
@@ -272,7 +272,7 @@
           no team page and no marketing department. The projects are built to be read — single-file apps,
           unmodified upstream trees, unit tests and a build record that names every hash it ships.</p>
         <p>There is no account to create and nothing to subscribe to. If you want to know what a tool does,
-          open the source, rebuild it, and compare the hash of your build with the one in the release.</p>
+          open the source and build it yourself, or compare the hash of the file you downloaded with the one in the release.</p>
         <div class="actions">
           <a class="btn btn-ghost" href="https://github.com/CoreJBH?tab=repositories" rel="noopener">
             <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
