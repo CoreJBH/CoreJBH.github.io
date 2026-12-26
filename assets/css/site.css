@@ -2946,3 +2946,255 @@ h2 { font-weight: 700; }
   gap: 18px;
 }
 @media (max-width: 760px) { .grid.bento { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------------------------------------------- the Core Labs page theme
+   /core-labs/ is painted in the app's own palette instead of the label's blue:
+   the near-black field the lab is drawn on, one neon cyan, a dimmer teal as
+   the second cyan, and slate hairlines. Scoped to body.theme-corelabs, so every
+   other page keeps the stylesheet it had; only the colours the shared
+   components hardcode are restated here. */
+
+body.theme-corelabs {
+  --bg: #000000;
+  --bg-deep: #05080a;
+  --panel: #0c1013;
+  --panel-2: #121619;
+  --line: #242a2f;
+  --line-soft: #14181b;
+  --ink: #e8eaec;
+  --ink-dim: #b9c0c5;
+  --muted: #8a9298;
+  --cyan: #22d3ee;
+  --sky: #8bebfa;
+  --violet: #0e7f93;
+  --good: #35d6a4;
+  --corelabs-teal: #0e7f93;
+  background-color: var(--bg);
+}
+
+/* ambient light: one cyan wash behind the lab, a dimmer teal at the edge */
+body.theme-corelabs::before {
+  background:
+    radial-gradient(900px 620px at 76% -6%, rgba(34, 211, 238, 0.12), transparent 62%),
+    radial-gradient(760px 560px at 4% 2%, rgba(14, 127, 147, 0.12), transparent 60%),
+    radial-gradient(1100px 900px at 50% 118%, rgba(0, 0, 0, 0.92), transparent 70%),
+    linear-gradient(180deg, #000000 0%, #05080a 48%, #000000 100%);
+}
+body.theme-corelabs::after {
+  background-image:
+    linear-gradient(to right, rgba(34, 211, 238, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 211, 238, 0.045) 1px, transparent 1px);
+}
+
+body.theme-corelabs a:hover { color: #a6f0fb; }
+body.theme-corelabs ::selection { background: rgba(34, 211, 238, 0.28); color: #fff; }
+body.theme-corelabs .skip { background: var(--cyan); color: #00181d; }
+body.theme-corelabs .skip:focus { color: #00181d; }
+
+/* header: the same bar, under a cyan hairline */
+body.theme-corelabs .site-head {
+  background: rgba(0, 0, 0, 0.82);
+  border-bottom-color: rgba(22, 40, 60, 0.9);
+}
+body.theme-corelabs .site-head::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.55) 18%, rgba(34, 211, 238, 0.55) 82%, transparent);
+  opacity: 0.6;
+}
+/* the mark is assets/img/mark-corelabs.svg, already drawn in the app's cyan;
+   the page adds only enough glow to lift it off the near-black header. The
+   shadow sits between the two earlier tries: a 9px halo went white on a phone
+   screen and read as a bright blob, while a 3px wash at 0.28 left the mark too
+   dim — 5px at 0.48 is the middle that reads as line-work with a halo */
+body.theme-corelabs .brand .brand-mark {
+  filter: drop-shadow(0 0 5px rgba(34, 211, 238, 0.48));
+}
+body.theme-corelabs .site-nav .gh:hover { color: #a6f0fb; }
+
+/* the wordmark takes the cyan gradient */
+body.theme-corelabs .wordmark {
+  background: linear-gradient(96deg, #ffffff 8%, #c4f7ff 52%, #22d3ee 94%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* badges: slate, with the release one lit in cyan */
+body.theme-corelabs .badge { background: rgba(18, 22, 25, 0.85); }
+body.theme-corelabs .badge.live {
+  border-color: rgba(34, 211, 238, 0.46);
+  color: #9df1ff;
+  background: rgba(34, 211, 238, 0.08);
+}
+body.theme-corelabs .badge.live::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.9);
+  vertical-align: 1px;
+}
+
+/* buttons: the toned gradient, read in the app's cyan rather than the label's blue */
+body.theme-corelabs .btn-primary {
+  background: linear-gradient(180deg, #0e7f95, #075465);
+  border-color: rgba(125, 239, 255, 0.4);
+  color: #eafcff;
+}
+body.theme-corelabs .btn-primary:hover {
+  background: linear-gradient(180deg, #1295ad, #086579);
+  border-color: rgba(125, 239, 255, 0.62);
+  color: #fff;
+}
+body.theme-corelabs .btn-ghost {
+  background: rgba(18, 22, 25, 0.7);
+  color: var(--ink);
+}
+body.theme-corelabs .btn-ghost:hover {
+  border-color: rgba(34, 211, 238, 0.5);
+  background: rgba(9, 28, 38, 0.75);
+}
+body.theme-corelabs .btn-link:hover { color: #a6f0fb; }
+
+/* the at-a-glance strip and the hero note */
+body.theme-corelabs .strip { color: #7f98ab; }
+body.theme-corelabs .strip b { color: var(--sky); }
+body.theme-corelabs .hero-note span::before { background: var(--cyan); box-shadow: 0 0 8px rgba(34, 211, 238, 0.85); }
+
+/* the app mark in the hero: a cyan ring on the app's own black */
+body.theme-corelabs .mark-row .app-icon {
+  border-color: rgba(34, 211, 238, 0.4);
+  box-shadow: 0 0 44px rgba(34, 211, 238, 0.26), 0 10px 30px rgba(0, 0, 0, 0.7);
+  background: #000000;
+}
+
+/* cards, specs, facts */
+body.theme-corelabs .card {
+  background: linear-gradient(180deg, rgba(18, 22, 25, 0.94), rgba(6, 12, 22, 0.94));
+}
+body.theme-corelabs .card:hover {
+  border-color: rgba(34, 211, 238, 0.4);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(34, 211, 238, 0.07);
+}
+body.theme-corelabs .spec {
+  background: linear-gradient(180deg, rgba(11, 19, 33, 0.96), rgba(5, 11, 20, 0.96));
+}
+body.theme-corelabs .spec .where { color: #7f98ab; }
+body.theme-corelabs .facts { background: var(--line-soft); }
+body.theme-corelabs .facts div { background: rgba(7, 13, 23, 0.96); }
+body.theme-corelabs .facts dt { color: #7f98ab; }
+
+/* the lab diagram */
+body.theme-corelabs .arch {
+  background: linear-gradient(180deg, rgba(9, 16, 27, 0.92), rgba(0, 0, 0, 0.96));
+}
+body.theme-corelabs .arch .layer { background: rgba(12, 21, 34, 0.72); }
+body.theme-corelabs .arch .layer.core {
+  border-color: rgba(34, 211, 238, 0.4);
+  box-shadow: inset 0 0 44px rgba(34, 211, 238, 0.1);
+}
+body.theme-corelabs .arch .down { color: #4f7285; }
+body.theme-corelabs .arch .chip { color: var(--sky); }
+
+/* a note set against the way apps with an account work */
+body.theme-corelabs .compare > div {
+  background: linear-gradient(180deg, rgba(9, 16, 27, 0.8), rgba(5, 10, 18, 0.8));
+}
+body.theme-corelabs .compare .proof {
+  border-color: rgba(34, 211, 238, 0.3);
+  background:
+    radial-gradient(420px 200px at 100% 0%, rgba(34, 211, 238, 0.1), transparent 70%),
+    linear-gradient(180deg, rgba(8, 22, 30, 0.9), rgba(5, 12, 20, 0.9));
+}
+body.theme-corelabs .compare .row { color: #7f98ab; }
+body.theme-corelabs .compare .row b { color: var(--ink); }
+
+/* the verify block and its hash boxes */
+body.theme-corelabs .verify {
+  border-color: rgba(34, 211, 238, 0.24);
+  background:
+    radial-gradient(600px 320px at 100% 0%, rgba(34, 211, 238, 0.1), transparent 65%),
+    linear-gradient(180deg, rgba(9, 17, 28, 0.96), rgba(5, 9, 16, 0.96));
+}
+body.theme-corelabs .hash {
+  background: #050b13;
+  color: #a6f2ff;
+}
+body.theme-corelabs .hash code { color: #a6f2ff; }
+body.theme-corelabs .copy { background: rgba(18, 22, 25, 0.9); }
+body.theme-corelabs .copy:hover { border-color: rgba(34, 211, 238, 0.6); color: #fff; }
+body.theme-corelabs pre.cmd {
+  background: #050b13;
+  color: #cfe6f4;
+}
+body.theme-corelabs pre.cmd .p { color: #5d676d; }
+
+/* the folder and the note: mono blocks that are a file, not a screenshot */
+body.theme-corelabs .file {
+  margin: 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: rgba(0, 0, 0, 0.75);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.85;
+  color: var(--muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+body.theme-corelabs .file b { color: var(--ink); font-weight: 500; }
+body.theme-corelabs .file .c { color: var(--sky); }
+body.theme-corelabs .file .t { color: var(--cyan); }
+body.theme-corelabs .file .d { color: #5c7d92; }
+
+/* what it does not do: a teal edge, dimmer than the warnings on other pages */
+body.theme-corelabs .limit {
+  border-left-color: rgba(14, 127, 147, 0.9);
+  background: rgba(8, 14, 24, 0.75);
+}
+
+/* the places the shared components hardcode the old cyan */
+body.theme-corelabs .spec::before {
+  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.5), transparent);
+}
+body.theme-corelabs ul.checks li::before {
+  background: var(--cyan);
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.8);
+}
+body.theme-corelabs ul.checks.steps li::before {
+  background: rgba(34, 211, 238, 0.1);
+  border-color: rgba(34, 211, 238, 0.4);
+  color: var(--cyan);
+}
+
+/* next · what the previews show: the shared check list, as rows with a status */
+body.theme-corelabs #next ul.checks { gap: 0; }
+body.theme-corelabs #next ul.checks li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 18px;
+  padding: 10px 0 10px 26px;
+  border-bottom: 1px solid var(--line-soft);
+}
+body.theme-corelabs #next ul.checks li:last-child { border-bottom: 0; }
+body.theme-corelabs #next ul.checks li span {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* footer */
+body.theme-corelabs .foot-brand .brand-mark {
+  filter: drop-shadow(0 0 4px rgba(34, 211, 238, 0.36));
+}
+body.theme-corelabs .foot-note { color: #808a90; }

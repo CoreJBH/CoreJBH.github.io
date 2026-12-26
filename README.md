@@ -1,6 +1,6 @@
 # CoreJBH.github.io
 
-Static site for **CoreJBH**, **PocketCore**, **Coradian**, **Hashes** and **ShadowCore**, served by GitHub Pages at
+Static site for **CoreJBH**, **PocketCore**, **Coradian**, **Core Labs**, **Hashes** and **ShadowCore**, served by GitHub Pages at
 <https://corejbh.github.io/>.
 
 No build step, no framework, no external host. Every page, stylesheet, script and
@@ -16,6 +16,7 @@ hashes/index.html              Hashes landing page
 hashes/privacy/index.html      Hashes privacy policy
 zerowallet/index.html          ZeroWallet landing page
 coradian/index.html            Coradian landing page
+core-labs/index.html           Core Labs landing page
 shadowcore/index.html          ShadowCore landing page
 shadowcore/privacy/index.html  ShadowCore privacy policy
 transact/index.html            TransAct landing page (CleanSwap until v0.7.0)
@@ -37,8 +38,8 @@ nodepulse/entities.json        the verified entity table NodePulse adopts when i
 
 ## The seven projects
 
-The home page names six in PascalCase — PocketCore, ZeroWallet, TransAct,
-NodePulse, Hashes and Coradian — and shows the version each one ships. ShadowCore is the
+The home page names seven in PascalCase — PocketCore, ZeroWallet, TransAct,
+NodePulse, Hashes, Coradian and Core Labs — and shows the version each one ships. ShadowCore is the
 seventh and is not on the page at all: `assets/js/site.js` builds its teaser, its
 project tile and its footer link when the easter egg opens, and removes them
 when it closes, so a plain load of `/` shows six tools and no mention of the
@@ -60,6 +61,7 @@ preview inside a card.
 | ZeroWallet | v1.3.1 | <https://github.com/CoreJBH/zerowallet/releases/latest> |
 | TransAct | v0.7.3 | <https://github.com/CoreJBH/transact/releases/tag/v0.7.3> |
 | NodePulse | v1.2.2 | <https://github.com/CoreJBH/nodepulse/releases/tag/v1.2.2> |
+| Core Labs | v0.4.0 | not released yet |
 
 PocketCore's card downloads the APK straight from
 `releases/latest/download/pocketcore-v1.5.2-vc38.apk`; the Hashes page uses
@@ -89,6 +91,7 @@ site changes.
 | `/zerowallet/` | `theme-zerowallet` | deep obsidian `#050811` with midnight navy and steel blue `#3b5998` / `#5b7db1` / `#7c98c8` |
 | `/transact/`, `/cleanswap/` | `theme-transact` | obsidian green with the mint and gold arrows |
 | `/shadowcore/`, `/shadowcore/privacy/` | `theme-shadowcore` | near-black with Monero orange |
+| `/core-labs/` | `theme-corelabs` | the app's own field: `#000000` ground, `#22d3ee` cyan, teal `#0e7f93`, slate hairlines |
 | `/coradian/` | `theme-coradian` | the app's own field: `#05080f` ground, `#00e5ff` neon cyan, teal `#168296`, slate hairlines |
 
 Each themed page also takes its own app icon as favicon (32/192/512 and a 180
