@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://corejbh.github.io/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://corejbh.github.io/pocketcore/</loc>
@@ -43,5 +43,9 @@
   <url>
     <loc>https://corejbh.github.io/coradian/</loc>
     <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://corejbh.github.io/core-labs/</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
 </urlset>

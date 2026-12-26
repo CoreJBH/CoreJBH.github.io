@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<!--
+  Core Labs landing page — the current release, and nothing else.
+  This page describes what Core Labs is at the version it ships today: the version badge, the counts,
+  and the feature spec in the present tense. There is deliberately no patch log here; what each
+  release changed belongs in CoreJBH/core-labs's release notes.
+  There is no download button and no source link yet: the APK is signed with a test key and the
+  repository is not open. Add both here once they are, and not before.
+  Images carry version-neutral filenames (corelabs-home.webp, corelabs-phase.webp,
+  corelabs-route.webp), so a new render replaces a file instead of adding another version.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Core Labs — a chemistry and materials lab that runs offline</title>
+<meta name="description" content="Core Labs works out chemistry and materials problems on the phone with no network: 108 experiments, 74,951 substances, 99 binary and 18 ternary phase diagrams, Hartree-Fock on the device, and about 53,000 molecules solved ahead of time with GFN2-xTB and 416 with DFT.">
+<meta name="author" content="CoreJBH">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="application-name" content="CoreJBH">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="CoreJBH">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Core Labs — a chemistry and materials lab that runs offline">
+<meta property="og:description" content="An order in plain words, worked out on the phone: 3D on the left, a chart on the right, the equations underneath, and a Markdown report. No network permission.">
+<meta property="og:url" content="https://corejbh.github.io/core-labs/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://corejbh.github.io/core-labs/">
+<link rel="icon" href="../assets/img/icon-corelabs-32.png?v=2026-12-26a" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/img/icon-corelabs-192.png?v=2026-12-26a" sizes="192x192" type="image/png">
+<link rel="icon" href="../assets/img/icon-corelabs.png?v=2026-12-26a" sizes="512x512" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/icon-corelabs-180.png?v=2026-12-26a" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest?v=2026-11-22g">
+<link rel="stylesheet" href="../assets/css/site.css?v=2026-12-26a">
+</head>
+<body class="theme-corelabs">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="CoreJBH home">
+      <img class="brand-mark" src="../assets/img/mark-corelabs.svg?v=2026-12-26a" width="30" height="30" alt="" decoding="async">
+      <span class="word">CORE<span class="dot">JBH</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#lab">The lab</a>
+      <a href="#orders">Orders</a>
+      <a href="#numbers" class="opt">The numbers</a>
+      <a href="#checks">Checks</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero app-hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="badge-row">
+          <span class="badge live">v0.4.0</span>
+          <span class="badge">108 experiments</span>
+          <span class="badge">74,951 substances</span>
+          <span class="badge">no network permission</span>
+          <span class="badge">Android 10+</span>
+          <span class="badge">9.1 MB</span>
+        </div>
+        <div class="mark-row">
+          <img class="app-icon" src="../assets/img/icon-corelabs.png?v=2026-12-26a" width="76" height="76" alt="Core Labs app icon: a tesseract drawn in cyan line-work on a black field" decoding="async">
+          <h1 class="wordmark">Core Labs</h1>
+        </div>
+        <p class="lead" style="margin-top:20px">A chemistry and materials-engineering lab that does its own arithmetic on
+          the phone. Write what you want in plain words and the app works it out: the structure in 3D on the left, the
+          chart on the right, the equations line by line underneath, and a Markdown report you can save. Every
+          experiment states what it rests on and how far it can be trusted, so a number arrives with its basis and its
+          error beside it. There is no account, no server and no <span class="mono">INTERNET</span> permission in the
+          build — the substances, the phase diagrams, the thermodynamic tables and the molecules solved ahead of time
+          all ship inside the APK.</p>
+        <p class="hero-note">
+          <span>no account</span><span>no network permission</span><span>everything computed on the device</span><span>Markdown reports you keep</span>
+        </p>
+      </div>
+
+      <figure class="hero-shot">
+        <img src="../assets/img/corelabs-home.webp?v=2026-12-26a" width="412" height="915" alt="The Core Labs home screen: a tesseract of atoms turning slowly above a single input field on a pure black field, with the four tabs along the bottom" fetchpriority="high" decoding="async">
+        <figcaption>The home screen · one field, and the tesseract turning above it</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="strip" aria-label="At a glance">
+      <span><b>108 experiments</b></span>
+      <span>15,640 worked examples</span>
+      <span>99 binary · 18 ternary phase diagrams</span>
+      <span>Hartree-Fock on the device</span>
+      <span>~53,000 molecules solved with GFN2-xTB</span>
+      <span>303 checks against known values</span>
+    </div>
+  </div>
+
+  <section class="sec" id="lab">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx">01 / THE LAB</span>
+        <h2>Twelve fields, and the instruments that go with them</h2>
+        <p>Equilibria and reactions, reaction rates, solutions and electrochemistry, phase diagrams, heat and phase
+          change, mechanical properties, diffusion and heat treatment, crystals and electrons, surfaces and the
+          nanoscale, polymers and glasses, synthesis routes, and a drawer of calculators and safety data.</p>
+      </div>
+
+      <div class="prose">
+        <span class="q">Pick a substance, put it in the instrument, read what comes out.</span>
+        <p>SEM, TEM, AFM, FTIR, Raman, XRD, XPS and EDS are not canned pictures: the app takes the substance you chose
+          and works out what that instrument would show for it. The same is true of the rest — a phase fraction comes
+          from the lever rule on a CALPHAD-computed diagram, a titration curve from the equilibria of the species in
+          the beaker, a nanowire's strength from the atoms being pulled apart.</p>
+        <p>Molecules are solved on the device with Hartree-Fock in STO-3G or 3-21G, with the orbitals, the electron
+          density and the electrostatic map drawn from the coefficients the phone just computed. Beside them the app
+          carries about 53,000 molecules already solved with GFN2-xTB and 416 with DFT (B3LYP/def2-SVP), so a geometry,
+          a HOMO and a dipole moment appear the moment you open the molecule, and a value is always labelled with the
+          method that produced it.</p>
+        <p>Synthesis routes are worked backwards: 17 disconnection rules take the target apart until every piece is a
+          substance the app knows, and the route is drawn step by step with the conditions for each one. Explosives,
+          nerve agents and controlled drugs are refused, by name and by structure.</p>
+      </div>
+
+      <figure class="shot">
+        <img src="../assets/img/corelabs-route.webp?v=2026-12-26a" width="412" height="915" alt="Core Labs showing a synthesis route for aspirin: the shortest path is one step from acetic acid and salicylic acid, with the route drawn as boxes and an arrow, the molecule in 3D beside it, and the basis and error stated underneath" loading="lazy" decoding="async">
+        <figcaption>A synthesis route · one step, with what it starts from and what the route rests on</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="orders">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx">02 / ORDERS</span>
+        <h2>An order in plain words, and the work shown</h2>
+        <p>The app reads the order, picks the experiment, fills in what the sentence gave it and asks for nothing
+          else.</p>
+      </div>
+
+      <div class="prose">
+        <p>Ask for 0.4 wt% carbon steel held at 800 °C and the answer is austenite, all of it, on the Fe–C diagram with
+          the point marked and the lever rule written out. Every answer carries three things under it: the equations as
+          they were evaluated, the basis the numbers came from, and the error that basis admits to. A report in
+          Markdown, the chart as CSV, the structure as CIF or XYZ and the figures as PNG are one tap away.</p>
+        <p>15,640 example sentences ship with the app, searchable by field, and every one of them runs.</p>
+      </div>
+
+      <figure class="shot">
+        <img src="../assets/img/corelabs-phase.webp?v=2026-12-26a" width="412" height="915" alt="Core Labs answering a phase-diagram order: austenite 100 percent at 800 degrees for 0.4 weight percent carbon steel, with the iron-carbon diagram marked at that point, the crystal in 3D beside it, and the CALPHAD basis and its error underneath" loading="lazy" decoding="async">
+        <figcaption>A phase-diagram order · the answer, the diagram, the basis and the error</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="numbers">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx">03 / THE NUMBERS</span>
+        <h2>What ships inside the APK</h2>
+      </div>
+      <div class="prose">
+        <p class="file"><b>108</b> experiments in 12 fields · <b>15,640</b> worked examples · <b>74,951</b> substances
+          with their classes and search · <b>414</b> crystal structures · <b>99</b> binary phase diagrams (94 metal, 5
+          oxide) · <b>18</b> ternary isothermal sections · <b>~53,000</b> molecules solved with GFN2-xTB and <b>416</b>
+          with DFT · <b>303</b> checks against known values.</p>
+        <p>Thermodynamic tables come from NASA TM-4513, a US government public dataset. The substance list comes from
+          Wikidata and Open Notebook Science, both CC0. The phase diagrams were computed with pycalphad from the
+          databases shipped with it, and the molecules with tblite and PySCF; what ships is the computed output, not
+          the source databases. Tables whose compilation is itself copyrighted were left out on purpose.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="checks">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="idx">04 / CHECKS</span>
+        <h2>What has been checked, and what has not</h2>
+      </div>
+      <div class="prose">
+        <p>303 values the app computes are held against known ones — eutectic temperatures, melting points, standard
+          potentials, lattice constants, bond lengths — and all of them pass. All 3,557 worked examples run without
+          failure. The xTB dipole moments differ from measured values by 0.37 D on average over 79 molecules, and the
+          xTB bond lengths from B3LYP/6-31G* geometries by 0.01 Å over 74 bonds. The APK makes no outside requests and
+          has no missing files or script errors.</p>
+        <p>What has not been checked: the app has not been tried on a real phone. Identifying your own FTIR or XRD
+          measurement has only been tried with simulated data. Oxide invariant temperatures sit 10–45 °C from published
+          values, and the app says so where it shows them. The interface is in Korean today; an English one is the
+          next piece of work. The build is signed with a test key, so there is no download here yet.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img class="brand-mark" src="../assets/img/mark-corelabs.svg?v=2026-12-26a" width="30" height="30" alt="" decoding="async">
+        <div>
+          <div class="word">CORE<span class="dot" style="color:var(--cyan)">JBH</span></div>
+          <p class="tagline">Core Labs &middot; verify, don't trust.</p>
+        </div>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="../">CoreJBH</a>
+        <a href="https://github.com/CoreJBH" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+    <div class="foot-note">
+      <span>Core Labs v0.4.0 &middot; com.core.labs &middot; Android 10+</span>
+      <span>this page loads nothing from another host &middot; no cookies &middot; no analytics</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/js/site.js?v=2026-12-11a" defer></script>
+</body>
+</html>
