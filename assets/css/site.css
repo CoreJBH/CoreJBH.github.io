@@ -3198,3 +3198,7 @@ body.theme-corelabs .foot-brand .brand-mark {
   filter: drop-shadow(0 0 4px rgba(34, 211, 238, 0.36));
 }
 body.theme-corelabs .foot-note { color: #808a90; }
+
+/* Core Labs: the two phone captures in the body keep the hero's width, so a wide
+   screen does not blow a 412-px-wide screen up to the column width */
+body.theme-corelabs .shot { max-width: 340px; justify-self: center; margin-inline: auto; }
