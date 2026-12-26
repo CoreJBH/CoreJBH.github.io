@@ -14,7 +14,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Core Labs — a chemistry and materials lab that runs offline</title>
-<meta name="description" content="Core Labs works out chemistry and materials problems on the phone with no network: 108 experiments, 74,951 substances, 99 binary and 18 ternary phase diagrams, Hartree-Fock on the device, and about 53,000 molecules solved ahead of time with GFN2-xTB and 416 with DFT.">
+<meta name="description" content="Core Labs works out chemistry and materials problems on the phone with no network: 108 experiments, 74,951 substances, 94 binary and 18 ternary phase diagrams, Hartree-Fock on the device, and about 53,000 molecules solved ahead of time with GFN2-xTB and 416 with DFT.">
 <meta name="author" content="CoreJBH">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
@@ -94,10 +94,10 @@
     <div class="strip" aria-label="At a glance">
       <span><b>108 experiments</b></span>
       <span>15,640 worked examples</span>
-      <span>99 binary · 18 ternary phase diagrams</span>
+      <span>94 binary · 18 ternary phase diagrams</span>
       <span>Hartree-Fock on the device</span>
       <span>~53,000 molecules solved with GFN2-xTB</span>
-      <span>303 checks against known values</span>
+      <span>299 checks against known values</span>
     </div>
   </div>
 
@@ -166,9 +166,8 @@
       </div>
       <div class="prose">
         <p class="file"><b>108</b> experiments in 12 fields · <b>15,640</b> worked examples · <b>74,951</b> substances
-          with their classes and search · <b>414</b> crystal structures · <b>99</b> binary phase diagrams (94 metal, 5
-          oxide) · <b>18</b> ternary isothermal sections · <b>~53,000</b> molecules solved with GFN2-xTB and <b>416</b>
-          with DFT · <b>303</b> checks against known values.</p>
+          with their classes and search · <b>414</b> crystal structures · <b>94</b> binary phase diagrams · <b>18</b> ternary isothermal sections · <b>~53,000</b> molecules solved with GFN2-xTB and <b>416</b>
+          with DFT · <b>299</b> checks against known values.</p>
         <p>Thermodynamic tables come from NASA TM-4513, a US government public dataset. The substance list comes from
           Wikidata and Open Notebook Science, both CC0. The phase diagrams were computed with pycalphad from the
           databases shipped with it, and the molecules with tblite and PySCF; what ships is the computed output, not
@@ -184,14 +183,13 @@
         <h2>What has been checked, and what has not</h2>
       </div>
       <div class="prose">
-        <p>303 values the app computes are held against known ones — eutectic temperatures, melting points, standard
+        <p>299 values the app computes are held against known ones — eutectic temperatures, melting points, standard
           potentials, lattice constants, bond lengths — and all of them pass. All 3,557 worked examples run without
           failure. The xTB dipole moments differ from measured values by 0.37 D on average over 79 molecules, and the
           xTB bond lengths from B3LYP/6-31G* geometries by 0.01 Å over 74 bonds. The APK makes no outside requests and
           has no missing files or script errors.</p>
         <p>What has not been checked: the app has not been tried on a real phone. Identifying your own FTIR or XRD
-          measurement has only been tried with simulated data. Oxide invariant temperatures sit 10–45 °C from published
-          values, and the app says so where it shows them. The interface is in Korean today; an English one is the
+          measurement has only been tried with simulated data. The interface is in Korean today; an English one is the
           next piece of work. The build is signed with a test key, so there is no download here yet.</p>
       </div>
     </div>
