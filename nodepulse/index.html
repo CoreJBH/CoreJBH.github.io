@@ -23,7 +23,7 @@
 <link rel="icon" href="../assets/img/icon-nodepulse-512.png" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/icon-nodepulse-180.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest?v=2026-11-22g">
-<link rel="stylesheet" href="../assets/css/site.css?v=2026-12-30b">
+<link rel="stylesheet" href="../assets/css/site.css?v=2026-12-30d">
 </head>
 <body class="theme-nodepulse">
 <a class="skip" href="#main">Skip to content</a>
@@ -48,16 +48,20 @@
   <section class="hero app-hero">
     <div class="wrap">
       <div>
-        <p class="app-id"><img src="../assets/img/icon-nodepulse.png" width="54" height="54" alt="">NodePulse</p>
+        <div class="badge-row"><span class="badge live"><span data-rel="nodepulse.tag">v1.2.2</span> released</span></div>
+        <div class="mark-row">
+          <img class="app-icon" src="../assets/img/icon-nodepulse.png" width="76" height="76" alt="">
+          <p class="wordmark">NodePulse</p>
+        </div>
         <h1 class="title">The Bitcoin network, on&nbsp;one&nbsp;globe.</h1>
         <p class="lead">NodePulse maps the computers that verify Bitcoin, the Lightning channels between them, and the largest known holders. Everything it shows is public.</p>
         <div class="actions">
           <a class="btn btn-primary" href="https://github.com/CoreJBH/nodepulse/releases/download/v1.2.2/nodepulse-v1.2.2-vc18.apk" rel="noopener" data-rel="nodepulse.href"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span>Download <span data-rel="nodepulse.tag">v1.2.2</span></span></a>
           <a class="btn btn-ghost" href="https://github.com/CoreJBH/nodepulse" rel="noopener">Read the source</a>
         </div>
-        <p class="fine">Android 7.0 or later · <span data-rel="nodepulse.mb">904 KB</span> APK · MIT license</p>
+        <p class="hero-note"><span>Android 7.0 or later</span><span><span data-rel="nodepulse.mb">904 KB</span> APK</span><span>MIT license</span></p>
       </div>
-      <div class="phone"><img src="../assets/img/nodepulse-l1.webp" width="720" height="1590" alt="NodePulse showing Bitcoin nodes as points of light on a blue globe, with block height, mempool size and fees below" fetchpriority="high" decoding="async"></div>
+      <div class="phone"><video data-play muted loop playsinline preload="none" poster="../assets/img/nodepulse-l1.webp" width="720" height="1590" aria-label="NodePulse: a blue globe with Bitcoin nodes is turned by hand, then the Lightning layer shows a violet globe with channels"><source src="../assets/img/nodepulse-motion.mp4?v=2026-12-30d" type="video/mp4"></video></div>
     </div>
   </section>
 
@@ -196,7 +200,10 @@
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-grid">
-      <a class="brand" href="../" aria-label="CoreJBH home"><span class="word">CORE<span class="dot">JBH</span></span></a>
+      <a class="foot-brand" href="../" aria-label="CoreJBH home">
+        <img class="brand-mark" src="../assets/img/tesseract-mark.png" width="32" height="32" alt="">
+        <span><span class="word">CORE<span class="dot">JBH</span></span><span class="tagline">NodePulse · verify, don&#8217;t trust.</span></span>
+      </a>
       <nav class="foot-links" aria-label="Apps">
         <a href="../pocketcore/">PocketCore</a>
         <a href="../zerowallet/">ZeroWallet</a>
@@ -213,6 +220,6 @@
   </div>
 </footer>
 
-<script src="../assets/js/site.js?v=2026-12-30b" defer></script>
+<script src="../assets/js/site.js?v=2026-12-30d" defer></script>
 </body>
 </html>

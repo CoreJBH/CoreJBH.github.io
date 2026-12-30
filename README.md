@@ -46,14 +46,15 @@ breaks as soon as the next version is out.
 ## Pictures
 
 App screens appear on the app pages only, never on the home page or in link previews. Do not use
-captures from a personal phone. The files are WebP, 720 px wide, without a status bar or metadata.
+captures from a personal phone. A clip shows only what the app really does; people who prefer less
+motion see its still picture. The pictures are WebP, 720 px wide, without a status bar or metadata.
 
 | Files | Source |
 | --- | --- |
-| `pocketcore-*`, `zerowallet-home`, `coradian-*` | Drawn from the app's layout and colors in its source, with example values |
+| `pocketcore-*`, `zerowallet-*`, `coradian-*`, `hashes-*`, `shadowcore-*` | Drawn from the app's layout and colors in its source, with example values |
 | `nodepulse-*` | NodePulse 1.2.2 in a browser, fed with the public test data in its `fixtures/` folder |
 | `transact-*` | TransAct 0.7.4 in a browser with a local test chain and an example price |
-| `hashes-*`, `shadowcore-*` | Drawn from the app's layout with example values |
+| `<app>-motion.mp4` | The clip at the top of each app page: about 10 seconds, 600 px wide, H.264, no sound. Same source as the app's pictures |
 | `globe.mp4` | NodePulse 1.2.2 with its built-in snapshot, one full turn |
 | `og-*.jpg` | Link previews, 1200 × 630 |
 

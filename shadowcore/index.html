@@ -23,7 +23,7 @@
 <link rel="icon" href="../assets/img/icon-shadowcore-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/icon-shadowcore-180.png" sizes="180x180">
 <link rel="manifest" href="/shadowcore/manifest.webmanifest">
-<link rel="stylesheet" href="../assets/css/site.css?v=2026-12-30b">
+<link rel="stylesheet" href="../assets/css/site.css?v=2026-12-30d">
 </head>
 <body class="theme-shadowcore">
 <a class="skip" href="#main">Skip to content</a>
@@ -48,16 +48,20 @@
   <section class="hero app-hero">
     <div class="wrap">
       <div>
-        <p class="app-id"><img src="../assets/img/icon-shadowcore.png" width="54" height="54" alt="">ShadowCore</p>
+        <div class="badge-row"><span class="badge live"><span data-rel="shadowcore.tag">v1.0.3</span> released</span></div>
+        <div class="mark-row">
+          <img class="app-icon" src="../assets/img/icon-shadowcore.png" width="76" height="76" alt="">
+          <p class="wordmark">SHADOWCORE</p>
+        </div>
         <h1 class="title">The private side of&nbsp;CoreJBH.</h1>
         <p class="lead">ShadowCore is a Monero wallet, miner and node console in one app. Your keys stay on the phone, and the wallet finds your coins without telling a server which ones are yours.</p>
         <div class="actions">
           <a class="btn btn-primary" href="https://github.com/CoreJBH/shadowcore/releases/download/v1.0.3/shadowcore-v1.0.3-arm64-release.apk" rel="noopener" data-rel="shadowcore.href"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span>Download <span data-rel="shadowcore.tag">v1.0.3</span></span></a>
           <a class="btn btn-ghost" href="https://github.com/CoreJBH/shadowcore" rel="noopener">Read the source</a>
         </div>
-        <p class="fine">Android 8.0 or later · arm64 · <span data-rel="shadowcore.mb">34.4 MB</span> APK · GPL-3.0 license</p>
+        <p class="hero-note"><span>Android 8.0 or later</span><span>arm64</span><span><span data-rel="shadowcore.mb">34.4 MB</span> APK</span><span>GPL-3.0 license</span></p>
       </div>
-      <div class="phone"><img src="../assets/img/shadowcore-wallet.webp" width="720" height="1562" alt="The ShadowCore wallet with an example balance, send and receive buttons and recent activity" fetchpriority="high" decoding="async"></div>
+      <div class="phone"><video data-play muted loop playsinline preload="none" poster="../assets/img/shadowcore-mine.webp" width="720" height="1590" aria-label="The ShadowCore mining screen with example values: mining starts, the pool certificate is verified and the hash rate climbs"><source src="../assets/img/shadowcore-motion.mp4?v=2026-12-30d" type="video/mp4"></video></div>
     </div>
   </section>
 
@@ -99,9 +103,9 @@
         <p class="lead">The node console feeds the wallet, and the wallet gives the miner its payout address. You can separate them.</p>
       </div>
       <div class="shots">
-        <figure><div class="phone"><img src="../assets/img/shadowcore-wallet.webp" width="720" height="1562" alt="The wallet screen with example values" loading="lazy" decoding="async"></div><figcaption>Wallet</figcaption></figure>
-        <figure><div class="phone"><img src="../assets/img/shadowcore-mine.webp" width="720" height="1562" alt="The mining screen: hash rate, eight threads and the session log" loading="lazy" decoding="async"></div><figcaption>Miner</figcaption></figure>
-        <figure><div class="phone"><img src="../assets/img/shadowcore-pulse.webp" width="720" height="1562" alt="The network screen: chain height, hash rate and recent blocks" loading="lazy" decoding="async"></div><figcaption>Network</figcaption></figure>
+        <figure><div class="phone"><img src="../assets/img/shadowcore-wallet.webp" width="720" height="1590" alt="The wallet screen with example values" loading="lazy" decoding="async"></div><figcaption>Wallet</figcaption></figure>
+        <figure><div class="phone"><img src="../assets/img/shadowcore-mine.webp" width="720" height="1590" alt="The mining screen: hash rate, RandomX engine, pool and power limits" loading="lazy" decoding="async"></div><figcaption>Miner</figcaption></figure>
+        <figure><div class="phone"><img src="../assets/img/shadowcore-pulse.webp" width="720" height="1590" alt="The network screen: chain height, hash rate and recent blocks" loading="lazy" decoding="async"></div><figcaption>Network</figcaption></figure>
       </div>
       <p class="fine center" style="margin-top:26px">Drawn from the app&#8217;s layout with example values.</p>
     </div>
@@ -187,7 +191,10 @@
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-grid">
-      <a class="brand" href="../" aria-label="CoreJBH home"><span class="word">CORE<span class="dot">JBH</span></span></a>
+      <a class="foot-brand" href="../" aria-label="CoreJBH home">
+        <img class="brand-mark" src="../assets/img/mark-shadowcore.svg" width="32" height="32" alt="">
+        <span><span class="word">CORE<span class="dot">JBH</span></span><span class="tagline">ShadowCore · verify, don&#8217;t trust.</span></span>
+      </a>
       <nav class="foot-links" aria-label="Apps">
         <a href="../pocketcore/">PocketCore</a>
         <a href="../zerowallet/">ZeroWallet</a>
@@ -205,6 +212,6 @@
   </div>
 </footer>
 
-<script src="../assets/js/site.js?v=2026-12-30b" defer></script>
+<script src="../assets/js/site.js?v=2026-12-30d" defer></script>
 </body>
 </html>

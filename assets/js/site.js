@@ -35,17 +35,27 @@
     else window.addEventListener("load", register);
   }
 
-  /* The globe plays only while it is on screen, and not for people who prefer less motion. */
+  /* Clips play only while they are on screen, and not for people who prefer less motion.
+     A click or the space key stops and starts a clip in a phone. */
   var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!still && "IntersectionObserver" in window) {
     var seen = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
-        else e.target.pause();
+        if (e.isIntersecting && !e.target.hasAttribute("data-held")) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
+        else if (!e.isIntersecting) e.target.pause();
       });
     }, { rootMargin: "200px" });
     document.querySelectorAll("video[data-play]").forEach(function (v) { seen.observe(v); });
   }
+  document.querySelectorAll(".phone video").forEach(function (v) {
+    var flip = function () {
+      if (v.paused) { v.removeAttribute("data-held"); v.play(); }
+      else { v.setAttribute("data-held", ""); v.pause(); }
+    };
+    v.tabIndex = 0;
+    v.addEventListener("click", flip);
+    v.addEventListener("keydown", function (e) { if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(); } });
+  });
 
   function legacy(text, done) {
     var ta = document.createElement("textarea");
@@ -84,9 +94,12 @@
   var TEASER =
     '<section class="shadow-sec" id="shadowcore" aria-labelledby="shadowcore-title">' +
       '<div class="wrap">' +
-        '<article class="panel shadow-card">' +
-          '<img class="shadow-icon" src="assets/img/icon-shadowcore.png" width="76" height="76" alt="">' +
-          '<h2 class="title" id="shadowcore-title">You found ShadowCore.</h2>' +
+        '<article class="shadow-card">' +
+          '<div class="shadow-head">' +
+            '<img class="shadow-icon" src="assets/img/icon-shadowcore.png" width="88" height="88" alt="">' +
+            '<div><h2 class="shadow-title" id="shadowcore-title">ShadowCore</h2>' +
+            '<p class="shadow-badge">v1.0.3 · mine / pulse / wallet / node</p></div>' +
+          '</div>' +
           '<p class="lead">The private side of CoreJBH: a Monero wallet, a miner and a node console in one app. ' +
             'Your keys stay on the phone, and the wallet finds your coins without telling a server which ones are yours.</p>' +
           '<ul class="facts">' +
