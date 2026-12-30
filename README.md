@@ -45,17 +45,17 @@ breaks as soon as the next version is out.
 
 ## Pictures
 
-App screens appear on the app pages only, never on the home page or in link previews. Do not use
+App screens appear on the app pages only, never on the home page or in link previews. Each app page has
+one clip and no still pictures; the WebP file is the first frame, shown until the clip plays. Do not use
 captures from a personal phone. A clip shows only what the app really does; people who prefer less
-motion see its still picture. The pictures are WebP, 720 px wide, without a status bar or metadata.
+motion see its still picture. The pictures are WebP, 600 px wide, without a status bar or metadata.
 
 | Files | Source |
 | --- | --- |
 | `pocketcore-*`, `zerowallet-*`, `coradian-*`, `hashes-*`, `shadowcore-*` | Drawn from the app's layout and colors in its source, with example values |
 | `nodepulse-*` | NodePulse 1.2.2 in a browser, fed with the public test data in its `fixtures/` folder |
 | `transact-*` | TransAct 0.7.4 in a browser with a local test chain and an example price |
-| `<app>-motion.mp4` | The clip at the top of each app page: about 10 seconds, 600 px wide, H.264, no sound. Same source as the app's pictures |
-| `globe.mp4` | NodePulse 1.2.2 with its built-in snapshot, one full turn |
+| `<app>-motion.mp4` | The clip at the top of each app page: 11 to 19 seconds that end where they begin, 30 frames per second, 600 px wide, H.264, no sound. Same source as the app's picture |
 | `og-*.jpg` | Link previews, 1200 × 630 |
 
 ## Colors
@@ -63,7 +63,7 @@ motion see its still picture. The pictures are WebP, 720 px wide, without a stat
 `assets/css/site.css` has one palette per app. A page picks it with a class on `<body>`:
 `theme-zerowallet`, `theme-transact`, `theme-nodepulse`, `theme-hashes`, `theme-coradian` or
 `theme-shadowcore`. The home page and PocketCore use the default blue. After a change to the
-stylesheet or the script, raise the `?v=` in the pages.
+stylesheet, the script, a clip or its picture, raise the `?v=` in the pages.
 
 ## Data for NodePulse
 
