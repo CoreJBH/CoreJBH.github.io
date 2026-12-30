@@ -63,7 +63,7 @@ motion see its still picture. The pictures are WebP, 600 px wide, without a stat
 `assets/css/site.css` has one palette per app. A page picks it with a class on `<body>`:
 `theme-zerowallet`, `theme-transact`, `theme-nodepulse`, `theme-hashes`, `theme-coradian` or
 `theme-shadowcore`. The home page and PocketCore use the default blue. After a change to the
-stylesheet or the script, raise the `?v=` in the pages.
+stylesheet, the script, a clip or its picture, raise the `?v=` in the pages.
 
 ## Data for NodePulse
 
