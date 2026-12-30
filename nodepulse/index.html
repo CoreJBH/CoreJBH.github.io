@@ -23,7 +23,7 @@
 <link rel="icon" href="../assets/img/icon-nodepulse-512.png" sizes="512x512" type="image/png">
 <link rel="apple-touch-icon" href="../assets/img/icon-nodepulse-180.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest?v=2026-11-22g">
-<link rel="stylesheet" href="../assets/css/site.css?v=2026-12-30d">
+<link rel="stylesheet" href="../assets/css/site.css?v=2026-12-30e">
 </head>
 <body class="theme-nodepulse">
 <a class="skip" href="#main">Skip to content</a>
@@ -61,7 +61,7 @@
         </div>
         <p class="hero-note"><span>Android 7.0 or later</span><span><span data-rel="nodepulse.mb">904 KB</span> APK</span><span>MIT license</span></p>
       </div>
-      <div class="phone"><video data-play muted loop playsinline preload="none" poster="../assets/img/nodepulse-l1.webp" width="720" height="1590" aria-label="NodePulse: a blue globe with Bitcoin nodes is turned by hand, then the Lightning layer shows a violet globe with channels"><source src="../assets/img/nodepulse-motion.mp4?v=2026-12-30d" type="video/mp4"></video></div>
+      <figure class="motion"><div class="phone"><video data-play muted loop playsinline preload="none" poster="../assets/img/nodepulse-l1.webp" width="600" height="1326" aria-label="NodePulse: a globe with Bitcoin nodes is turned by hand, then come the Lightning channels and the list of known holders"><source src="../assets/img/nodepulse-motion.mp4?v=2026-12-30e" type="video/mp4"></video></div><figcaption>The app running on the public test data in its repository.</figcaption></figure>
     </div>
   </section>
 
@@ -96,34 +96,6 @@
     </div>
   </section>
 
-  <section class="globe">
-    <div class="wrap">
-      <h2 class="title reveal">Each dot is a place with&nbsp;nodes</h2>
-      <p class="lead">Positions come from the Bitnodes crawler, grouped into cells of three degrees. Nothing is added for looks.</p>
-      <div class="orb">
-        <video data-play muted loop playsinline preload="none" poster="../assets/img/globe.webp" width="720" height="720" aria-label="A turning globe with a dot for each place where Bitcoin nodes were found">
-          <source src="../assets/img/globe.mp4" type="video/mp4">
-        </video>
-      </div>
-      <p class="fine">Recorded from the app with its built-in node snapshot.</p>
-    </div>
-  </section>
-
-  <section class="sec" id="screens">
-    <div class="wrap">
-      <div class="sec-head center reveal">
-        <h2 class="title">Three views</h2>
-        <p class="lead">Switch between the node network, the Lightning network and the 235 known entities behind 1,899 public addresses.</p>
-      </div>
-      <div class="shots">
-        <figure><div class="phone"><img src="../assets/img/nodepulse-l1.webp" width="720" height="1590" alt="The Bitcoin layer: nodes across the Americas, Europe and Africa" loading="lazy" decoding="async"></div><figcaption>Bitcoin nodes</figcaption></figure>
-        <figure><div class="phone"><img src="../assets/img/nodepulse-lightning.webp" width="720" height="1590" alt="The Lightning layer: violet globe with lines between nodes" loading="lazy" decoding="async"></div><figcaption>Lightning channels</figcaption></figure>
-        <figure><div class="phone"><img src="../assets/img/nodepulse-entities.webp" width="720" height="1590" alt="The Entities screen: 20,999,999.977 BTC supply, split into tracked, private and unmined coins" loading="lazy" decoding="async"></div><figcaption>Known holders</figcaption></figure>
-      </div>
-      <p class="fine center" style="margin-top:26px">The app running on the public test data in its repository.</p>
-    </div>
-  </section>
-
   <section class="sec" id="details">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -132,11 +104,11 @@
       <div class="deep">
         <details>
           <summary>Where the data comes from</summary>
-          <div class="body"><p>Node positions come from Bitnodes. Blocks, fees, balances and Lightning channels come from mempool.space and two mirrors. If they do not answer, the app shows the last saved data and says so.</p></div>
+          <div class="body"><p>Node positions come from the Bitnodes crawler, grouped into cells of three degrees. Nothing is added for looks. Blocks, fees, balances and Lightning channels come from mempool.space and two mirrors. If they do not answer, the app shows the last saved data and says so.</p></div>
         </details>
         <details>
           <summary>How the supply is counted</summary>
-          <div class="body"><p>The total supply is calculated from the rules of the protocol: 210,000 blocks for each reward, which then halves. It ends at 20,999,999.977 BTC. Known holdings are the sum of published addresses, and estimates are marked as estimates.</p></div>
+          <div class="body"><p>The total supply is calculated from the rules of the protocol: 210,000 blocks for each reward, which then halves. It ends at 20,999,999.977 BTC. Known holdings are the sum of 1,899 published addresses behind 235 known entities, and estimates are marked as estimates.</p></div>
         </details>
         <details>
           <summary>How it draws</summary>
@@ -220,6 +192,6 @@
   </div>
 </footer>
 
-<script src="../assets/js/site.js?v=2026-12-30d" defer></script>
+<script src="../assets/js/site.js?v=2026-12-30e" defer></script>
 </body>
 </html>

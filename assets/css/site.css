@@ -170,7 +170,8 @@ figcaption { margin-top: 18px; font-size: 13.5px; line-height: 1.5; color: var(-
 @media (max-width: 460px) { .hero-mark { width: 56px; height: 56px; border-radius: 16px; margin-bottom: 20px; } }
 
 .app-hero .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(36px, 6vw, 88px); align-items: center; }
-.app-hero .phone { justify-self: center; }
+.app-hero .motion { justify-self: center; width: 100%; max-width: 312px; }
+.motion figcaption { margin-top: 20px; font-size: 12.5px; }
 .app-id { font-family: var(--mono); display: flex; align-items: center; gap: 14px; margin-bottom: 26px; font-size: 1.05rem; font-weight: 600; letter-spacing: 0.14em; }
 .app-id img { width: 54px; height: 54px; border-radius: 14px; }
 .app-hero { padding-bottom: 0; }
@@ -179,7 +180,7 @@ figcaption { margin-top: 18px; font-size: 13.5px; line-height: 1.5; color: var(-
 .app-hero .actions { margin-top: 32px; }
 @media (max-width: 860px) {
   .app-hero .wrap { grid-template-columns: minmax(0, 1fr); }
-  .app-hero .phone { width: 78%; margin-top: 12px; }
+  .app-hero .motion { width: 78%; margin-top: 12px; }
 }
 
 /* ---- sections ---- */
@@ -231,15 +232,6 @@ figcaption { margin-top: 18px; font-size: 13.5px; line-height: 1.5; color: var(-
 .facts b { display: block; font-weight: 600; letter-spacing: -0.02em; }
 .facts span, .tech { font-family: var(--mono); font-size: 13px; line-height: 1.5; letter-spacing: 0; color: var(--sky); }
 
-/* NodePulse globe */
-.globe { position: relative; overflow-x: clip; text-align: center; padding-top: var(--gap); }
-.globe .title { font-size: clamp(2.6rem, 7.6vw, 5.9rem); }
-.globe .lead { margin: 22px auto 0; max-width: 30em; }
-.globe .actions { justify-content: center; margin-top: 30px; }
-.orb { position: relative; width: min(760px, 116vw); margin: clamp(4px, 2vw, 24px) 0 0 50%; aspect-ratio: 1; transform: translateX(-50%); }
-.orb video, .orb img { width: 100%; height: 100%; -webkit-mask-image: radial-gradient(circle, #000 60%, transparent 70%); mask-image: radial-gradient(circle, #000 60%, transparent 70%); }
-.globe .fine { margin-top: 4px; }
-
 /* the other apps, one under another */
 .card { position: relative; min-width: 0; border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(180deg, color-mix(in srgb, var(--panel-2) 92%, transparent), color-mix(in srgb, var(--panel) 92%, transparent)); transition: border-color 0.3s ease; }
 .apps { display: grid; gap: 16px; }
@@ -273,18 +265,6 @@ figcaption { margin-top: 18px; font-size: 13.5px; line-height: 1.5; color: var(-
 .cell .tech + .fine { margin-top: 8px; }
 .crypto.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 660px) { .crypto.two { grid-template-columns: minmax(0, 1fr); } }
-
-/* screens */
-.shots { display: flex; justify-content: center; gap: clamp(24px, 4vw, 56px); }
-.shots figure { flex: 0 1 312px; min-width: 0; }
-@media (max-width: 760px) {
-  .shots { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; gap: 20px; margin: 0 -24px; padding: 0 11vw 28px; scrollbar-width: none; }
-  .shots::-webkit-scrollbar { display: none; }
-  .shots figure { flex: 0 0 72vw; max-width: 312px; scroll-snap-align: center; }
-  .shots.one { justify-content: center; }
-}
-
-@media (max-width: 460px) { .shots { margin: 0 -18px; } }
 
 /* details */
 .deep { border-top: 1px solid var(--line); }
