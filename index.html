@@ -3,29 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CoreJBH — Verify, don't trust</title>
-<meta name="description" content="CoreJBH is independent Bitcoin engineering: PocketCore, a real Bitcoin Core full node for Android, Hashes, a solo miner with a CRT terminal, plus ZeroWallet, TransAct, NodePulse and Coradian, a Markdown vault with an agent that runs on the phone. No accounts, no telemetry, no servers you have to trust.">
+<title>CoreJBH: Verify, don&#8217;t trust</title>
+<meta name="description" content="PocketCore runs a full Bitcoin node on your phone. More open source apps from CoreJBH do their cryptography on the device, with no accounts and no tracking.">
 <meta name="author" content="CoreJBH">
 <meta name="theme-color" content="#030B27">
 <meta name="color-scheme" content="dark">
 <meta name="application-name" content="CoreJBH">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="CoreJBH">
 <meta property="og:type" content="website">
-<meta property="og:title" content="CoreJBH — Verify, don't trust">
-<meta property="og:description" content="Independent Bitcoin and cryptography engineering. PocketCore runs an unmodified Bitcoin Core 32.1 full node on your phone.">
+<meta property="og:site_name" content="CoreJBH">
+<meta property="og:title" content="CoreJBH: Verify, don&#8217;t trust">
+<meta property="og:description" content="PocketCore runs a full Bitcoin node on your phone. More open source apps from CoreJBH do their cryptography on the device, with no accounts and no tracking.">
 <meta property="og:url" content="https://corejbh.github.io/">
-<meta property="og:image" content="https://corejbh.github.io/assets/img/og-pocketcore.png">
+<meta property="og:image" content="https://corejbh.github.io/assets/img/og-home.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://corejbh.github.io/">
-<link rel="icon" href="assets/img/favicon-32.png?v=2026-11-22f" sizes="32x32" type="image/png">
-<link rel="icon" href="assets/img/icon-192.png?v=2026-11-22f" sizes="192x192" type="image/png">
-<link rel="icon" href="assets/img/icon-512.png?v=2026-11-22f" sizes="512x512" type="image/png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2026-11-22f" sizes="180x180">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/img/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest?v=2026-11-22g">
-<link rel="stylesheet" href="assets/css/site.css?v=2026-12-08c">
+<link rel="stylesheet" href="assets/css/site.css?v=2026-12-30d">
 </head>
 <body>
 <div class="shadow-veil" aria-hidden="true"></div>
@@ -34,12 +32,12 @@
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="./" aria-label="CoreJBH home" data-shadow-trigger>
-      <img class="brand-mark pc-mark" src="assets/img/tesseract-mark.png?v=2026-11-22f" data-shadow-src="assets/img/tesseract-shadow-mark.png?v=2026-11-29a" width="30" height="30" alt="" decoding="async">
+      <img class="brand-mark pc-mark" src="assets/img/tesseract-mark.png" data-shadow-src="assets/img/tesseract-shadow-mark.png" width="28" height="28" alt="">
       <span class="word">CORE<span class="dot">JBH</span></span>
     </a>
     <nav class="site-nav" aria-label="Main">
       <a href="#flagship"><span class="nm">PocketCore</span></a>
-      <a href="#projects">Projects</a>
+      <a class="opt2" href="#projects">Projects</a>
       <a href="#architecture" class="opt">Architecture</a>
       <a class="gh" href="https://github.com/CoreJBH" rel="noopener">GitHub &#8599;</a>
     </nav>
@@ -52,7 +50,7 @@
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <button class="hero-mark" type="button" data-shadow-trigger aria-label="PocketCore tesseract mark">
-          <img class="pc-mark" src="assets/img/tesseract-512.png?v=2026-11-22f" data-shadow-src="assets/img/tesseract-shadow.png?v=2026-11-29a" width="64" height="64" alt="" decoding="async">
+          <img class="pc-mark" src="assets/img/tesseract-512.png" data-shadow-src="assets/img/tesseract-shadow.png" width="64" height="64" alt="" decoding="async">
         </button>
         <p class="eyebrow">Independent Bitcoin &amp; cryptography engineering</p>
         <h1 class="display">Verify,<br><span class="glow">don't trust.</span></h1>
@@ -73,212 +71,182 @@
     </div>
   </section>
 
-  <section class="sec" id="flagship">
+  <section class="sec" id="flagship" style="padding-top:clamp(24px,4vw,48px)">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="idx">01 / FLAGSHIP</span>
-        <h2>PocketCore</h2>
-        <p>A full node, not a promise: the chain is checked on the phone that holds it.</p>
-      </div>
-
-      <article class="flagship reveal">
-        <div class="flag-copy">
-          <div class="flag-head">
-            <img class="pc-mark" data-shadow-trigger src="assets/img/tesseract-512.png?v=2026-11-22f" data-shadow-src="assets/img/tesseract-shadow.png?v=2026-11-29a" width="62" height="62" alt="PocketCore tesseract icon" decoding="async">
-            <div>
-              <div class="name">PocketCore</div>
-              <div class="sub">Bitcoin Core 32.1 · Android arm64</div>
+      <article class="panel flagship">
+        <div class="split">
+          <div class="flag-copy">
+            <p class="app-id"><img class="pc-mark" data-shadow-trigger src="assets/img/tesseract-512.png" data-shadow-src="assets/img/tesseract-shadow.png" width="54" height="54" alt="">PocketCore</p>
+            <h2 class="title">A Bitcoin full node in&nbsp;your&nbsp;pocket.</h2>
+            <p class="lead">PocketCore runs Bitcoin Core 32.1 on your phone. It repeats the math behind every block, so you do not have to take a server&#8217;s word for it.</p>
+            <ul class="facts">
+              <li><b>Was the work done?</b><span>SHA-256d proof of work</span></li>
+              <li><b>Did the owner sign?</b><span>ECDSA and Schnorr on secp256k1</span></li>
+              <li><b>Was anything changed?</b><span>Merkle root over every transaction</span></li>
+              <li><b>Can others read the traffic?</b><span>BIP 324 encryption between nodes that support it</span></li>
+            </ul>
+            <div class="actions">
+              <a class="btn btn-primary" href="pocketcore/"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 4l4 4-4 4"/></svg>Explore PocketCore</a>
+              <a class="btn btn-ghost" href="https://github.com/CoreJBH/pocketcore/releases/download/v1.5.3/pocketcore-v1.5.3-vc39.apk" rel="noopener" data-rel="pocketcore.href"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span>Download <span data-rel="pocketcore.tag">v1.5.3</span></span></a>
             </div>
           </div>
-          <p style="color:var(--ink-dim);margin:0">An unmodified <code class="mono" style="color:#9ddcff">bitcoind</code> — Bitcoin Core 32.1,
-            cross-compiled for <span class="mono" style="color:#9ddcff">aarch64-linux-android</span> — runs as a child process
-            on your phone, and every block is checked by Core's own code on your own CPU: nothing is re-implemented in
-            Kotlin, nothing is delegated to a server.</p>
-          <p style="color:var(--ink-dim);margin:16px 0 0">It serves that chain to a wallet on the same phone — an Electrum
-            server on <span class="mono" style="color:#9ddcff">127.0.0.1:50001</span> or an Esplora API on
-            <span class="mono" style="color:#9ddcff">:3000</span>, both loopback only and off until you turn them on.</p>
-          <p style="color:var(--ink-dim);margin:16px 0 0">A thermal guard and Eco / Balanced / Full sync profiles keep the
-            phone usable while it validates.</p>
-
-          <div class="actions">
-            <a class="btn btn-primary" href="pocketcore/">
-              <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 4l4 4-4 4"/></svg>
-              Open the PocketCore page
-            </a>
-            <a class="btn btn-ghost" href="https://github.com/CoreJBH/pocketcore/releases/latest/download/pocketcore-v1.5.2-vc38.apk" rel="noopener">
-              <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
-              Download APK · v1.5.2
-            </a>
+          <div class="check" data-check>
+            <h3>Check a real block yourself</h3>
+            <p>This is the first block after the one that started Bitcoin. A node hashes these numbers twice and looks at the result. Your browser can do the same.</p>
+            <dl>
+              <div><dt>Previous block</dt><dd>00000000&#8230;0a8ce26f</dd></div>
+              <div><dt>Transactions</dt><dd>0e3e2357&#8230;fd512098</dd></div>
+              <div><dt>Time</dt><dd>9 Jan 2009, 02:54:25 UTC</dd></div>
+              <div><dt>Counter</dt><dd data-nonce>2573394689</dd></div>
+            </dl>
+            <div class="out" aria-live="polite">
+              <code data-hash><b>00000000</b>839a8e6886ab5951d76f411475428afc90947ee320161bbf18eb6048</code>
+              <p data-verdict>Low enough. The work is real.</p>
+            </div>
+            <button class="btn btn-ghost" type="button" data-flip hidden>Change the counter by one</button>
+            <p class="fine">SHA-256d over the 80-byte header of block 1.</p>
           </div>
         </div>
-
-        <dl class="facts">
-          <div><dt>daemon</dt><dd>Core 32.1 · C++</dd></div>
-          <div><dt>ABI</dt><dd>arm64-v8a</dd></div>
-          <div><dt>Android</dt><dd>8.0+ (API 26)</dd></div>
-          <div><dt>thermal guard</dt><dd>40 °C · 3 profiles</dd></div>
-          <div><dt>wallet servers</dt><dd>Electrum :50001<br>Esplora :3000</dd></div>
-          <div><dt>storage</dt><dd>pruned → full</dd></div>
-        </dl>
       </article>
     </div>
   </section>
 
   <section class="sec" id="projects">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="idx">02 / PROJECTS</span>
-        <h2 data-tools-title>Five more tools, one rule</h2>
-        <p>Each does its arithmetic on your device. None of them phones home.</p>
+      <div class="sec-head reveal">
+        <h2 class="title" data-tools-title>Five more apps, same rule</h2>
+        <p class="lead">Each one uses cryptography for a different job, and none of them needs an account.</p>
       </div>
-
-      <div class="grid bento">
-        <article class="card proj reveal">
-          <div class="top">
-            <img src="assets/img/icon-zerowallet.png?v=2026-12-06a" width="42" height="42" alt="" decoding="async">
+      <div class="apps">
+        <article class="card proj reveal" style="--c:#4c86ff">
+          <img src="assets/img/icon-zerowallet.png" width="68" height="68" alt="">
+          <div>
             <a class="pname" href="zerowallet/">ZeroWallet</a>
+            <h3>Hold your own bitcoin.</h3>
+            <p class="desc">A Bitcoin and Lightning wallet. Your keys are made on the phone, encrypted there, and never sent anywhere.</p>
+            <span class="tech">AES-256-GCM · PBKDF2 · Android Keystore</span>
           </div>
-          <p class="desc">Keys, the LDK Lightning node and the channel state live only on the phone. Payments go peer to peer with no LSP, no server and no custodian, the node store is sealed on disk while the node is stopped, and channel backups save themselves into a folder you pick — each one AES-256-GCM under a key derived from the BIP-39 phrase. Every balance is printed once, in USD.</p>
-          <span class="meta">LDK Node 0.7.0 · Kotlin</span>
           <div class="card-links">
-            <span class="ver">v1.3.1</span>
-            <a href="zerowallet/">The page</a>
-            <a href="https://github.com/CoreJBH/zerowallet/releases/latest/download/zerowallet-v1.3.1-vc26.apk" rel="noopener">APK <span aria-hidden="true">&#8599;</span></a>
+            <a class="btn btn-primary" href="zerowallet/" aria-label="Learn more about ZeroWallet">Learn more</a>
+            <a class="btn btn-ghost" href="https://github.com/CoreJBH/zerowallet/releases/download/v1.3.2/zerowallet-v1.3.2-vc27.apk" rel="noopener" data-rel="zerowallet.href"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span data-rel="zerowallet.tag">v1.3.2</span></a>
           </div>
         </article>
-
-        <article class="card proj reveal">
-          <div class="top">
-            <img src="assets/img/icon-transact.png?v=2026-11-30c" width="42" height="42" alt="" decoding="async">
+        <article class="card proj reveal" style="--c:#2dd4bf">
+          <img src="assets/img/icon-transact.png" width="68" height="68" alt="">
+          <div>
             <a class="pname" href="transact/">TransAct</a>
+            <h3>Swap without a middleman.</h3>
+            <p class="desc">Trade Lightning bitcoin and USDT with another person. One hash locks both sides until each has been paid.</p>
+            <span class="tech">SHA-256 hash lock · time lock · HTLC</span>
           </div>
-          <p class="desc">Non-custodial Lightning bitcoin ⇄ USDT atomic swap on Arbitrum. One SHA-256 hashlock locks both legs: paying the invoice reveals the 32-byte preimage that claims the escrow, so no custodian, oracle or bridge sits between them.</p>
-          <span class="meta">single-file HTML · solc 0.8.26</span>
           <div class="card-links">
-            <span class="ver">v0.7.3</span>
-            <a href="transact/">The page</a>
-            <a href="https://github.com/CoreJBH/transact/releases/download/v0.7.3/transact-v0.7.3-vc26.apk" rel="noopener">APK <span aria-hidden="true">&#8599;</span></a>
+            <a class="btn btn-primary" href="transact/" aria-label="Learn more about TransAct">Learn more</a>
+            <a class="btn btn-ghost" href="https://github.com/CoreJBH/transact/releases/download/v0.7.4/transact-v0.7.4-vc27.apk" rel="noopener" data-rel="transact.href"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span data-rel="transact.tag">v0.7.4</span></a>
           </div>
         </article>
-
-        <article class="card proj reveal">
-          <div class="top">
-            <img src="assets/img/icon-nodepulse.png?v=2026-11-22f" width="42" height="42" alt="" decoding="async">
+        <article class="card proj reveal" style="--c:#4aa8ff">
+          <img src="assets/img/icon-nodepulse.png" width="68" height="68" alt="">
+          <div>
             <a class="pname" href="nodepulse/">NodePulse</a>
+            <h3>See the network that keeps Bitcoin honest.</h3>
+            <p class="desc">Bitcoin nodes, Lightning channels and the largest known holders on one globe, built from public data.</p>
+            <span class="tech">common-input clustering · CoinJoin excluded</span>
           </div>
-          <p class="desc">Bitcoin L1 node map, Lightning channel graph and Whale Watch: a 21M supply dashboard for 235 tracked entities and their 1,899 on-chain addresses, on one interactive globe drawn frame by frame in a single file.</p>
-          <span class="meta">Canvas 2D · zero dependencies</span>
           <div class="card-links">
-            <span class="ver">v1.2.2</span>
-            <a href="nodepulse/">The page</a>
-            <a href="https://github.com/CoreJBH/nodepulse/releases/download/v1.2.2/nodepulse-v1.2.2-vc18.apk" rel="noopener">APK <span aria-hidden="true">&#8599;</span></a>
+            <a class="btn btn-primary" href="nodepulse/" aria-label="Learn more about NodePulse">Learn more</a>
+            <a class="btn btn-ghost" href="https://github.com/CoreJBH/nodepulse/releases/download/v1.2.2/nodepulse-v1.2.2-vc18.apk" rel="noopener" data-rel="nodepulse.href"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span data-rel="nodepulse.tag">v1.2.2</span></a>
           </div>
         </article>
-        <article class="card proj reveal">
-          <div class="top">
-            <img src="assets/img/icon-hashes.png?v=2026-11-28a" width="42" height="42" alt="" decoding="async">
+        <article class="card proj reveal" style="--c:#00ff66">
+          <img src="assets/img/icon-hashes.png" width="68" height="68" alt="">
+          <div>
             <a class="pname" href="hashes/">Hashes</a>
+            <h3>Watch proof of work happen.</h3>
+            <p class="desc">A solo Bitcoin miner that shows every step, from the block header to the target each hash has to beat.</p>
+            <span class="tech">SHA-256d · ARMv8 crypto instructions</span>
           </div>
-          <p class="desc">A solo Bitcoin miner in a CRT terminal: the 80-byte header assembled on the phone, double SHA-256 in the ARMv8 instructions, and every digest read as a 256-bit number against the target expanded from <code class="mono">nBits</code>.</p>
-          <span class="meta">Kotlin · Compose · C/NDK · arm64</span>
           <div class="card-links">
-            <span class="ver">v1.0.2</span>
-            <a href="hashes/">The page</a>
-            <a href="https://github.com/CoreJBH/hashes/releases/latest/download/hashes-v1.0.2-arm64-release.apk" rel="noopener">APK <span aria-hidden="true">&#8599;</span></a>
+            <a class="btn btn-primary" href="hashes/" aria-label="Learn more about Hashes">Learn more</a>
+            <a class="btn btn-ghost" href="https://github.com/CoreJBH/hashes/releases/download/v1.0.3/hashes-v1.0.3-arm64-release.apk" rel="noopener" data-rel="hashes.href"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span data-rel="hashes.tag">v1.0.3</span></a>
           </div>
         </article>
-
-        <article class="card proj reveal">
-          <div class="top">
-            <img src="assets/img/icon-coradian.png?v=2026-12-08a" width="42" height="42" alt="" decoding="async">
+        <article class="card proj reveal" style="--c:#00e5ff">
+          <img src="assets/img/icon-coradian.png" width="68" height="68" alt="">
+          <div>
             <a class="pname" href="coradian/">Coradian</a>
+            <h3>Ask your notes in private.</h3>
+            <p class="desc">A notes app with an AI that runs on the phone. There is no server, so there is nothing to intercept.</p>
+            <span class="tech">on-device model · plain Markdown files</span>
           </div>
-          <p class="desc">A Markdown vault where a note is a file — <code class="mono">[[WikiLinks]]</code>, backlinks and <code class="mono">#tags</code> over <code class="mono">filesDir/vault/</code> — with an on-device <code class="mono">llama.cpp</code> Qwen3.5-2B agent that searches the vault and reads and writes the notes, <code class="mono">whisper.cpp</code> transcribes voice memos, and <code class="mono">.docx</code>/<code class="mono">.hwpx</code>/<code class="mono">.pdf</code> text is read locally. Note text never leaves the phone.</p>
-          <span class="meta">Kotlin · Compose · llama.cpp · arm64-v8a</span>
           <div class="card-links">
-            <span class="ver">v1.1.12</span>
-            <a href="coradian/">The page</a>
-            <a href="https://github.com/CoreJBH/coradian/releases/download/v1.1.12/coradian-v1.1.12.apk" rel="noopener">APK <span aria-hidden="true">&#8599;</span></a>
+            <a class="btn btn-primary" href="coradian/" aria-label="Learn more about Coradian">Learn more</a>
+            <a class="btn btn-ghost" href="https://github.com/CoreJBH/coradian/releases/download/v1.1.17/coradian-v1.1.17.apk" rel="noopener" data-rel="coradian.href"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span data-rel="coradian.tag">v1.1.17</span></a>
           </div>
         </article>
-
       </div>
     </div>
   </section>
 
   <section class="sec" id="architecture">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="idx">03 / ARCHITECTURE</span>
-        <h2>Cryptographic architecture</h2>
-        <p>Five rules the seven projects are held to, whichever chain they touch.</p>
+      <div class="sec-head reveal">
+        <h2 class="title">The cryptography, in&nbsp;plain&nbsp;words</h2>
+        <p class="lead">Six ideas do most of the work in these apps. All of them are public, and all of them are older than the apps that use them.</p>
       </div>
-      <div class="principles five">
-        <div class="principle reveal">
-          <span class="n">01</span>
-          <h3>Verified, or named</h3>
-          <p>PocketCore checks every header, script and signature itself. The other apps ask a server for chain data, a
-            public one by default, and you can point the wallets at your own node. A number says where it came from.</p>
+      <div class="crypto">
+        <div class="cell reveal">
+          <h3>A hash is a fingerprint</h3>
+          <p>Feed in any data and you get a short number. Change one letter and the number changes completely. You cannot work backwards from it.</p>
+          <span class="tech">SHA-256</span>
+          <span class="fine">Used in PocketCore, Hashes, TransAct</span>
         </div>
-        <div class="principle reveal">
-          <span class="n">02</span>
-          <h3>Loopback-only isolation</h3>
-          <p>Every server an app runs binds <code class="mono" style="color:#9ddcff">127.0.0.1</code> and starts off.
-            Nothing is exposed to the LAN, and a page in the browser is not a client.</p>
+        <div class="cell reveal">
+          <h3>A signature proves consent</h3>
+          <p>You sign with a private key, and anyone can check it with the public one. The private key never has to be shown.</p>
+          <span class="tech">ECDSA · Schnorr · secp256k1</span>
+          <span class="fine">Used in PocketCore, ZeroWallet, TransAct</span>
         </div>
-        <div class="principle reveal">
-          <span class="n">03</span>
-          <h3>Atomic settlement</h3>
-          <p>A swap locks both legs to one SHA-256 hashlock with timelocks around it: the preimage that claims one side
-            is the preimage that pays the other. No custodian, oracle or bridge in the middle.</p>
+        <div class="cell reveal">
+          <h3>A phrase can hold every key</h3>
+          <p>Twelve or twenty-four ordinary words encode one large random number. Every key in the wallet is calculated from it.</p>
+          <span class="tech">BIP 39 · PBKDF2</span>
+          <span class="fine">Used in ZeroWallet</span>
         </div>
-        <div class="principle reveal">
-          <span class="n">04</span>
-          <h3>Local-first encryption</h3>
-          <p>Wallet vaults, node indexes and channel backups are AES-256-GCM ciphertext: the backup key is derived from
-            the BIP-39 phrase, and the stored phrase is sealed by a key inside the Android Keystore the screen lock opens.
-            Nothing is escrowed. Coradian's notes are plain files, kept private by Android itself.</p>
+        <div class="cell reveal">
+          <h3>A sealed file tells if it was touched</h3>
+          <p>Authenticated encryption hides the content and also detects changes. A file that was altered will not open.</p>
+          <span class="tech">AES-256-GCM · ChaCha20-Poly1305</span>
+          <span class="fine">Used in ZeroWallet, PocketCore</span>
         </div>
-        <div class="principle reveal">
-          <span class="n">05</span>
-          <h3>Released on record</h3>
-          <p>Each release publishes the APK, its hash and the source it came from. Check the hash before you install, or
-            build the app yourself. A rebuild will not match the published file byte for byte.</p>
+        <div class="cell reveal">
+          <h3>A phone can guard a key</h3>
+          <p>Android can create a key that apps may use but cannot copy out. With a screen lock set, it can also wait for you to unlock.</p>
+          <span class="tech">Android Keystore</span>
+          <span class="fine">Used in ZeroWallet, PocketCore</span>
         </div>
-      </div>
-
-      <div class="strip" style="margin-top:44px" aria-label="Cryptographic primitives used across the projects">
-        <span><b>SHA-256d</b></span>
-        <span>secp256k1 · ECDSA</span>
-        <span>BIP340 Schnorr</span>
-        <span>BIP324 v2 transport</span>
-        <span>ChaCha20-Poly1305</span>
-        <span>AES-256-GCM</span>
-        <span>HMAC-SHA256</span>
-        <span>RandomX</span>
-        <span>CLSAG · RingCT</span>
+        <div class="cell reveal">
+          <h3>A lock can wait for a secret</h3>
+          <p>Money can be locked so that only the secret behind a hash releases it. If nobody shows the secret in time, it goes back.</p>
+          <span class="tech">HTLC · hash lock and time lock</span>
+          <span class="fine">Used in ZeroWallet, TransAct</span>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="sec" id="about">
-    <div class="wrap about">
-      <div>
-        <div class="sec-head" style="margin-bottom:26px">
-          <span class="idx">04 / ABOUT</span>
-          <h2 style="font-size:1.5rem">The code is the credential</h2>
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <h2 class="title">Small, independent and open.</h2>
+          <p class="lead">CoreJBH is an independent label. There is no company behind it, no account to create and nothing to subscribe to. The code for every app here is public.</p>
+          <div class="actions"><a class="btn btn-ghost" href="https://github.com/CoreJBH" rel="noopener">See the code on GitHub</a></div>
         </div>
-        <p>CoreJBH is an independent engineering label: one developer, no company behind it, no funding round,
-          no team page and no marketing department. The projects are built to be read — single-file apps,
-          unmodified upstream trees, unit tests and a build record that names every hash it ships.</p>
-        <p>There is no account to create and nothing to subscribe to. If you want to know what a tool does,
-          open the source and build it yourself, or compare the hash of the file you downloaded with the one in the release.</p>
-        <div class="actions">
-          <a class="btn btn-ghost" href="https://github.com/CoreJBH?tab=repositories" rel="noopener">
-            <svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-            All repositories
-          </a>
-        </div>
+        <ul class="facts">
+          <li><b>Check what you download.</b><p class="dim">Each app page shows the SHA-256 of its file. Compare it before you install.</p></li>
+          <li><b>Read the limits first.</b><p class="dim">Each page says what the app cannot do. The wallets are young, so start with small amounts.</p></li>
+          <li><b>Build it yourself.</b><p class="dim">The source is there to compile. Your build will not match the published file byte for byte, because of its timestamp and signature.</p></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -288,30 +256,31 @@
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-grid">
-      <div class="foot-brand">
-        <img class="brand-mark pc-mark" src="assets/img/tesseract-mark.png?v=2026-11-22f" data-shadow-src="assets/img/tesseract-shadow-mark.png?v=2026-11-29a" width="30" height="30" alt="" decoding="async">
-        <div>
-          <div class="word">CORE<span class="dot" style="color:var(--cyan)">JBH</span></div>
-          <p class="tagline">Verify, don't trust.</p>
-        </div>
-      </div>
-      <nav class="foot-links" aria-label="Footer">
-        <a href="pocketcore/"><span class="nm">PocketCore</span></a>
-        <a href="pocketcore/privacy/">Privacy</a>
+      <a class="foot-brand" href="./" aria-label="CoreJBH home">
+        <img class="brand-mark" src="assets/img/tesseract-mark.png" width="32" height="32" alt="">
+        <span><span class="word">CORE<span class="dot">JBH</span></span><span class="tagline">Verify, don&#8217;t trust.</span></span>
+      </a>
+      <nav class="foot-links" aria-label="Apps">
+        <a href="pocketcore/">PocketCore</a>
+        <a href="zerowallet/">ZeroWallet</a>
+        <a href="transact/">TransAct</a>
+        <a href="nodepulse/">NodePulse</a>
+        <a href="hashes/">Hashes</a>
+        <a href="coradian/">Coradian</a>
+      </nav>
+      <nav class="foot-links foot-more" aria-label="More">
+        <a href="pocketcore/privacy/">PocketCore privacy</a>
+        <a href="hashes/privacy/">Hashes privacy</a>
         <a href="https://github.com/CoreJBH" rel="noopener">GitHub</a>
-        <a href="https://github.com/CoreJBH/pocketcore/issues" rel="noopener">Contact</a>
       </nav>
     </div>
-    <div class="foot-note">
-      <span>CoreJBH · independent Bitcoin &amp; cryptography engineering</span>
-      <span>this page loads nothing from another host · no cookies · no analytics</span>
-    </div>
+    <p class="foot-note">CoreJBH, independent Bitcoin and cryptography engineering. This site sets no cookies, runs no analytics and loads nothing from another host.</p>
   </div>
 </footer>
 
 <div class="shadow-flash" aria-hidden="true"></div>
-<button class="shadow-exit" type="button" aria-label="Leave Shadow mode">[ EXIT SHADOW MODE ]</button>
+<button class="shadow-exit" type="button" aria-label="Leave ShadowCore mode" aria-hidden="true">Exit shadow mode</button>
 
-<script src="assets/js/site.js?v=2026-12-11a" defer></script>
+<script src="assets/js/site.js?v=2026-12-30d" defer></script>
 </body>
 </html>

@@ -1,42 +1,29 @@
 <!DOCTYPE html>
-<!--
-  Coradian landing page — the current release, and nothing else.
-  This page describes what Coradian is at the version it ships today: the version badge, download link,
-  APK size, SHA-256, signer, test and lint counts, and the feature spec in the present tense.
-  There is deliberately no patch log here: no per-version paragraphs, no before/after figures, no
-  "upgrading from" list. When a release ships, update the version and versionCode, the size and hash,
-  the counts, and only the spec sentences the release actually changed. What each release changed
-  belongs in CoreJBH/coradian's release notes.
-  Images carry version-neutral filenames (coradian-welcome.gif, coradian-flow.gif, coradian-chat.webp),
-  so a new render replaces a file instead of adding another version to the folder.
--->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Coradian — a Markdown vault with an on-device agent</title>
-<meta name="description" content="Coradian keeps every note as a plain .md file under filesDir/vault/, in a folder tree you shape, with [[WikiLinks]], #tags and backlinks rebuilt from the files. A llama.cpp Qwen3.5-2B agent runs on the phone's CPU: it searches the vault, reads and writes the notes, and answers in one or two sentences in Fast mode. whisper.cpp transcribes voice memos and .docx/.hwpx/.pdf text is read locally. One permission — INTERNET — for a model you chose and an optional DuckDuckGo lookup; notes are never uploaded.">
+<title>Coradian: private notes with an AI that runs on your phone</title>
+<meta name="description" content="A Markdown notes app with an AI model that runs on the phone. Your notes are never uploaded.">
 <meta name="author" content="CoreJBH">
-<meta name="theme-color" content="#05080F">
+<meta name="theme-color" content="#04070D">
 <meta name="color-scheme" content="dark">
 <meta name="application-name" content="CoreJBH">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="CoreJBH">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Coradian — a Markdown vault with an on-device agent">
-<meta property="og:description" content="Notes are .md files in filesDir/vault/, and a llama.cpp model on the phone's CPU reads and writes them. The vault is searched so the matching notes sit in front of the model before it answers, whisper.cpp turns a voice memo into a note, and Office and PDF text is read locally. One permission: INTERNET, for a model you chose and an optional web search. Notes are never uploaded.">
+<meta property="og:site_name" content="CoreJBH">
+<meta property="og:title" content="Coradian: private notes with an AI that runs on your phone">
+<meta property="og:description" content="A Markdown notes app with an AI model that runs on the phone. Your notes are never uploaded.">
 <meta property="og:url" content="https://corejbh.github.io/coradian/">
-<meta property="og:image" content="https://corejbh.github.io/assets/img/og-coradian.png?v=2026-12-10c">
+<meta property="og:image" content="https://corejbh.github.io/assets/img/og-coradian.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://corejbh.github.io/coradian/">
-<link rel="icon" href="../assets/img/icon-coradian-32.png?v=2026-12-08a" sizes="32x32" type="image/png">
-<link rel="icon" href="../assets/img/icon-coradian-192.png?v=2026-12-08a" sizes="192x192" type="image/png">
-<link rel="icon" href="../assets/img/icon-coradian.png?v=2026-12-08a" sizes="512x512" type="image/png">
-<link rel="apple-touch-icon" href="../assets/img/icon-coradian-180.png?v=2026-12-08a" sizes="180x180">
+<link rel="icon" href="../assets/img/icon-coradian-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/img/icon-coradian-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/icon-coradian-180.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest?v=2026-11-22g">
-<link rel="stylesheet" href="../assets/css/site.css?v=2026-12-09c">
+<link rel="stylesheet" href="../assets/css/site.css?v=2026-12-30d">
 </head>
 <body class="theme-coradian">
 <a class="skip" href="#main">Skip to content</a>
@@ -44,15 +31,12 @@
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="../" aria-label="CoreJBH home">
-      <img class="brand-mark" src="../assets/img/mark-coradian.svg?v=2026-12-09c" width="30" height="30" alt="" decoding="async">
+      <img class="brand-mark pc-mark" src="../assets/img/mark-coradian.svg" width="28" height="28" alt="">
       <span class="word">CORE<span class="dot">JBH</span></span>
     </a>
     <nav class="site-nav" aria-label="Main">
-      <a href="#vault">Vault</a>
-      <a href="#agent">Agent</a>
-      <a href="#links" class="opt">Links</a>
-      <a href="#documents" class="opt">Documents</a>
-      <a href="#network">Network</a>
+      <a class="opt" href="#cryptography">Privacy</a>
+      <a class="opt" href="#limits">Limits</a>
       <a href="#install">Install</a>
       <a class="gh" href="https://github.com/CoreJBH/coradian" rel="noopener">GitHub &#8599;</a>
     </nav>
@@ -62,691 +46,137 @@
 <main id="main">
 
   <section class="hero app-hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <div class="badge-row">
-          <span class="badge live">v1.1.12 released</span>
-          <span class="badge">on-device agent</span>
-          <span class="badge">CPU only &middot; four threads, six in Fast</span>
-          <span class="badge">302 unit tests &middot; 0 lint errors</span>
-          <span class="badge">Android 8.0+ &middot; arm64-v8a</span>
-          <span class="badge">7.64 MB</span>
-          <span class="badge">MIT</span>
-        </div>
+    <div class="wrap">
+      <div>
+        <div class="badge-row"><span class="badge live"><span data-rel="coradian.tag">v1.1.17</span> released</span></div>
         <div class="mark-row">
-          <img class="app-icon" src="../assets/img/icon-coradian.png?v=2026-12-08a" width="76" height="76" alt="Coradian app icon: two cyan cards, one behind the other, on a near-black field" decoding="async">
-          <h1 class="wordmark">Coradian</h1>
+          <img class="app-icon" src="../assets/img/icon-coradian.png" width="76" height="76" alt="">
+          <p class="wordmark">Coradian</p>
         </div>
-        <p class="lead" style="margin-top:20px">A notes app whose notes are files, with an agent that runs on the phone beside them.
-          Every note is a real Markdown file under <span class="mono">filesDir/vault/</span>, in a folder tree you shape,
-          with <span class="mono">[[WikiLinks]]</span>, <span class="mono">#tags</span> and backlinks rebuilt from the files.
-          A <span class="mono">llama.cpp</span> model on the phone's CPU reads that folder — the CPU is the engine, there is no
-          GPU backend in the build — and it answers from the vault after searching it and putting the matching notes in front
-          of the model, so the answer starts from the file that holds it; it can write a note back as an ordinary
-          <span class="mono">.md</span> file too. <span class="mono">Fast</span> is one tap for a shorter, cheaper answer.
-          <span class="mono">whisper.cpp</span> turns a voice memo into a note, and <span class="mono">.docx</span>,
-          <span class="mono">.hwpx</span> and <span class="mono">.pdf</span> text is read locally. The APK asks for one
-          permission — <span class="mono">INTERNET</span> — which pays for a model you chose to download and a DuckDuckGo
-          lookup while <span class="mono">Web</span> is on. The notes themselves are never uploaded.</p>
+        <h1 class="title">An AI that reads your notes and tells&nbsp;no&nbsp;one.</h1>
+        <p class="lead">Coradian keeps your notes as plain files and answers questions about them with a model that runs on your phone. Your notes are never sent to a server.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/CoreJBH/coradian/releases/download/v1.1.12/coradian-v1.1.12.apk" rel="noopener">
-            <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
-            Download APK · v1.1.12
-          </a>
-          <a class="btn btn-ghost" href="#install">
-            <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8 13 3.6v4.1c0 3-2 5.4-5 6.5-3-1.1-5-3.5-5-6.5V3.6L8 1.8Z"/><path d="m5.9 7.9 1.5 1.5 2.9-3"/></svg>
-            Verify a download
-          </a>
-          <a class="btn btn-link" href="https://github.com/CoreJBH/coradian" rel="noopener">Source &#8599;</a>
+          <a class="btn btn-primary" href="https://github.com/CoreJBH/coradian/releases/download/v1.1.17/coradian-v1.1.17.apk" rel="noopener" data-rel="coradian.href"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span>Download <span data-rel="coradian.tag">v1.1.17</span></span></a>
+          <a class="btn btn-ghost" href="https://github.com/CoreJBH/coradian" rel="noopener">Read the source</a>
         </div>
-        <p class="hero-note">
-          <span>no account</span><span>notes stay in the vault</span><span>one permission: INTERNET</span><span>files you can copy</span>
-        </p>
+        <p class="hero-note"><span>Android 8.0 or later</span><span>arm64</span><span><span data-rel="coradian.mb">17.1 MB</span> APK</span><span>MIT license</span></p>
       </div>
-
-      <figure class="hero-shot">
-        <img src="../assets/img/coradian-welcome.gif?v=2026-12-10c" width="412" height="915" alt="The Coradian launch and home screen, drawn from the app's own layout in the app's own English strings: the dual-card mark on pure black with CORADIAN under it and a 120dp hairline filling in cyan, then the home screen — a sidebar glyph at the left of the top bar and a plus and a menu at the right, a 108dp cyan hypercube line drawing turning slowly at the centre of the field, the line How can I help you? typing itself below it, and the slim input pill at the bottom hinting Ask, or search your notes" fetchpriority="high" decoding="async">
-        <figcaption>The launch · the mark, the hairline, then the welcome line typing itself</figcaption>
-      </figure>
+      <div class="phone"><video data-play muted loop playsinline preload="none" poster="../assets/img/coradian-home.webp" width="720" height="1590" aria-label="Coradian: a question about a garden is typed on the home screen, the matching notes appear and an answer is written below them"><source src="../assets/img/coradian-motion.mp4?v=2026-12-30d" type="video/mp4"></video></div>
     </div>
   </section>
 
-  <div class="wrap">
-    <div class="strip" aria-label="At a glance">
-      <span><b>plain .md files</b></span>
-      <span>[[WikiLinks]] · #tags · backlinks</span>
-      <span>llama.cpp agent · Qwen3.5-2B</span>
-      <span>the CPU is the engine</span>
-      <span>5 tools over the vault</span>
-      <span>whisper.cpp voice notes</span>
-      <span>Kotlin · Compose · arm64-v8a</span>
-    </div>
-  </div>
-
-  <section class="sec" id="vault">
+  <section class="sec" id="cryptography">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="idx">01 / THE VAULT</span>
-        <h2>A folder of notes, and no index under it</h2>
-        <p>Most note apps store your words in a database and show you a rendering of it. This one stores files and
-          shows you the files.</p>
+      <div class="sec-head reveal">
+        <h2 class="title">Private because it stays&nbsp;here</h2>
+        <p class="lead">Most apps protect your words on the way to a server. Coradian has no server to send them to. Here is what does the protecting instead.</p>
       </div>
-
-      <div class="prose">
-        <span class="q">The file on the phone is the source of truth.</span>
-        <p>A note is one <span class="mono">.md</span> file in the app's private storage, in a folder tree you shape
-          yourself. Creating a note writes a file, renaming one renames its file and rewrites the links that pointed at
-          its title, deleting one deletes it, and saving replaces the file in a single atomic step — so a note is never
-          half-written, and nothing can drift from what is on disk because nothing else holds a copy.</p>
-        <p>Opening the vault reads the folder. The app starts with an empty vault — the home screen is a blank canvas,
-          so nothing is written for you and the first note is yours. A vault that already exists is never touched: its
-          notes stay exactly where they were, and the drawer opens on the folder tree it already is. Search is an AND
-          over the words you type, tested against each note's title, path and body, with the number of notes left beside
-          the field. There is no account screen, because there is no account.</p>
-        <p>The drawer is a view of that tree, and its order is yours: drag a note by the handle at its right
-          edge within its folder, or a folder within its parent, and the drawer keeps the order — in the app's own
-          preferences, per folder, never in the notes. Anything the saved order does not mention falls in
-          alphabetically after it, so a note cannot vanish from the list by being new. It is a view and not a file:
-          the order does not travel in the exported ZIP.</p>
-      </div>
-
-      <div class="two-col" style="margin-top:34px">
-        <div>
-          <dl class="facts">
-            <div><dt>package</dt><dd>com.corejbh.coradian</dd></div>
-            <div><dt>version</dt><dd>1.1.12 · versionCode 14</dd></div>
-            <div><dt>Android</dt><dd>8.0+ (API 26)</dd></div>
-            <div><dt>built against</dt><dd>API 36 (Android 16)</dd></div>
-            <div><dt>vault</dt><dd>filesDir/vault/*.md</dd></div>
-            <div><dt>APK</dt><dd>8,010,512 bytes</dd></div>
-            <div><dt>ABI</dt><dd>arm64-v8a only</dd></div>
-            <div><dt>engines</dt><dd>llama.cpp (CPU) · whisper.cpp</dd></div>
-          </dl>
-          <p class="mono" style="color:var(--muted);font-size:11.5px;letter-spacing:.06em;margin-top:18px">
-            both engines are vendored under app/src/main/cpp, with their licences in the APK — the two native libraries
-            are 4.97 MB of the 7.64 MB. There is no GPU backend and no Vulkan header in the build; the model the agent
-            runs is not in the APK either.
-          </p>
+      <div class="crypto two">
+        <div class="cell reveal">
+          <h3>The model comes to your notes</h3>
+          <p>The AI is a file you download once. Questions, notes and answers are processed on the phone&#8217;s own processor.</p>
+          <span class="tech">llama.cpp · Qwen3.5 2B by default</span>
         </div>
-
-        <div class="card">
-          <p class="kicker">The vault on disk</p>
-          <pre class="file" aria-label="A vault folder: a Research folder holding two notes, and two notes at the root"><b>vault/</b>
-├── <span class="t">Research/</span>
-│   ├── <span class="t">Bitcoin Research.md</span>
-│   └── <span class="t">Cypherpunk Manifesto.md</span>
-├── <span class="t">Welcome to Coradian.md</span>
-└── <span class="t">Markdown Syntax.md</span>
-
-<span class="d">no database, no sidecar index, no cache
-of the text — move the folder and the
-vault moves with it</span></pre>
-          <p class="mono" style="font-size:11px;color:var(--muted);margin:14px 0 0;letter-spacing:.04em">
-            the vault as the system stores it · the drawer is a view of this tree
-          </p>
+        <div class="cell reveal">
+          <h3>Your phone encrypts the storage</h3>
+          <p>Notes sit in the app&#8217;s private folder, which other apps cannot open. Android encrypts that storage and ties the key to your screen lock.</p>
+          <span class="tech">Android file-based encryption</span>
+        </div>
+        <div class="cell reveal">
+          <h3>Backups are switched off</h3>
+          <p>The app keeps your notes out of cloud backups and phone-to-phone transfers. You move them yourself, as a ZIP file.</p>
+          <span class="tech">allowBackup=false · ZIP export</span>
+        </div>
+        <div class="cell reveal">
+          <h3>It asks for one permission</h3>
+          <p>Internet access is used to download a model, and for web search if you turn that on. Web search is off at first.</p>
+          <span class="tech">android.permission.INTERNET</span>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="agent">
+  <section class="sec" id="screens">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="idx">02 / THE AGENT</span>
-        <h2>A model on the phone's CPU, five tools over the vault</h2>
-        <p>Nothing is loaded while you browse notes. The first question loads the model, and the engine it loads into
-          is the CPU — there is no GPU backend in the library to choose instead. An answer runs on four threads —
-          six while <span class="mono">Fast</span> is on — one core left to the UI. The drawer's
-          <span class="mono">AI OFF</span> frees the model again.</p>
+      <div class="sec-head center reveal">
+        <h2 class="title">Ask, and see the source</h2>
+        <p class="lead">Coradian looks through your notes first and shows which ones it used.</p>
       </div>
-
-      <div class="two-col">
-        <div class="prose">
-          <p>The agent is <span class="mono">llama.cpp</span> compiled into the APK, running a GGUF model on the phone's
-            own cores — no inference server, no API key, no per-token bill. It is called only when you ask something:
-            the cube on the home screen turns while a model is actually generating, and it is the whole status
-            indicator.</p>
-          <p>The model comes from the shop — Hugging Face GGUF repositories ranked against the memory the phone
-            actually has, with the reason the top row won printed beside its star. The default is
-            <span class="mono">Qwen3.5-2B-Q4_K_M</span>, about 1.2 GB, and a <span class="mono">.gguf</span> you already
-            have can be imported instead. Its header is parsed out of a 256 KiB window before a gigabyte is mapped, and a
-            download is checked before it is renamed into place: no HTML, no short body, the first four bytes
-            <span class="mono">GGUF</span>. A failure names its cause — an empty file, a saved web page, an architecture
-            this build cannot read, a model too large for the phone's memory — and the engine's own words are appended to
-            the generic one.</p>
-          <p>An answer starts from the vault rather than from a decision to search it. <span class="mono">NoteSearch</span>
-            matches the query with spaces removed (<span class="mono">음속측정기사용법</span> finds
-            <span class="mono">음속측정기 사용법</span>), strips the particle or filler on the end of a word
-            (<span class="mono">비밀번호좀</span>, <span class="mono">비밀번호는</span>, <span class="mono">사용법은</span>),
-            weights the long words of a chatty question, and ranks an exact title over a substring in title, path or body
-            over shared character pairs, so a reordered question still finds the note. <span class="mono">VaultContext</span>
-            then puts the top notes — up to three, about 3,000 characters, path and text — in front of the model, with the
-            rest of the vault as a list of paths, and the conversation is re-fitted with the model's own tokenizer
-            (1,600 characters, then 800, then names only) until a 1,024-token answer and a 400-token tool result fit the
-            4,096-token window. The model no longer has to decide to search; it starts with the note in front of it and
-            can still call every tool as before.</p>
-          <p>The tools are five and fixed: <span class="mono">search_notes</span>, <span class="mono">read_note</span>,
-            <span class="mono">create_note</span>, <span class="mono">append_note</span> and
-            <span class="mono">web_search</span>. The model proposes the call, the app runs it and hands back the result,
-            and each call appears in the conversation as one quiet line rather than a panel. A note the model writes is a
-            normal file: it opens in the editor, and renames, moves and deletes like any other.</p>
-          <p>An answer is an answer, not a thought. Qwen3.5 opens every turn with a reasoning block, and the prompt closes
-            that block before the model writes a single token — the assistant header is followed by the empty,
-            already-closed block <span class="mono">&lt;think&gt;\n\n&lt;/think&gt;\n\n</span>, which is what Qwen's own
-            template writes when thinking is off — so generation starts on the tool call or on the answer.
-            <span class="mono">ThinkFilter</span> is the second line behind it: it drops
-            <span class="mono">&lt;think&gt; … &lt;/think&gt;</span> while the tokens are still arriving, holds back a tag
-            split across pieces, and drops a block that never closes instead of printing half a thought. A turn has
-            <span class="mono">1024</span> tokens — room for a tool call and its reply in one go — and a turn that ends
-            without visible text says so in one line (<span class="mono">모델이 답을 쓰지 못하고 끝났습니다…</span>) instead
-            of leaving a blank bubble.</p>
-          <p>Korean survives the round trip. A syllable is three bytes and a byte-level tokenizer hands them over in
-            pieces, so <span class="mono">utf8.h</span> holds an unfinished sequence until the next token finishes it, and
-            a character the model never finishes is dropped rather than shown as a mark; strings cross JNI as UTF-16
-            through <span class="mono">NewString</span>, so a 4-byte character survives too. The prompt asks for Korean
-            only — no 한자, no Chinese words — to answer from the notes it was given, to add nothing they do not say, and
-            never to claim a search that did not happen; a repetition penalty of <span class="mono">1.1</span> over the
-            last 256 tokens stops a small model that starts looping in Chinese characters.</p>
-          <p><span class="mono">Fast</span> is a trade, one tap at a time. A <span class="mono">26.dp</span> capsule
-            beside the sidebar mark at the start of the chat bar — a bolt glyph, the word and a hairline border, the
-            dimmest thing in the bar when it is off and the one piece of cyan you just touched when it is on, inside a
-            touch box the bar's full <span class="mono">48.dp</span> — makes the next answer cheaper: the answer is capped
-            at <span class="mono">384</span> tokens instead of 1,024, the vault excerpt is one short page instead of three
-            notes (<span class="mono">1200 / 600 / 0</span> characters), <span class="mono">web_search</span> is left out
-            of the turn even while <span class="mono">Web</span> is on in Settings, and the engine may take six threads
-            instead of four. It is off by default, remembered across restarts in <span class="mono">fast_mode</span>, and
-            composed only while the agent is on. The six threads are the heat the default four are there to avoid, so on a
-            phone that throttles Fast can be slower than the default after the first minute.</p>
-          <p>The look is the other half: pure <span class="mono">#000000</span>, one cyan for every letter and every
-            line, no grids or statistics bar, one line of welcome text under the mark and a slim pill at the bottom. The
-            mark is a hypercube — sixteen corners, thirty-two struts, a rotation in x–w with a slow y–w drift,
-            <span class="mono">d4 = 2.8</span> and <span class="mono">d3 = 4.0</span>,
-            <span class="mono">#00E5FF</span> far and <span class="mono">#2CEBFF</span> near — drawn at
-            <span class="mono">108.dp</span> with a <span class="mono">1.05.dp</span> pen, so on black it reads as a
-            drawing rather than a lit cage. A <span class="mono">26.dp</span> copy turns in the assistant row beside
-            <span class="mono">생각 중</span> while the model has the question and has not spoken, and a
-            <span class="mono">22.dp</span> one turns under the streaming answer with <span class="mono">답변 중</span>.
-            Every motion is a whole multiple of a quarter turn on a phase that wraps at <span class="mono">8π</span>,
-            where the projection closes on itself, and one advancing phase is handed to every mark — so a mark rebuilt
-            between <span class="mono">생각 중</span> and <span class="mono">답변 중</span> continues the turn instead of
-            restarting it. The splash is the app's own icon, the launcher icon is the dual-card mark at 82%, and the
-            welcome line types itself once per launch.</p>
-        </div>
-        <figure class="shot" style="max-width:330px">
-          <img src="../assets/img/coradian-flow.gif?v=2026-12-10c" width="412" height="915" alt="The Coradian drawer opening over the home screen and a question answered, drawn from the app's own layout in the app's own English strings: a 292dp panel slides in behind a 0.55 scrim, headed CORADIAN with a close glyph, two lit pills reading AI ON and Qwen3.5-2B-Q4_K_M, a rounded search field hinted Search titles and content, and a folder tree with Research and Journal expanded over Bitcoin Research, Cypherpunk Manifesto, 2026-12-08, Welcome to Coradian and Markdown Syntax, each row with a six-dot grip handle; the panel closes, the question Any Bitcoin notes in my vault? types itself into the pill, and the conversation answers — a small turning mark beside Thinking, one quiet tool line Searching notes · Bitcoin, the answer streaming in with Answering under it and 12.4s · Qwen3.5-2B-Q4_K_M when it settles, the send arrow a stop square while it works" loading="lazy" decoding="async">
-          <figcaption>The drawer, then a question · both drawn from the app's layout</figcaption>
-        </figure>
+      <div class="shots">
+        <figure><div class="phone"><img src="../assets/img/coradian-home.webp" width="720" height="1590" alt="The Coradian home screen with the text How can I help you?" loading="lazy" decoding="async"></div><figcaption>Home</figcaption></figure>
+        <figure><div class="phone"><img src="../assets/img/coradian-chat.webp" width="720" height="1590" alt="Coradian answers two questions from example notes about a garden and names the notes it used" loading="lazy" decoding="async"></div><figcaption>An answer and the notes behind it</figcaption></figure>
       </div>
-
-      <p class="mono" style="color:var(--muted);font-size:11.5px;letter-spacing:.06em;margin-top:26px;line-height:1.9">
-        every picture on this page is a drawing of the layout, measured from the Compose sources — none is a capture of
-        an installed build. The two that move were rendered frame by frame at 412 × 915 dp and 25 frames a second, with
-        the mark turning at the 0.26 rad/s <span class="mono">Tesseract.kt</span> drifts at and the welcome line typed at
-        the 28 ms a character the screen uses. Both predate the <span class="mono">Fast</span> capsule, which no picture
-        here shows.
-      </p>
-
-      <div class="two-col" style="margin-top:38px">
-        <figure class="shot" style="max-width:330px">
-          <img src="../assets/img/coradian-chat.webp?v=2026-12-10c" width="824" height="1830" alt="The Coradian conversation, drawn from the app's own layout: the question 내 노트에 비트코인 얘기 있어? in a bordered bubble on the right, one quiet tool line reading 노트 검색 중 · ok under a search glyph, the answer in mono cyan with its 12.4s · Qwen3.5-2B-Q4_K_M line under it, a second question 그 노트 요약해줘, then a streaming answer with a small 22dp hypercube turning beside the word 답변 중, and a stop square in the input pill" loading="lazy" decoding="async">
-          <figcaption>The conversation · a tool line, an answer, and the small mark</figcaption>
-        </figure>
-        <div class="prose">
-          <p>What the agent does is easiest to see in a conversation. The question goes out, the model asks for a tool,
-            the line <span class="mono">노트 검색 중 · ok</span> is the whole of the tool's report, and the answer arrives
-            in Korean — no <span class="mono">&lt;think&gt;</span>, no English reasoning, no wall of tags. Under a
-            streaming answer a <span class="mono">22.dp</span> hypercube turns beside <span class="mono">답변 중</span>,
-            where the three dots used to sit; before the first token the same row is a <span class="mono">26.dp</span> mark
-            beside <span class="mono">생각 중</span>.</p>
-          <p>Nothing in that still is a capture of a phone: the layout, the type sizes and the mark's geometry are
-            measured from the Compose sources and drawn, as the rest of the page's images are. The elapsed
-            <span class="mono">12.4s</span> is the one number there that is a placeholder.</p>
-        </div>
-      </div>
-
-      <div class="spec-grid" style="margin-top:34px">
-        <article class="spec reveal">
-          <p class="sym">VaultDrawer · swipe anywhere</p>
-          <h3>The drawer follows the finger</h3>
-          <p>One surface whose position is a value, and the whole page is its touch surface: a rightward swipe anywhere
-            on the home screen pulls it out, the release settles it open or closed, the scrim fades with it, and a
-            leftward swipe on the drawer or the scrim puts it back. The gesture claims nothing until a finger crosses the
-            touch slop, so a tap still reaches the button under it and a mostly vertical drag still scrolls the note
-            list; a drag another gesture already took ends it. Nothing of it is composed while it is closed, so the screen
-            underneath keeps every touch it is given.</p>
-          <span class="where">ui/VaultDrawer.kt · ui/CoradianApp.kt · ui/HomeScreen.kt</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">DrawerMotion · a fifth, or a flick</p>
-          <h3>The drag subtracts, and the release is eager</h3>
-          <p>Progress <span class="mono">0</span> is open and <span class="mono">1</span> is one width off screen, so
-            <span class="mono">afterDrag</span> returns <span class="mono">from − dx/width</span> clamped to
-            <span class="mono">0..1</span>: a rightward drag pulls a closed drawer out, a leftward drag puts an open one
-            back, and dragging past either end stops there. A release then flips the drawer once it has covered a fifth
-            of its width — <span class="mono">0.22</span>, about 64 dp — or on a flick of
-            <span class="mono">0.9</span> widths per second, measured from the end the gesture started at, so opening
-            and closing feel alike. The same object decides where the drawer starts, which way a release settles and
-            whether anything is still on screen, and eighteen unit tests hold all of it.</p>
-          <span class="where">ui/DrawerMotion.kt · ui/DrawerMotionTest</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">search_notes(query) · NoteSearch</p>
-          <h3>The matcher Korean is typed with</h3>
-          <p>The tool returns the notes whose squashed text matches the query — spaces gone, the particle or filler at
-            the end of a word stripped, terms weighted by length — ranked exact title, then a substring in title, path
-            or body, then shared character 2-grams for a reordered question. It is still plain: no embedding index, no
-            server round trip, and the model is told what it got so it can say what it could not find.</p>
-          <span class="where">data/NoteSearch.kt · data/VaultStore.search()</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">VaultContext · before the answer</p>
-          <h3>The note is in front of the model</h3>
-          <p>For every question the vault is searched on the phone and the top three notes travel in the system prompt
-            with their path and text — about 3,000 characters — plus the rest of the vault as a path list. The block is
-            re-fitted with the model's own tokenizer, down to 1,600, 800, then names only, until a 1,024-token answer and
-            a 400-token tool result fit the 4,096-token window. The model no longer has to decide to call
-            <span class="mono">search_notes</span>; it starts with the note in front of it.</p>
-          <span class="where">ai/VaultContext.kt · ai/AiEngine.kt · buildConversation()</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">ThinkingMode · ThinkFilter</p>
-          <h3>An answer, not a thought</h3>
-          <p>The prompt ends with a closed, empty reasoning block, so a Qwen3-family model starts on the answer; the
-            filter then drops anything between <span class="mono">&lt;think&gt;</span> and
-            <span class="mono">&lt;/think&gt;</span> while it streams — split tags included — and discards a block that
-            never closes. Neither the raw tags nor a turn's worth of English reasoning reaches the bubble.</p>
-          <span class="where">ai/ThinkingMode.kt · ai/ThinkFilter.kt</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">FastToggle · 384 tokens</p>
-          <h3>A mode of the next answer, not a setting</h3>
-          <p>One capsule beside the sidebar mark, at the start of the chat bar: the bolt, the word
-            <span class="mono">Fast</span> and a hairline border, <span class="mono">26.dp</span> tall so it reads as a
-            label, in a touch box the bar's full <span class="mono">48.dp</span>. On, a turn is capped at
-            <span class="mono">FAST_MAX_NEW_TOKENS = 384</span> — used for the answer and for the context reservation, so
-            the conversation is fitted to the answer it will actually write — with one instruction line asking for one or
-            two short sentences from what the model already has, excerpt budgets of
-            <span class="mono">1200 / 600 / 0</span> characters, a tool-result reserve of 280 tokens, no web lookup
-            (<span class="mono">webAllowed = webEnabled &amp;&amp; !fast</span>, refused at
-            <span class="mono">AgentTools</span> before a request is made) and up to six threads through
-            <span class="mono">nativeSetThreads</span> &rarr; <span class="mono">llama_set_n_threads</span> instead of a
-            reload. Off, a question gets the full answer.</p>
-          <span class="where">ui/HomeScreen.kt · ai/AiEngine.kt · ai/AgentTools.kt · ai/FastModeTest.kt</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">CPU_THREADS_MAX · 4 (6 in Fast)</p>
-          <h3>One core stays with the UI</h3>
-          <p>The count is <span class="mono">(cores - 1).coerceIn(2, ceiling)</span> with a default ceiling of four: a
-            four-core phone gets three either way, never fewer than two, and the cluster is not held at its top
-            frequency for the whole answer. <span class="mono">Fast</span> raises the ceiling to
-            <span class="mono">FAST_CPU_THREADS_MAX = 6</span> for the turns the user asks to be quick — the same heat,
-            as a tap rather than as the default. The count is fixed when a llama context starts, so the mode is pushed
-            into the live context instead of freeing a gigabyte of weights to change one number; the call is a no-op
-            while a generation owns the context.</p>
-          <span class="where">ai/AiEngine.kt · CPU_THREADS_MAX · threadsFor() · ai/LlamaBridge.kt</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">utf8.h · complete_prefix</p>
-          <h3>A character held, not printed as ?</h3>
-          <p>A Korean syllable is three bytes, and a byte-level tokenizer may hand it over in pieces. The bridge holds
-            an unfinished sequence until the next token finishes it, and a character the model never finishes is dropped
-            rather than shown as a mark. Strings cross JNI as UTF-16 through <span class="mono">NewString</span>, so an
-            emoji survives and an unpaired surrogate becomes <span class="mono">U+FFFD</span>. The same header is
-            compiled on the build host and checked for split syllables, split emoji, the round trip and the surrogate.</p>
-          <span class="where">app/src/main/cpp/llama-jni/utf8.h · tools/utf8_test.cpp</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">Prompt · repeat 1.1</p>
-          <h3>Korean stays Korean, and nothing is invented</h3>
-          <p>The system prompt forbids 한자 and Chinese words in a Korean answer and asks for a plain Korean paraphrase
-            when a word does not come. With notes in hand it says to answer from their text, to add nothing they do not
-            say, and never to claim a search or a read that did not happen. A repetition penalty of
-            <span class="mono">1.1</span> over the last 256 tokens breaks a small model out of a loop before it drifts
-            into Chinese characters.</p>
-          <span class="where">ai/Prompt.kt · llama-jni/coradian_llama.cpp</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">read_note · create_note · append_note</p>
-          <h3>A note it writes is a note</h3>
-          <p><span class="mono">read_note</span> returns the Markdown as it is on disk — headings, links, tags and all —
-            so an answer is built from the text you wrote rather than from a summary cached somewhere else. The two
-            writing tools take a title and body, or a path and a paragraph, and what they produce is an ordinary
-            <span class="mono">.md</span> file in the folder tree: the drawer lists it, the editor opens it, and you can
-            rename or delete it without the app noticing.</p>
-          <span class="where">ai/AgentTools.kt · readNote() · createNote() · appendNote()</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">web_search(query)</p>
-          <h3>A switch around one GET</h3>
-          <p>DuckDuckGo's no-JavaScript endpoint, up to five hits, no cookie jar and no history kept. Only the query
-            string is sent. The model writes it after reading your notes and is told to keep them out of it, but a word
-            from a note can still end up in a query. With <span class="mono">Web</span> off
-            it refuses to run and says so, and while <span class="mono">Fast</span> is on it refuses for that turn
-            without the Settings switch being touched.</p>
-          <span class="where">ai/WebSearch.kt · html.duckduckgo.com</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">Model shop</p>
-          <h3>Ranked against the RAM you have</h3>
-          <p>The shop scores GGUF repositories on a fit for the device: free memory first, then a
-            <span class="mono">Q4_K_M</span> quantisation, Korean/Japanese/English support, parameter count and recency.
-            The top row carries <span class="mono">★ RECOMMENDED</span> and the reasons it won, and downloads with
-            progress.</p>
-          <span class="where">ai/ModelCatalog.kt · Hugging Face API</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">AI OFF · ↻ Refresh</p>
-          <h3>A freed model, and a blank mark</h3>
-          <p>Turning the agent off unloads the model and returns the home screen to the note list — no prompt, no cube,
-            no <span class="mono">Fast</span> capsule, just the vault. The <span class="mono">↻</span> in the top bar
-            appears once there is something to clear: one tap cancels the turn, drops the attachment, empties the
-            transcript and the model's context, and puts the empty mark and the welcome line back. A conversation lives
-            in memory and ends with the app; there is no chat history to sync, because there is nothing to sync it to.</p>
-          <span class="where">ui/HomeScreen.kt · ui/CoradianViewModel.kt · ai/AiEngine.kt</span>
-        </article>
-      </div>
+      <p class="fine center" style="margin-top:26px">Drawn from the app&#8217;s own layout with example notes.</p>
     </div>
   </section>
 
-  <section class="sec" id="links">
+  <section class="sec" id="details">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="idx">03 / THE LINKS</span>
-        <h2>A link is a title, resolved without a network</h2>
-        <p>There is no link table to keep in step with the text: the index is rebuilt from the files whenever the vault
-          is read.</p>
+      <div class="sec-head reveal">
+        <h2 class="title">How it works inside</h2>
       </div>
-
-      <div class="arch reveal" role="img" aria-label="Diagram: the .md files in the vault are parsed by the app's own Markdown and WikiLink parser, the link index built from them feeds the note screen's backlinks and the vault screen's tags and search.">
-        <div class="layer"><span class="lbl">filesDir/vault/**/*.md</span><span class="note">one file per note, any folder depth</span><span class="chip">.md</span></div>
-        <div class="down">&#9660; &nbsp; read on open, parsed here &nbsp; &#9660;</div>
-        <div class="layer core"><span class="lbl">WikiLinks.targetsIn() &rarr; LinkIndex.build()</span><span class="note">title first, file name second · a self-link is not an edge · duplicates resolve to the first note in vault order</span></div>
-        <div class="down">&#9660; &nbsp; two views of one index &nbsp; &#9660;</div>
-        <div class="layer"><span class="lbl">note</span><span class="note">backlinks, outgoing links, unresolved ones</span><span class="lbl">vault</span><span class="note">#tags, search, &nearr;/&searr; counts</span></div>
-      </div>
-
-      <div class="spec-grid" style="margin-top:26px">
-        <article class="spec reveal">
-          <p class="sym">Link · [[Target]]</p>
-          <h3>Two brackets, and a narrow rule</h3>
-          <p><span class="mono">[[Target]]</span> links the note titled or filed as Target, and
-            <span class="mono">[[Target|shown]]</span> shows other text for the same link. Matching collapses case and
-            whitespace. The pattern is deliberately narrow, because a false positive becomes a link to a note that does
-            not exist.</p>
-          <span class="where">markdown/WikiLinks.kt · WIKI regex, 160 characters per side</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">Tag · #tag</p>
-          <h3>A hash that starts a word</h3>
-          <p>A tag is letters, digits, <span class="mono">_</span>, <span class="mono">-</span> and
-            <span class="mono">/</span>, and it must start with a letter — so <span class="mono">#00E5FF</span> in a
-            colour list and a <span class="mono">#</span> heading are not tags. Fenced code and inline code are stripped
-            before the scan, so a tag inside a sample is not indexed either.</p>
-          <span class="where">WikiLinks.kt · stripCode() before tagsIn()</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">Backlinks</p>
-          <h3>Who points here, and to what</h3>
-          <p>Every note lists the notes that link to it, the notes it links to, and the
-            <span class="mono">[[links]]</span> that resolve to nothing — tapping one creates that note with its title.
-            A link to itself is neither an edge nor a backlink, so the index carries no loops that mean nothing.</p>
-          <span class="where">graph/LinkIndex.kt · outgoing · backlinks · dangling</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">Rename</p>
-          <h3>The edges follow the title</h3>
-          <p>Renaming a note renames its file, rewrites its own <span class="mono"># heading</span>, and rewrites every
-            <span class="mono">[[link]]</span> in the vault that pointed at the old title — so a rename does not quietly
-            orphan the notes around it. The rewrite is a regular expression over each note's text, which is why it also
-            catches a matching <span class="mono">[[link]]</span> written inside a code fence.</p>
-          <span class="where">data/VaultStore.kt · the rewrite is covered by unit tests</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">Markdown</p>
-          <h3>A subset, parsed into runs, not HTML</h3>
-          <p>Headings, paragraphs, quotes, bulleted, numbered and task lists, fenced code and horizontal rules; inline
-            bold, italic, strikethrough, code and links, beside <span class="mono">[[WikiLinks]]</span> and
-            <span class="mono">#tags</span>. No renderer library is involved and nothing is fetched to draw a note, so
-            the preview is deterministic and works in the one mode the app has.</p>
-          <span class="where">markdown/Markdown.kt · blocks and styled runs, no HTML</span>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="documents">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="idx">04 / DOCUMENTS &amp; VOICE</span>
-        <h2>What you already have, read on the phone</h2>
-        <p>A note is not always something you typed in the app. Documents and voice memos are read locally too — the
-          readers are code in the APK, not a conversion service.</p>
-      </div>
-
-      <div class="spec-grid">
-        <article class="spec reveal">
-          <p class="sym">.md · .txt · .csv · code</p>
-          <h3>Read as UTF-8</h3>
-          <p>Text notes and source files open as they are, so a folder of Markdown exported from elsewhere — or a
-            snippet you keep beside your notes — needs no import step to become part of the vault.</p>
-          <span class="where">docs/DocumentReader.kt · UTF-8</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">.docx · .xlsx · .pptx · .hwpx</p>
-          <h3>Office files, unzipped here</h3>
-          <p>All four are ZIP containers around XML, so the app opens the package with
-            <span class="mono">ZipInputStream</span> and pulls the text out with <span class="mono">XmlPullParser</span>:
-            paragraph runs in Word, cell values in Excel, slide text in PowerPoint, and the Korean
-            <span class="mono">.hwpx</span> format's contents.</p>
-          <span class="where">docs/OfficeXml.kt</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">.pdf</p>
-          <h3>The text layer, including Korean</h3>
-          <p>A built-in extractor reads the text layer of a PDF, following <span class="mono">ToUnicode</span> CMaps so
-            the Hangul and kana that a simple extractor turns into garbage come out as letters. A scanned page, an
-            encrypted file or a font with no such map comes back empty — and the app says the document has no readable
-            text instead of inventing one.</p>
-          <span class="where">docs/PdfTextExtractor.kt</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">Voice · whisper.cpp</p>
-          <h3>A memo becomes a note</h3>
-          <p>Pick an <span class="mono">.m4a</span>, <span class="mono">.mp3</span> or <span class="mono">.wav</span>;
-            it is decoded with the platform's <span class="mono">MediaExtractor</span>/<span class="mono">MediaCodec</span>
-            to 16 kHz mono float, transcribed on the device, summarised by the local model and saved as a note. If
-            summarising fails the transcript is kept anyway.</p>
-          <span class="where">voice/AudioDecoder.kt · ai/WhisperBridge.kt</span>
-        </article>
-      </div>
-
-      <div class="two-col" style="margin-top:30px">
-        <p class="mono" style="color:var(--muted);font-size:12px;line-height:1.9;margin:0">
-          A document is refused above 32 MB, and text is truncated at 60,000 characters with a note that it was cut —
-          one huge file cannot quietly become the whole conversation. Nothing here needs a conversion server, a
-          subscription or a Google Play Services download.
-        </p>
-        <p class="mono" style="color:var(--muted);font-size:12px;line-height:1.9;margin:0">
-          The interface, the assistant's language and the tool descriptions ship in English, 한국어 and 日本語.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="network">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="idx">05 / THE NETWORK</span>
-        <h2>One permission, and what it pays for</h2>
-        <p>Coradian declares <span class="mono">INTERNET</span> for two jobs, both of which you start — and the notes
-          stay where they were.</p>
-      </div>
-
-      <div class="grid">
-        <div class="card">
-          <p class="kicker">PERMISSION</p>
-          <h3>android.permission.INTERNET</h3>
-          <p>One permission is asked of you: <span class="mono">INTERNET</span>. No storage, location, camera, contacts
-            or microphone permission, and system backup is disabled. The socket is used by the model shop and the
-            <span class="mono">Web</span> switch and nothing else: no account, no analytics, no telemetry, and the app
-            writes no logs.</p>
-        </div>
-        <div class="card">
-          <p class="kicker">WHAT LEAVES</p>
-          <h3>A file name, and a query</h3>
-          <p>From the model shop, the name of the Hugging Face file you chose to download and the request for it. While
-            <span class="mono">Web</span> is on, the search text the model wrote. It is told to leave your notes
-            out, but a word from one can end up in it. With the switch off <span class="mono">web_search</span>
-            refuses to run.</p>
-        </div>
-        <div class="card">
-          <p class="kicker">WHAT DOES NOT</p>
-          <h3>The vault</h3>
-          <p>Notes are read and written in <span class="mono">filesDir/vault/</span> and are never uploaded. No account is
-            created, nothing is synced, no telemetry is sent and the app writes no logs. Inference happens on the phone's
-            CPU in this process; a question and its answer do not leave the phone.</p>
-        </div>
-      </div>
-
-      <div class="compare" style="margin-top:26px">
-        <div>
-          <p class="kicker">A notes app with an account</p>
-          <h3>Where the words actually live</h3>
-          <div class="row"><span>Your notes</span><b>on a server you sign into</b></div>
-          <div class="row"><span>AI</span><b>an API key, a bill, your text at their end</b></div>
-          <div class="row"><span>Offline</span><b>a cache of the truth</b></div>
-          <div class="row"><span>Export</span><b>a feature, sometimes paid</b></div>
-          <div class="row"><span>Leaving</span><b>a request to a support queue</b></div>
-        </div>
-        <div class="proof">
-          <p class="kicker">Coradian</p>
-          <h3>Where the words actually live</h3>
-          <div class="row"><span>Your notes</span><b>filesDir/vault/*.md</b></div>
-          <div class="row"><span>AI</span><b>a GGUF model on the phone's CPU</b></div>
-          <div class="row"><span>Offline</span><b>the mode it is built for</b></div>
-          <div class="row"><span>Export</span><b>a ZIP in the drawer, always</b></div>
-          <div class="row"><span>Leaving</span><b>copy the folder</b></div>
-        </div>
-      </div>
-
-      <p class="mono" style="color:var(--muted);font-size:11.5px;letter-spacing:.06em;margin-top:22px;line-height:1.9">
-        allowBackup is false and Android 12+ data-extraction rules keep the vault out of cloud backup and
-        device-to-device transfer · notes sit in app-private storage and the one content provider hands out only the
-        file you chose to share
-      </p>
-    </div>
-  </section>
-
-  <section class="sec" id="install">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="idx">06 / INSTALL</span>
-        <h2>Download, check, carry the vault</h2>
-        <p>One APK, one hash, one folder. Nothing to sign up for after that.</p>
-      </div>
-
-      <div class="two-col">
-        <div>
-          <ul class="checks steps">
-            <li><b>Download</b> <span class="mono">coradian-v1.1.12.apk</span> from
-              <a href="https://github.com/CoreJBH/coradian/releases/tag/v1.1.12" rel="noopener">Releases</a> — v1.1.12,
-              versionCode 14, <span class="mono">8,010,512 bytes</span>.</li>
-            <li><b>Allow “install unknown apps”</b> for the app you open it with, then install. Android 8.0 (API 26)
-              or newer, <span class="mono">arm64-v8a</span> only — there is no x86_64 build, so it will not install on
-              an Intel Chromebook or an x86 emulator.</li>
-            <li><b>Upgrading needs no uninstall</b> — the APK is signed with the same release key every version has
-              used, so it installs over the old one. The vault is untouched (same folder, same
-              <span class="mono">.md</span> files, same links) and the 1.2 GB
-              <span class="mono">Qwen3.5-2B-Q4_K_M</span> already on the phone is the model it runs, so there is
-              nothing to download again.</li>
-            <li><b>Fast is a trade you switch on</b> — the capsule sits at the start of the chat bar and does nothing
-              until it is tapped. On, that turn is capped at 384 tokens instead of 1,024, the vault excerpt is one short
-              page instead of three notes, <span class="mono">web_search</span> is left out even while
-              <span class="mono">Web</span> is on in Settings, and the engine may take six threads instead of four; off,
-              the app answers with the full budget. Six threads is heat, so on a phone that throttles Fast can be slower
-              than the default after the first minute. See Limits.</li>
-            <li><b>The APK carries no model</b> — both engines are inside the 7.64 MB, but the weights are not. The
-              model shop downloads one you choose (the default is about 1.2 GB), or you import a
-              <span class="mono">.gguf</span> you already have.</li>
-            <li><b>The drawer (&#9776;)</b> holds the folder tree with create, rename, move, delete and
-              drag-to-reorder, the search field, settings, and ZIP export/import. Long-press a row for the same actions
-              on that note; drag it by its grip to change the order.</li>
-            <li><b>First launch is an empty vault</b> — a blank screen with the cube and one line of welcome text, not a
-              folder full of samples. The drawer's actions create the first note and the folders around it.</li>
-          </ul>
-          <p class="mono" style="margin-top:22px;font-size:12.5px">
-            To move a vault: export the ZIP, copy it anywhere, import it on the next phone. There is no server in the
-            middle and no migration screen to trust.
-          </p>
-        </div>
-
-        <div class="verify">
-          <div class="verify-head">
-            <h3>SHA-256 · coradian-v1.1.12.apk</h3>
-            <button class="copy" type="button" data-copy="apk-sha">copy</button>
-          </div>
-          <p class="mono" style="margin:0">Check this before you install. If the hash differs, the file is not the
-            build that was published.</p>
-          <div class="hash">
-            <code id="apk-sha">db9fe5c3565556e11a536f0f575d252bac13a30bbdd59cda6d3ee701cb7d25e4</code>
-          </div>
-          <pre class="cmd wrap"><span class="p">$</span> sha256sum coradian-v1.1.12.apk
-db9fe5c3565556e11a536f0f575d252bac13a30bbdd59cda6d3ee701cb7d25e4</pre>
-          <pre class="cmd wrap"><span class="p">$</span> apksigner verify --print-certs coradian-v1.1.12.apk
-<span class="p">#</span> signer CN=Coradian, OU=Mobile, O=Coradian, L=Gumi, C=KR · v2 scheme · RSA 4096
-<span class="p">#</span> certificate SHA-256 1a5e1aec517513901bbee5683f7ae4bc500ca7e3567c95bf9eacdfa8a6d59e6e
-<span class="p">#</span> com.corejbh.coradian · versionCode 14 · label Coradian</pre>
-          <p class="mono" style="margin:16px 0 0">302 JVM unit tests pass on this tree — the drawer's release rule, the
-            tesseract's phase across its cycle, a created note opening as itself, the launch window that keeps the keyboard
-            down, the search fit and the squashed matcher, Fast mode's
-            token and excerpt budgets, the UTF-16 prefix that holds a split syllable, the thinking prefill and the
-            streaming filter, the ZIP round trip with its path-traversal rejection, the tool-call parser, the model
-            ranking and the Office and PDF readers — and <span class="mono">:app:lintDebug</span> reports 0 errors
-            (25 warnings) before the APK is built. It is signed with the Coradian release key, never the debug key: the
-            build stops rather than produce an unsigned artifact.</p>
-        </div>
+      <div class="deep">
+        <details>
+          <summary>Notes are ordinary files</summary>
+          <div class="body"><p>Each note is one Markdown file in folders you create. <code>[[Links]]</code> connect notes, <code>#tags</code> group them, and renaming a note updates the links that point to it.</p></div>
+        </details>
+        <details>
+          <summary>What the AI can do</summary>
+          <div class="body"><p>It can search your notes, read them, write a new one or add to the one you name. It also suggests titles, folders, tags and links for messy notes. Nothing changes until you pick a suggestion, no note is deleted, and one button undoes the last tidying.</p></div>
+        </details>
+        <details>
+          <summary>Documents and voice</summary>
+          <div class="body"><p>It reads text from Word, Excel, PowerPoint, HWPX and PDF files on the phone. Voice memos become notes with whisper.cpp, also on the phone.</p></div>
+        </details>
+        <details>
+          <summary>Choosing a model</summary>
+          <div class="body"><p>Qwen3.5 2B is the quick default, about 1.3 GB. Qwen3.5 4B is smarter and slower. You can also import a GGUF file of your own.</p></div>
+        </details>
       </div>
     </div>
   </section>
 
   <section class="sec" id="limits">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="idx">07 / LIMITS</span>
-        <h2>What it does not do</h2>
-        <p>A vault that hides its edges is a vault you cannot audit — and this one is read by a person who writes in it
-          every day.</p>
+      <div class="sec-head reveal">
+        <h2 class="title">Know the limits</h2>
       </div>
-      <div class="limits">
-        <div class="limit"><h3>The pictures are drawings</h3><p>Every image on this page is measured from the Compose sources and drawn from them — with no phone held up to a camera for it. The two that move were rendered frame by frame rather than recorded, at 25 a second, and both predate the <span class="mono">Fast</span> capsule, which no picture here shows. Layout, colour and the mark's geometry come from the code; how warm the phone gets and how long the first token takes are not measured numbers on this page, because nothing here timed them. The <span class="mono">12.4s</span> line is a placeholder, in the GIF and in the still.</p></div>
-        <div class="limit"><h3>No speed is claimed</h3><p>There is no stopwatch behind a number on this page. <span class="mono">Fast</span> is a trade rather than an upgrade — the saving is structural (384 instead of 1,024 tokens, a shorter prompt, no web wait) and six threads spend more heat for it, so on a phone that throttles it can end up slower after the first minute. A CPU-only engine is not a faster engine: there is no GPU path to fall back to, and no driver crash to fall into either.</p></div>
-        <div class="limit"><h3>The gesture is tested, not felt</h3><p>The drawer's gesture, its release rule and the menu's anchor are held by JVM tests: the composition and the gesture arithmetic are fixed in code, but the touch slop, the fifth of a width, the flick and the abandoned vertical drag were not measured on a thumb. The system back gesture still owns the left edge of the screen; the drawer no longer depends on touching it.</p></div>
-        <div class="limit"><h3>arm64-v8a only</h3><p>There is no x86_64 build, so the app does not install on an x86 emulator or an Intel Chromebook. The native engines are the reason.</p></div>
-        <div class="limit"><h3>A small model, answering</h3><p>A 2B model at <span class="mono">Q4_K_M</span> is a phone-sized model: it is useful over notes it just read and unreliable outside them. The tools are what keep it honest, and the limits are why it needs them. A model that genuinely writes Hanja is narrowed by the prompt and the repetition penalty, but only the byte fix guarantees the <span class="mono">?</span>.</p></div>
-        <div class="limit"><h3>Words, not meaning</h3><p><span class="mono">NoteSearch</span> matches squashed text, particle-stripped words and shared character pairs. A question that shares no word or character pair with the note it is about — a synonym only — still misses.</p></div>
-        <div class="limit"><h3>No sync, by design</h3><p>Two phones meet through a ZIP, not a server. There is no merge, no conflict screen and no background copy of your notes anywhere.</p></div>
-        <div class="limit"><h3>Not encrypted by the app</h3><p>The vault relies on app-private storage and the device's file-based encryption. There is no passphrase of its own, so the lock that protects it is your phone's lock.</p></div>
-        <div class="limit"><h3>PDF is a text layer</h3><p>A scanned page, an encrypted PDF or a CID font with no <span class="mono">ToUnicode</span> map comes back empty or garbled, and the app says the document has no readable text.</p></div>
-        <div class="limit"><h3>The order is local</h3><p>Drag-to-reorder is a view, not a note: it lives in the app's preferences per folder, so it does not travel in an exported ZIP and a fresh import starts alphabetically.</p></div>
+      <ul class="limits">
+        <li><b>Coradian adds no encryption of its own.</b>There is no separate password for the notes. Your screen lock is what protects them.</li>
+        <li><b>Web search can reveal a word.</b>The AI writes the search text after reading your notes, so a word from a note can end up in it. Leave web search off if that matters.</li>
+        <li><b>A small model makes mistakes.</b>It is most useful with your notes in front of it. Check anything important.</li>
+        <li><b>There is no sync.</b>Two phones share notes only through an exported ZIP file.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="install">
+    <div class="wrap">
+      <div class="panel get reveal">
+        <div>
+          <h2 class="title">Install Coradian</h2>
+          <ol class="steps">
+            <li>Download the APK from GitHub.</li>
+            <li>Compare its SHA-256 with the one on this page.</li>
+            <li>Open the file and allow your browser or file app to install it.</li>
+            <li>Open Coradian and choose a model to download.</li>
+          </ol>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://github.com/CoreJBH/coradian/releases/download/v1.1.17/coradian-v1.1.17.apk" rel="noopener" data-rel="coradian.href"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download APK</a>
+            <a class="btn btn-ghost" href="https://github.com/CoreJBH/coradian/releases" rel="noopener">Release notes</a>
+          </div>
+        </div>
+        <div class="verify">
+          <h3>Check the file before you open it</h3>
+          <p>On a computer, run <code>sha256sum</code> on the file. If one character differs, do not install it.</p>
+          <div class="hash"><code id="apk-hash" data-rel="coradian.sha256">49be607c7de4858fa3ddbf91a7874f9251b35f05e3da81a2c7bf2221582f169b</code><button class="copy" type="button" data-copy="apk-hash">Copy</button></div>
+          <dl class="meta">
+            <dt>File</dt><dd><code data-rel="coradian.file">coradian-v1.1.17.apk</code></dd>
+            <dt>Size</dt><dd><span data-rel="coradian.bytes">17,137,000</span> bytes</dd>
+            <dt>Package</dt><dd><code>com.corejbh.coradian</code></dd>
+            <dt>Signing key</dt><dd>certificate SHA-256 <code>1a5e1aec517513901bbee5683f7ae4bc500ca7e3567c95bf9eacdfa8a6d59e6e</code></dd>
+          </dl>
+        </div>
       </div>
     </div>
   </section>
@@ -756,27 +186,26 @@ db9fe5c3565556e11a536f0f575d252bac13a30bbdd59cda6d3ee701cb7d25e4</pre>
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-grid">
-      <div class="foot-brand">
-        <img class="brand-mark" src="../assets/img/mark-coradian.svg?v=2026-12-09c" width="30" height="30" alt="" decoding="async">
-        <div>
-          <div class="word">CORE<span class="dot" style="color:var(--cyan)">JBH</span></div>
-          <p class="tagline">Coradian · verify, don't trust.</p>
-        </div>
-      </div>
-      <nav class="foot-links" aria-label="Footer">
-        <a href="../">CoreJBH</a>
-        <a href="https://github.com/CoreJBH/coradian" rel="noopener">Source</a>
-        <a href="https://github.com/CoreJBH/coradian/releases/tag/v1.1.12" rel="noopener">Releases</a>
-        <a href="https://github.com/CoreJBH/coradian/issues" rel="noopener">Issues</a>
+      <a class="foot-brand" href="../" aria-label="CoreJBH home">
+        <img class="brand-mark" src="../assets/img/mark-coradian.svg" width="32" height="32" alt="">
+        <span><span class="word">CORE<span class="dot">JBH</span></span><span class="tagline">Coradian · verify, don&#8217;t trust.</span></span>
+      </a>
+      <nav class="foot-links" aria-label="Apps">
+        <a href="../pocketcore/">PocketCore</a>
+        <a href="../zerowallet/">ZeroWallet</a>
+        <a href="../transact/">TransAct</a>
+        <a href="../nodepulse/">NodePulse</a>
+        <a href="../hashes/">Hashes</a>
+        <a href="../coradian/">Coradian</a>
+      </nav>
+      <nav class="foot-links foot-more" aria-label="More">
+        <a href="https://github.com/CoreJBH/coradian/issues" rel="noopener">Report a problem</a>
       </nav>
     </div>
-    <div class="foot-note">
-      <span>Coradian v1.1.12 · com.corejbh.coradian · Android 8.0+</span>
-      <span>this page loads nothing from another host · no cookies · no analytics</span>
-    </div>
+    <p class="foot-note">Coradian is open source. It speaks English, Korean and Japanese. This site sets no cookies, runs no analytics and loads nothing from another host.</p>
   </div>
 </footer>
 
-<script src="../assets/js/site.js?v=2026-12-11a" defer></script>
+<script src="../assets/js/site.js?v=2026-12-30d" defer></script>
 </body>
 </html>

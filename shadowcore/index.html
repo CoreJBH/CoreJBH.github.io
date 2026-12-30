@@ -3,29 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ShadowCore — a Monero workbench for Android: RandomX, pulse, wallet, remote node</title>
-<meta name="description" content="ShadowCore mines Monero with the XMRig RandomX engine on the phone's own cores, reads the chain from a monerod you choose, keeps a local wallet whose keys stay on the device, and consoles a remote node over Tor. No account, no analytics, no Google Play.">
+<title>ShadowCore: Monero on your phone</title>
+<meta name="description" content="A Monero wallet, miner and node console for Android. The wallet scans the chain itself and keeps its keys on the phone.">
 <meta name="author" content="CoreJBH">
 <meta name="theme-color" content="#090A0E">
 <meta name="color-scheme" content="dark">
 <meta name="application-name" content="CoreJBH">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="CoreJBH">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ShadowCore — a Monero workbench for Android">
-<meta property="og:description" content="RandomX on the phone's own cores, the chain's live pulse, a wallet whose keys never leave the device, and a remote monerod console. No account, no analytics.">
+<meta property="og:site_name" content="CoreJBH">
+<meta property="og:title" content="ShadowCore: Monero on your phone">
+<meta property="og:description" content="A Monero wallet, miner and node console for Android. The wallet scans the chain itself and keeps its keys on the phone.">
 <meta property="og:url" content="https://corejbh.github.io/shadowcore/">
-<meta property="og:image" content="https://corejbh.github.io/assets/img/og-shadowcore.png?v=2026-11-30b">
+<meta property="og:image" content="https://corejbh.github.io/assets/img/og-shadowcore.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://corejbh.github.io/shadowcore/">
-<link rel="icon" href="../assets/img/icon-shadowcore-32.png?v=2026-11-30a" sizes="32x32" type="image/png">
-<link rel="icon" href="../assets/img/icon-shadowcore-192.png?v=2026-11-30a" sizes="192x192" type="image/png">
-<link rel="icon" href="../assets/img/icon-shadowcore.png?v=2026-11-30a" sizes="512x512" type="image/png">
-<link rel="apple-touch-icon" href="../assets/img/icon-shadowcore-180.png?v=2026-11-30a" sizes="180x180">
-<link rel="manifest" href="manifest.webmanifest?v=2026-11-30a">
-<link rel="stylesheet" href="../assets/css/site.css?v=2026-11-30b">
+<link rel="icon" href="../assets/img/icon-shadowcore-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../assets/img/icon-shadowcore-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="../assets/img/icon-shadowcore-180.png" sizes="180x180">
+<link rel="manifest" href="/shadowcore/manifest.webmanifest">
+<link rel="stylesheet" href="../assets/css/site.css?v=2026-12-30d">
 </head>
 <body class="theme-shadowcore">
 <a class="skip" href="#main">Skip to content</a>
@@ -33,14 +31,12 @@
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="../" aria-label="CoreJBH home">
-      <img class="brand-mark" src="../assets/img/mark-shadowcore.svg?v=2026-11-30a" width="30" height="30" alt="" decoding="async">
+      <img class="brand-mark pc-mark" src="../assets/img/mark-shadowcore.svg" width="28" height="28" alt="">
       <span class="word">CORE<span class="dot">JBH</span></span>
     </a>
     <nav class="site-nav" aria-label="Main">
-      <a href="#trust">Trust</a>
-      <a href="#mechanism">Mechanism</a>
-      <a href="#wallet" class="opt">Wallet</a>
-      <a href="#node" class="opt">Node</a>
+      <a class="opt" href="#cryptography">Cryptography</a>
+      <a class="opt" href="#limits">Limits</a>
       <a href="#install">Install</a>
       <a class="gh" href="https://github.com/CoreJBH/shadowcore" rel="noopener">GitHub &#8599;</a>
     </nav>
@@ -49,530 +45,143 @@
 
 <main id="main">
 
-  <section class="hero app-hero hero-solo">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
+  <section class="hero app-hero">
+    <div class="wrap">
+      <div>
+        <div class="badge-row"><span class="badge live"><span data-rel="shadowcore.tag">v1.0.3</span> released</span></div>
         <div class="mark-row">
-          <img class="app-icon" src="../assets/img/icon-shadowcore.png?v=2026-11-29a" width="76" height="76" alt="The ShadowCore icon: a black tesseract with a glowing Monero orange core">
-          <h1 class="wordmark">SHADOWCORE</h1>
+          <img class="app-icon" src="../assets/img/icon-shadowcore.png" width="76" height="76" alt="">
+          <p class="wordmark">SHADOWCORE</p>
         </div>
-        <div class="badge-row" style="margin-top:22px">
-          <span class="badge live">v1.0.2 released</span>
-          <span class="badge">Monero · RandomX</span>
-          <span class="badge">pool cert pin</span>
-          <span class="badge">arm64-v8a</span>
-          <span class="badge">Android 8.0+</span>
-        </div>
-        <p class="lead">The dark twin of PocketCore. Monero hides the sender, the recipient and the amount by
-          construction; this app is a workbench on top of that chain — a RandomX session on the phone's own cores, the
-          chain's live pulse, a local wallet whose keys never leave the device, and a remote
-          <code class="mono">monerod</code> console.</p>
+        <h1 class="title">The private side of&nbsp;CoreJBH.</h1>
+        <p class="lead">ShadowCore is a Monero wallet, miner and node console in one app. Your keys stay on the phone, and the wallet finds your coins without telling a server which ones are yours.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://github.com/CoreJBH/shadowcore/releases/download/v1.0.2/shadowcore-v1.0.2-arm64-release.apk" rel="noopener">
-            <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>
-            Download APK · v1.0.2
-          </a>
-          <a class="btn btn-ghost" href="#install">
-            <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.8 13 3.6v4.1c0 3-2 5.4-5 6.5-3-1.1-5-3.5-5-6.5V3.6L8 1.8Z"/><path d="m5.9 7.9 1.5 1.5 2.9-3"/></svg>
-            Verify a download
-          </a>
-          <a class="btn btn-link" href="https://github.com/CoreJBH/shadowcore" rel="noopener">Source &#8599;</a>
+          <a class="btn btn-primary" href="https://github.com/CoreJBH/shadowcore/releases/download/v1.0.3/shadowcore-v1.0.3-arm64-release.apk" rel="noopener" data-rel="shadowcore.href"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg><span>Download <span data-rel="shadowcore.tag">v1.0.3</span></span></a>
+          <a class="btn btn-ghost" href="https://github.com/CoreJBH/shadowcore" rel="noopener">Read the source</a>
         </div>
-        <p class="hero-note">
-          <span>no account</span><span>no analytics</span><span>keys on the device</span><span>GitHub only</span>
-        </p>
+        <p class="hero-note"><span>Android 8.0 or later</span><span>arm64</span><span><span data-rel="shadowcore.mb">34.4 MB</span> APK</span><span>GPL-3.0 license</span></p>
       </div>
+      <div class="phone"><video data-play muted loop playsinline preload="none" poster="../assets/img/shadowcore-mine.webp" width="720" height="1590" aria-label="The ShadowCore mining screen with example values: mining starts, the pool certificate is verified and the hash rate climbs"><source src="../assets/img/shadowcore-motion.mp4?v=2026-12-30d" type="video/mp4"></video></div>
     </div>
   </section>
 
-  <div class="wrap">
-    <div class="strip" aria-label="At a glance">
-      <span><b>RandomX · XMRig 6.27.0</b></span>
-      <span>monero_c 0.18.4.6 wallet</span>
-      <span>monerod JSON-RPC</span>
-      <span>pool TLS · DER SHA-256 pin</span>
-      <span>Orbot · SOCKS5</span>
-      <span>AES-256-GCM vault</span>
-      <span>English only · USD</span>
-    </div>
-  </div>
-
-  <section class="sec" id="trust">
+  <section class="sec" id="cryptography">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="idx">01 / THE TRUST PROBLEM</span>
-        <h2>A private chain is easy to lose at the edge</h2>
-        <p>Monero hides the sender, the recipient and the amount. A wallet can still hand all three to a server.</p>
+      <div class="sec-head reveal">
+        <h2 class="title">How Monero keeps a payment private</h2>
+        <p class="lead">Bitcoin shows who paid whom and how much. Monero uses four different tools to cover the sender, the receiver, the amount and the way coins are mined.</p>
       </div>
-
-      <div class="prose">
-        <span class="q">Privacy is a property of the whole path, not of the chain alone.</span>
-        <p>A light wallet asks a node for its own outputs. That request names the very addresses the chain was built to
-          hide, and it comes from an IP address. A hosted wallet does the same thing one layer up, and keeps the keys.
-          A public API answers “balance” for anyone who asks.</p>
-        <p>ShadowCore keeps the path closed on the device. The wallet is <code class="mono">monero_c</code>'s own
-          library behind a JNI shim, scanning blocks from a restore height instead of asking a node which coins are
-          yours. The node tab is a remote <code class="mono">monerod</code> — yours, a community one, or a
-          <code class="mono">.onion</code> through Orbot — and when the public fallback answers instead, the screen says
-          <span class="mono">PUBLIC API · PRIVACY ↓</span> rather than pretending the data came from your machine.</p>
-      </div>
-
-      <div class="compare" style="margin-top:38px">
-        <div>
-          <p class="kicker">The usual mobile wallet</p>
-          <h3>Privacy borrowed from a server</h3>
-          <div class="row"><span>Your outputs</span><b>asked of a node</b></div>
-          <div class="row"><span>Keys</span><b>hosted or exported</b></div>
-          <div class="row"><span>Scan</span><b>the server's filter</b></div>
-          <div class="row"><span>Network</span><b>your IP, in the clear</b></div>
-          <div class="row"><span>Chain data</span><b>an API you cannot audit</b></div>
+      <div class="crypto two">
+        <div class="cell reveal">
+          <h3>The sender hides in a group</h3>
+          <p>Your signature proves that one member of a group approved the payment, without showing which one. A separate tag stops the same coin from being spent twice.</p>
+          <span class="tech">CLSAG ring signature · key image</span>
         </div>
-        <div class="proof">
-          <p class="kicker">ShadowCore</p>
-          <h3>Privacy kept at the edge</h3>
-          <div class="row"><span>Your outputs</span><b>scanned from the chain</b></div>
-          <div class="row"><span>Keys</span><b>on the device, AES-256-GCM vault</b></div>
-          <div class="row"><span>Scan</span><b>every block from the restore height</b></div>
-          <div class="row"><span>Network</span><b>Tor or your own node</b></div>
-          <div class="row"><span>Chain data</span><b>monerod JSON-RPC</b></div>
+        <div class="cell reveal">
+          <h3>The receiver gets a one-time address</h3>
+          <p>Each payment creates a new address that only the receiver can recognize. The address you share never appears on the chain.</p>
+          <span class="tech">stealth address · Ed25519</span>
+        </div>
+        <div class="cell reveal">
+          <h3>The amount is sealed</h3>
+          <p>The network sees only a commitment to the amount. A proof shows that no coins were made from nothing.</p>
+          <span class="tech">RingCT · Pedersen commitment · Bulletproofs+</span>
+        </div>
+        <div class="cell reveal">
+          <h3>Mining fits ordinary processors</h3>
+          <p>The work runs small random programs that need a lot of memory, so special mining chips have little advantage.</p>
+          <span class="tech">RandomX · XMRig 6.27.0</span>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="mechanism">
+  <section class="sec" id="screens">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="idx">02 / THE MECHANISM</span>
-        <h2>What the chain hides, and what the phone proves</h2>
-        <p>Three cryptographic constructions make a Monero transaction opaque; one makes its mining CPU-bound.</p>
+      <div class="sec-head center reveal">
+        <h2 class="title">Three tools that work together</h2>
+        <p class="lead">The node console feeds the wallet, and the wallet gives the miner its payout address. You can separate them.</p>
       </div>
-
-      <div class="prose" style="margin-bottom:34px">
-        <p>Bitcoin is transparent and auditable: every input names the output it spends. Monero inverts that, and it
-          has to do so without giving up double-spend prevention or supply auditability. The four primitives below are
-          what replace the plaintext.</p>
+      <div class="shots">
+        <figure><div class="phone"><img src="../assets/img/shadowcore-wallet.webp" width="720" height="1590" alt="The wallet screen with example values" loading="lazy" decoding="async"></div><figcaption>Wallet</figcaption></figure>
+        <figure><div class="phone"><img src="../assets/img/shadowcore-mine.webp" width="720" height="1590" alt="The mining screen: hash rate, RandomX engine, pool and power limits" loading="lazy" decoding="async"></div><figcaption>Miner</figcaption></figure>
+        <figure><div class="phone"><img src="../assets/img/shadowcore-pulse.webp" width="720" height="1590" alt="The network screen: chain height, hash rate and recent blocks" loading="lazy" decoding="async"></div><figcaption>Network</figcaption></figure>
       </div>
-
-      <div class="spec-grid">
-        <article class="spec reveal">
-          <p class="sym">Sender · ring signature</p>
-          <h3>The ring hides the signer</h3>
-          <p>Each input is signed against a ring: the real output plus decoys taken from the chain. The signature proves
-            that one member of the ring authorised the spend and reveals nothing about which. A key image, unique to
-            the output, is published with it so the network can reject a second spend without learning whose it was.</p>
-          <span class="where">the wallet reads what consensus enforces · CLSAG · key image</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">Recipient · stealth address</p>
-          <h3>The address is never on the chain</h3>
-          <p>A published address is two public keys. Every payment derives a fresh one-time output key from them, so no
-            block contains the address anyone was given, and two payments to the same address produce two unrelated
-            outputs. Subaddresses carry the same construction one level down, which is why labelled subaddresses are
-            free to create.</p>
-          <span class="where">Primary #0 and labelled subaddresses · one-time output keys</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">Amount · RingCT</p>
-          <h3>Hidden values that still balance</h3>
-          <p>Output amounts are Pedersen commitments and Bulletproofs+ range proofs: the commitment hides the value,
-            the proof shows it is a non-negative amount in range, and consensus can still check that a transaction
-            creates no more than it spends. The number you see — balance, fee — is one your own wallet computed.</p>
-          <span class="where">the fee on SEND is quoted from a real unsigned transaction</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">Work · RandomX</p>
-          <h3>Memory-hard on purpose</h3>
-          <p>RandomX builds a large scratchpad, fills it with a keyed hash, then executes a randomly generated program
-            against it. The work is bound by memory latency, not by a hash pipeline, so general-purpose CPUs stay
-            competitive and the ASIC advantage shrinks. Light mode — a few megabytes instead of the 2 GB dataset — is
-            what fits in a phone, and it costs hashrate rather than correctness.</p>
-          <span class="where">XMRig 6.27.0 · RandomX light · the badge says JIT or INTERPRETER</span>
-        </article>
-      </div>
+      <p class="fine center" style="margin-top:26px">Drawn from the app&#8217;s layout with example values.</p>
     </div>
   </section>
 
-  <section class="sec" id="trade">
+  <section class="sec" id="details">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="idx">03 / THE TRADE</span>
-        <h2>Privacy costs a scan, a battery and some honesty</h2>
-        <p>Three axes, and none of them is free.</p>
+      <div class="sec-head reveal">
+        <h2 class="title">How it works inside</h2>
       </div>
-      <div class="axis">
-        <div>
-          <span class="n">Security</span>
-          <h3>Keys never leave</h3>
-          <p>The wallet password, its public metadata and the journal are AES-256-GCM ciphertext under a key only the
-            Android Keystore can use, and <span class="mono">allowBackup=false</span> keeps them out of cloud backup and
-            device transfer. The seed is written only by the engine, into its encrypted keys file.</p>
-          <div class="meter" aria-hidden="true"><i style="width:92%"></i></div>
-        </div>
-        <div>
-          <span class="n">Privacy</span>
-          <h3>No light wallet, on purpose</h3>
-          <p>A light wallet asks a node for the outputs that belong to you. This one scans blocks from its restore
-            height instead: slower to open, and it never tells a public node what you own. Tor or a
-            <span class="mono">.onion</span> node covers the other half.</p>
-          <div class="meter" aria-hidden="true"><i style="width:94%"></i></div>
-        </div>
-        <div>
-          <span class="n">Usability</span>
-          <h3>A phone in a hand</h3>
-          <p>A light RandomX thread is about 100 H/s, a fraction of a cent a day against the whole network; the app says
-            so. The session stops at 43 °C, pauses below 20 % battery and is charging-only by default — and it never
-            resumes itself.</p>
-          <div class="meter" aria-hidden="true"><i style="width:56%"></i></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="showcase">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="idx">04 / THE APP</span>
-        <h2>The workbench, screen by screen</h2>
-        <p>Mining, the chain, the wallet and the node — each showing the thing itself.</p>
-      </div>
-      <div class="shelf">
-        <figure>
-          <img class="device" src="../assets/img/shadowcore-mine-device.webp" width="1410" height="2710" alt="The MINE tab of ShadowCore: a RandomX session at 0.74 kH/s with a hashrate sparkline, 212 accepted shares and no rejects, eight thread meters with seven live, the pool and payout rows, a local session log and STOP" loading="lazy" decoding="async">
-          <figcaption>
-            <span class="h">Memory-Hard Mining</span>
-            <span class="d">A light RandomX session in an isolated process, with the engine's own counters.</span>
-          </figcaption>
-        </figure>
-        <figure>
-          <img class="device" src="../assets/img/shadowcore-pulse-device.webp" width="1410" height="2710" alt="The PULSE tab of ShadowCore: chain height 3,342,118 at 100 percent, the block reward, network hashrate, difficulty and mempool size, a live block feed in kB and transaction counts, and the next block's countdown" loading="lazy" decoding="async">
-          <figcaption>
-            <span class="h">Chain Pulse</span>
-            <span class="d">Height, reward, hashrate and the mempool, answered by the node configured in NODE.</span>
-          </figcaption>
-        </figure>
-        <figure>
-          <img class="device" src="../assets/img/shadowcore-wallet-device.webp" width="1410" height="2710" alt="The WALLET tab of ShadowCore: total balance 4.821500 XMR in USD, Receive and Send, a primary subaddress capsule, an activity list of received and sent amounts, and a vault line naming AES-256-GCM and the Android Keystore" loading="lazy" decoding="async">
-          <figcaption>
-            <span class="h">Keys on the Device</span>
-            <span class="d">A local wallet on monero_c: subaddresses, a fee from a real unsigned transaction, no host.</span>
-          </figcaption>
-        </figure>
-      </div>
-      <p class="shelf-note">Rendered from the app's own layout, v1.0.2 — balance, heights and hashes are example values.</p>
-    </div>
-  </section>
-
-  <section class="sec" id="tabs">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="idx">05 / THE TABS</span>
-        <h2>Four work tabs, one workbench</h2>
-        <p>MINE, PULSE, WALLET and NODE, with SETTINGS underneath. Each screen shows the thing itself, not a
-          summary of it.</p>
-      </div>
-
-      <div class="two-col" style="grid-template-columns:minmax(0,1fr)">
-        <div>
-          <p style="color:var(--ink-dim)"><b>MINE</b> runs a light RandomX session in an isolated
-            <code class="mono">:miner</code> process, so a stuck hash cannot freeze the screen. The service writes
-            an atomic snapshot once a second and the UI reads it; the badge says <code class="mono">JIT</code> or
-            <code class="mono">INTERPRETER</code>, whichever the engine actually got, and the session row carries
-            the pool, shares found and rejected, the last share and the uptime. A TLS pool carries its
-            certificate state beside it — <code class="mono">PINNED</code>,
-            <code class="mono">UNPINNED</code>, <code class="mono">UNVERIFIED</code> or
-            <code class="mono">MISMATCH</code> — and a mismatch keeps START dark.</p>
-          <p style="color:var(--ink-dim)"><b>PULSE</b> reads the chain from the node configured in NODE: block
-            height and the countdown to the next block, the reward, network hashrate and difficulty, the mempool with its
-            fee. The block feed speaks in <code class="mono">kB</code> and weight, never “gas”, because that is what
-            a Monero block is measured in. XMR/USD sits at the bottom, and the price request can be switched
-            off.</p>
-          <p style="color:var(--ink-dim)"><b>WALLET</b> is a local wallet: a 25-word seed with a three-word backup
-            check, a restore that starts at the month you choose, labelled subaddresses with a QR drawn on the
-            phone, a send sheet whose fee comes from a real unsigned transaction, and a journal of what this
-            device sent.</p>
-          <p style="color:var(--ink-dim)"><b>NODE</b> drives a <code class="mono">monerod</code> that is already
-            running — MoneroWorld's community node, a machine on your LAN, or a <code class="mono">.onion</code>
-            address through Orbot. Chain sync, peers, block and transaction lookup over JSON-RPC; when the public
-            xmrchain fallback answers instead of your node, a <code class="mono">PUBLIC API · PRIVACY ↓</code>
-            badge says so.</p>
-          <p style="color:var(--ink-dim)"><b>SETTINGS</b> is where the session is bounded: pool and threads,
-            the pool certificate pin, RandomX mode, the power gates, Tor, the encrypted vault, and a diagnostics log
-            that never leaves the device.</p>
-
-          <dl class="facts">
-            <div><dt>tabs</dt><dd>5</dd></div>
-            <div><dt>engine</dt><dd>XMRig 6.27.0</dd></div>
-            <div><dt>chain</dt><dd>Monero mainnet</dd></div>
-            <div><dt>transport</dt><dd>Direct / Orbot</dd></div>
-            <div><dt>ABI</dt><dd>arm64-v8a</dd></div>
-            <div><dt>engine ABI</dt><dd>3</dd></div>
-            <div><dt>unit tests</dt><dd>196</dd></div>
-            <div><dt>Android</dt><dd>8.0+ (API 26)</dd></div>
-          </dl>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="links">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="idx">06 / THE LINKS</span>
-        <h2>NODE feeds WALLET, WALLET feeds MINE</h2>
-        <p>The three work tabs are wired together by default, and each wire can be cut on purpose.</p>
-      </div>
-
-      <div class="arch" aria-label="How NODE, WALLET and MINE are linked">
-        <div class="layer core">
-          <span class="lbl">NODE</span>
-          <span class="note">monerod · TLS · .onion through Orbot</span>
-          <span class="chip">DIRECT / TOR</span>
-        </div>
-        <div class="down">&#8595; daemon &amp; transport</div>
-        <div class="layer">
-          <span class="lbl">WALLET</span>
-          <span class="note">syncs through that daemon</span>
-          <span class="chip">FOLLOW NODE</span>
-          <span class="chip">wallet-only node</span>
-        </div>
-        <div class="down">&#8595; primary address</div>
-        <div class="layer">
-          <span class="lbl">MINE</span>
-          <span class="note">pool payout</span>
-          <span class="chip">AUTO · USE WALLET ADDRESS</span>
-          <span class="chip">MANUAL</span>
-        </div>
-      </div>
-
-      <div class="grid" style="margin-top:18px">
-        <div class="card">
-          <p class="kicker">NODE → WALLET</p>
-          <h3>Change the node, the wallet follows</h3>
-          <p>The wallet syncs through NODE's daemon, its TLS setting and its Orbot proxy, and reconnects when
-            NODE changes. A <span class="mono">.onion</span> node forces Tor; a wallet-only node overrides the
-            daemon for the wallet alone.</p>
-        </div>
-        <div class="card">
-          <p class="kicker">WALLET → MINE</p>
-          <h3>The payout address is the wallet's</h3>
-          <p>While the link is AUTO, MINE mines to the wallet's primary address, so a share lands where the
-            wallet can spend it. A typed address in SETTINGS is MANUAL, and <span class="mono">USE WALLET
-            ADDRESS</span> puts the link back.</p>
-        </div>
-        <div class="card">
-          <p class="kicker">OVERRIDES</p>
-          <h3>A broken link says so</h3>
-          <p>LINKS names which side of each wire is in force. A manual payout address or a wallet-only node is
-            shown as the state it is, not assumed quietly in the background.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="engine">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="idx">07 / THE ENGINE</span>
-        <h2>XMRig in the APK, with its source beside it</h2>
-        <p>The RandomX engine is not a service you rent. It is a library in the build, GPLv3, rebuilt from the
-          source in this repository.</p>
-      </div>
-
-      <div class="spec-grid">
-        <article class="spec reveal">
-          <p class="sym">Engine · RandomX</p>
-          <h3>XMRig 6.27.0</h3>
-          <p>A light RandomX session — a few megabytes of scratchpad, not the 2 GB dataset — built for
-            <span class="mono">arm64-v8a</span> with 16 KB ELF pages, so it runs on Android 15's page size as well
-            as the older 4 KB one. Compiled from the source, patches and build scripts that ship in the repository.</p>
-          <span class="where">app/src/main/jniLibs/arm64-v8a/libxmrig.so · 8,302,832 B · native/</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">Pool · TLS pin</p>
-          <h3>The pool's certificate is the pool</h3>
-          <p>A <span class="mono">stratum+ssl://</span> pool is encrypted, but a certificate nobody checks
-            proves nothing: an attacker on the path can present their own. The engine takes the certificate's DER
-            SHA-256 as its <span class="mono">tls-fingerprint</span>, compares it inside XMRig during the
-            handshake, and closes the connection before login — so the wallet address and the worker never reach
-            an impostor. SETTINGS → POOL CERT PIN fetches the certificate in one handshake and shows its DER
-            SHA-256, SPKI, subject, issuer, expiry and whether the chain is publicly trusted; a typed 64-hex
-            digest works when the fetch cannot be made. A TLS pool does not start until a pin exists for that
-            host, a pin captured for another host is never reused, and a mismatch disables START.</p>
-          <span class="where">NO TLS · UNPINNED · PIN SET · NOT VERIFIED · PINNED &amp; VERIFIED · PIN MISMATCH — BLOCKED · PIN SET · OTHER HOST · TLS FAILED</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">Process · :miner</p>
-          <h3>A hash never blocks the screen</h3>
-          <p>The engine lives in its own process under a <span class="mono">specialUse</span> foreground service.
-            Kotlin reads an atomic snapshot once a second; there are no callbacks across the process boundary, and
-            the screen never waits on the engine for a frame. A partial wake lock is held only while mining, renewed every nine minutes.</p>
-          <span class="where">:miner · 1 Hz snapshot · JIT / INTERPRETER badge</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">Power · the guard</p>
-          <h3>40 °C, 43 °C, 20 %</h3>
-          <p>At 40 °C the session is throttled; at 43 °C, or on a severe thermal status, it stops. Below 20 %
-            battery it stops while unplugged, and CHARGING ONLY is the default. A stopped session never resumes
-            itself — the phone loses speed, not the decision.</p>
-          <span class="where">SETTINGS → POWER GATES</span>
-        </article>
-
-        <article class="spec reveal">
-          <p class="sym">Honesty · SIM</p>
-          <h3>A missing library is labelled</h3>
-          <p>A build without <span class="mono">libxmrig.so</span> runs a simulation adapter and says so on the
-            MINE screen (<span class="mono">SIM</span>) and in SETTINGS (<span class="mono">ENGINE SIMULATED
-            ADAPTER</span>). Simulation numbers are never presented as measurements.</p>
-          <span class="where">docs/build.md · the device smoke test</span>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="wallet">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="idx">08 / THE WALLET</span>
-        <h2>Keys on the phone, nothing in the middle</h2>
-        <p>A real Monero wallet behind one JNI surface — no hosted wallet, no view key on a server.</p>
-      </div>
-
-      <div class="two-col" style="grid-template-columns:minmax(0,1fr)">
-        <div>
-          <p style="color:var(--ink-dim)">The wallet is <b>monero_c 0.18.4.6-RC2</b> behind a JNI shim of our own:
-            38 calls, one <code class="mono">Mutex</code>, a one-second snapshot and a checkpoint every 45
-            seconds. Both libraries ship in the APK, 16 KB aligned, and the shim exists because the engine exports
-            no fee estimate and no <code class="mono">disposeTransaction</code> of its own.</p>
-          <p style="color:var(--ink-dim)"><b>Create</b> a wallet and the app draws a 25-word seed, makes you check
-            three of the words, and keeps the passphrase. <b>Restore</b> takes the seed and the month the wallet
-            was made, with a one-day margin, so the wallet scans forward from there instead of from the genesis
-            block.</p>
-          <p style="color:var(--ink-dim)">Receive on labelled subaddresses, each with a QR drawn locally.
-            Send with the fee quoted from a real unsigned transaction, so the number on the SEND sheet is the fee
-            the commit pays. The journal lists what this device sent.</p>
-          <p style="color:var(--ink-dim)">The seed is written only by the engine, into its password-encrypted keys
-            file. The vault holds the wallet password, the public metadata and the journal as AES-256-GCM
-            ciphertext under a key only the Android Keystore can use, and <code class="mono">allowBackup=false</code>
-            keeps all of it out of cloud backup and device transfer.</p>
-          <p style="color:var(--ink-dim)">Light-wallet mode is <b>off</b>: the wallet scans blocks from its restore
-            height, because a light wallet asks a node for the wallet's own outputs and the NODE tab ships a
-            public node. Scan time is the price of not telling a stranger what you own.</p>
-          <p class="mono" style="margin-top:22px">The password is kept so the tab opens without a prompt. That
-            means an unlocked phone can spend: treat the wallet like the phone, and lock the screen.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="node">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="idx">09 / THE NODE</span>
-        <h2>Your monerod, or a labelled fallback</h2>
-        <p>Three presets, one JSON-RPC console, and a badge whenever a public API answers instead of your node.</p>
-      </div>
-
-      <div class="two-col" style="grid-template-columns:minmax(0,1fr)">
-        <div>
-          <p style="color:var(--ink-dim)">NODE connects to <b>MoneroWorld</b>'s community node, a machine on your
-            LAN, or a <b>Tor <code class="mono">.onion</code></b> address through Orbot's SOCKS5 proxy with remote
-            DNS. It shows the daemon version, round-trip time and a latency sparkline, then chain sync, peer
-            counts, and a lookup for any block height or txid.</p>
-          <p style="color:var(--ink-dim)">Cleartext HTTP is allowed for <code class="mono">localhost</code>,
-            <code class="mono">127.0.0.1</code> and <code class="mono">.onion</code> and nothing else; a LAN node is
-            reached over TLS on 18089 and never falls back to plaintext. An optional SPKI pin (<code
-            class="mono">sha256/…</code>) makes a changed certificate a refusal, not a warning.</p>
-          <p style="color:var(--ink-dim)">When your node cannot answer and the public xmrchain fallback does, the
-            screen says <code class="mono">PUBLIC API · PRIVACY ↓</code> instead of pretending the data came from
-            your own machine. The market price is a separate switch: turn it off and no price request leaves the
-            phone.</p>
-          <ul class="checks" style="margin-top:22px">
-            <li><b>Chain sync</b> — height against the daemon's height, peers in and out, age of the top block.</li>
-            <li><b>Lookup</b> — a block or a transaction, with its fee and verification state.</li>
-            <li><b>Transport</b> — DIRECT or TOR / ORBOT, named on the screen, not buried in settings.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="install">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="idx">10 / INSTALL</span>
-        <h2>Download, check, run</h2>
-        <p>One APK, one hash, no account. On-device mining is not a Google Play policy fit, so the release lives on
-          GitHub and in Obtainium.</p>
-      </div>
-
-      <div class="two-col">
-        <div>
-          <ul class="checks steps">
-            <li><b>Download</b> <span class="mono">shadowcore-v1.0.2-arm64-release.apk</span> from
-              <a href="https://github.com/CoreJBH/shadowcore/releases/tag/v1.0.2" rel="noopener">Releases</a> — v1.0.2,
-              versionCode 3, <span class="mono">34,396,843 bytes</span>.</li>
-            <li><b>Allow “install unknown apps”</b> for the app you open it with, then install. Android 8.0
-              (API 26) or newer, <span class="mono">arm64-v8a</span> only.</li>
-            <li><b>Point NODE at a daemon</b> — MoneroWorld, your LAN node or a <code class="mono">.onion</code>
-              address — or leave the public fallback, which is labelled.</li>
-            <li><b>Pin the pool's certificate</b> if the pool speaks TLS: SETTINGS → POOL CERT PIN → FETCH CERT,
-              after checking that the address is the pool you mean. START stays dark on an unpinned or mismatched
-              pool.</li>
-            <li><b>Create or restore a wallet</b> if you want the links: the payout address then follows it.</li>
-            <li><b>Press START on MINE.</b> The session lives in a foreground notification with the live rate, and
-              stops when you stop it — never on its own.</li>
-          </ul>
-          <p class="mono" style="margin-top:22px">Mining on a phone earns very little: a light RandomX thread is
-            roughly 100 H/s, a fraction of a cent a day. ShadowCore is for learning and for contributing a few
-            hashes, not for income.</p>
-        </div>
-
-        <div class="verify">
-          <div class="verify-head">
-            <h3>SHA-256 · v1.0.2 APK</h3>
-            <button class="copy" type="button" data-copy="apk-sha">copy</button>
-          </div>
-          <p class="mono" style="margin:0">Check this before you install. If the hash differs, the file is not the
-            build we published.</p>
-          <div class="hash">
-            <code id="apk-sha">ab606fbafc587cd95838268ff58243d822ef1327c79bbc851fdb23e8a72488c4</code>
-          </div>
-          <pre class="cmd wrap"><span class="p">$</span> sha256sum shadowcore-v1.0.2-arm64-release.apk
-ab606fbafc587cd95838268ff58243d822ef1327c79bbc851fdb23e8a72488c4</pre>
-          <pre class="cmd wrap"><span class="p">$</span> apksigner verify --print-certs shadowcore-v1.0.2-arm64-release.apk
-<span class="p">#</span> Signer #1 certificate SHA-256 digest: 0bcfdef6741d10c6eedf17240f78f8bfad44c0351bd7f96db3196df223cfcaa2
-<span class="p">#</span> CN=CoreJBH, OU=ShadowCore, O=CoreJBH, L=Gumi, ST=Gyeongsangbuk-do, C=KR, RSA 4096</pre>
-          <p class="mono" style="margin:16px 0 0">Built from
-            <a href="https://github.com/CoreJBH/shadowcore/tree/v1.0.2" rel="noopener">the tagged source</a> with the pinned
-            NDK and CMake, and signed with the release key — never the debug key — so it installs over an
-            installed copy. 196 unit tests and 0 lint errors in the build. Obtainium can follow this repository and
-            install each new release.</p>
-        </div>
+      <div class="deep">
+        <details>
+          <summary>How the wallet is stored</summary>
+          <div class="body"><p>The wallet engine writes your seed only into its own encrypted file. The password for that file sits in a vault encrypted with AES-256-GCM, and the vault&#8217;s key is protected by the Android Keystore.</p><p>The password is kept so that the wallet opens without asking. Anyone who can use your unlocked phone can spend.</p></div>
+        </details>
+        <details>
+          <summary>Why it scans instead of asking</summary>
+          <div class="body"><p>A light wallet asks a server for your coins, which tells the server which ones are yours. ShadowCore downloads blocks and looks for them on the phone. That takes longer.</p></div>
+        </details>
+        <details>
+          <summary>Pinning a mining pool</summary>
+          <div class="body"><p>For an encrypted pool, you save the SHA-256 fingerprint of its certificate first. The miner compares it before it logs in, so a different server never sees your wallet address.</p></div>
+        </details>
+        <details>
+          <summary>Nodes and Tor</summary>
+          <div class="body"><p>You can use a public node, one in your home network or an onion address through Orbot. If a public service has to answer instead, the screen says that privacy is lower.</p></div>
+        </details>
+        <details>
+          <summary>Heat and battery</summary>
+          <div class="body"><p>Mining slows at 40&nbsp;°C and stops at 43&nbsp;°C or below 20% battery. By default it runs only while charging, and it never restarts by itself.</p></div>
+        </details>
       </div>
     </div>
   </section>
 
   <section class="sec" id="limits">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="idx">11 / LIMITS</span>
-        <h2>What it does not do</h2>
-        <p>A workbench that hides its edges cannot be audited.</p>
+      <div class="sec-head reveal">
+        <h2 class="title">Know the limits</h2>
       </div>
-      <div class="limits">
-        <div class="limit"><h3>No income promised</h3><p>A phone's RandomX rate is a fraction of a cent a day against the whole network. The screen says so, and the estimate is honest about the rate it was computed at.</p></div>
-        <div class="limit"><h3>The first certificate is taken on trust</h3><p>FETCH CERT is trust-on-first-use: an attacker on the path during that one handshake could show its own certificate, which is why the dialog makes you confirm the pool address and shows the subject, issuer, expiry and whether the chain is publicly trusted. A pin is only as good as the certificate you captured, and a plaintext pool has no certificate to pin at all.</p></div>
-        <div class="limit"><h3>ARM64 only</h3><p>Built for <span class="mono">arm64-v8a</span> Android phones. There is no x86 build and no 32-bit ARM build, because the engines are not built for them.</p></div>
-        <div class="limit"><h3>A public API is still a fallback</h3><p>xmrchain answers when your node does not, and the badge says so. Your wallet syncs through its node, never through that fallback, and no wallet data goes to a public API.</p></div>
-        <div class="limit"><h3>The wallet password is kept</h3><p>The tab opens without a prompt, which is convenient and means an unlocked phone can spend. Lock the screen; the seed is the only recovery after a reinstall, because the encrypted wallet file is excluded from backup.</p></div>
-        <div class="limit"><h3>No light wallet</h3><p>The wallet scans blocks from its restore height rather than asking a node for its own outputs. It is slower to open, and it does not hand a public node the set of coins you own.</p></div>
+      <ul class="limits">
+        <li><b>Privacy has conditions.</b>The node you use can see your IP address unless you go through Tor or run your own.</li>
+        <li><b>Phone mining earns almost nothing.</b>Expect a fraction of a cent a day. XMRig&#8217;s developers receive 1% of the mining time.</li>
+        <li><b>The seed is your only backup.</b>Write down the 25 words. The wallet file is not included in phone backups.</li>
+        <li><b>Start small.</b>Version 1.0.3 was not tried on a real phone before its release.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="install">
+    <div class="wrap">
+      <div class="panel get reveal">
+        <div>
+          <h2 class="title">Install ShadowCore</h2>
+          <ol class="steps">
+            <li>Download the APK from GitHub.</li>
+            <li>Compare its SHA-256 with the one on this page.</li>
+            <li>Open the file and allow your browser or file app to install it.</li>
+            <li>Create a wallet and write down the 25 words.</li>
+          </ol>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://github.com/CoreJBH/shadowcore/releases/download/v1.0.3/shadowcore-v1.0.3-arm64-release.apk" rel="noopener" data-rel="shadowcore.href"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v8M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>Download APK</a>
+            <a class="btn btn-ghost" href="https://github.com/CoreJBH/shadowcore/releases" rel="noopener">Release notes</a>
+          </div>
+        </div>
+        <div class="verify">
+          <h3>Check the file before you open it</h3>
+          <p>On a computer, run <code>sha256sum</code> on the file. If one character differs, do not install it.</p>
+          <div class="hash"><code id="apk-hash" data-rel="shadowcore.sha256">2349c544e58e276ba9853f78ee37366aa02567523122dd0f7fe308f00e576627</code><button class="copy" type="button" data-copy="apk-hash">Copy</button></div>
+          <dl class="meta">
+            <dt>File</dt><dd><code data-rel="shadowcore.file">shadowcore-v1.0.3-arm64-release.apk</code></dd>
+            <dt>Size</dt><dd><span data-rel="shadowcore.bytes">34,412,730</span> bytes</dd>
+            <dt>Package</dt><dd><code>com.corejbh.shadowcore</code></dd>
+            <dt>Signing key</dt><dd>certificate SHA-256 <code>0bcfdef6741d10c6eedf17240f78f8bfad44c0351bd7f96db3196df223cfcaa2</code></dd>
+          </dl>
+        </div>
       </div>
     </div>
   </section>
@@ -582,27 +191,27 @@ ab606fbafc587cd95838268ff58243d822ef1327c79bbc851fdb23e8a72488c4</pre>
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-grid">
-      <div class="foot-brand">
-        <img class="brand-mark" src="../assets/img/mark-shadowcore.svg?v=2026-11-30a" width="30" height="30" alt="" decoding="async">
-        <div>
-          <div class="word">CORE<span class="dot" style="color:var(--cyan)">JBH</span></div>
-          <p class="tagline">ShadowCore · verify, don't trust.</p>
-        </div>
-      </div>
-      <nav class="foot-links" aria-label="Footer">
-        <a href="../">CoreJBH</a>
+      <a class="foot-brand" href="../" aria-label="CoreJBH home">
+        <img class="brand-mark" src="../assets/img/mark-shadowcore.svg" width="32" height="32" alt="">
+        <span><span class="word">CORE<span class="dot">JBH</span></span><span class="tagline">ShadowCore · verify, don&#8217;t trust.</span></span>
+      </a>
+      <nav class="foot-links" aria-label="Apps">
+        <a href="../pocketcore/">PocketCore</a>
+        <a href="../zerowallet/">ZeroWallet</a>
+        <a href="../transact/">TransAct</a>
+        <a href="../nodepulse/">NodePulse</a>
+        <a href="../hashes/">Hashes</a>
+        <a href="../coradian/">Coradian</a>
+      </nav>
+      <nav class="foot-links foot-more" aria-label="More">
         <a href="privacy/">Privacy</a>
-        <a href="https://github.com/CoreJBH/shadowcore" rel="noopener">Source</a>
-        <a href="https://github.com/CoreJBH/shadowcore/issues" rel="noopener">Issues</a>
+        <a href="https://github.com/CoreJBH/shadowcore/issues" rel="noopener">Report a problem</a>
       </nav>
     </div>
-    <div class="foot-note">
-      <span>ShadowCore v1.0.2 · RandomX · arm64-v8a</span>
-      <span>this page loads nothing from another host · no cookies · no analytics</span>
-    </div>
+    <p class="foot-note">ShadowCore is open source and not affiliated with the Monero project. This site sets no cookies, runs no analytics and loads nothing from another host.</p>
   </div>
 </footer>
 
-<script src="../assets/js/site.js?v=2026-12-11a" defer></script>
+<script src="../assets/js/site.js?v=2026-12-30d" defer></script>
 </body>
 </html>

@@ -5,12 +5,15 @@ Verifies, without any network access:
   * every local href/src/link resolves to a file that exists,
   * no page pulls a stylesheet, script, font, image or frame from another host,
   * HTML tags are balanced,
-  * every <img> has an alt attribute and every page has a lang and a title.
+  * every <img> has an alt attribute and every page has a lang and a title,
+  * every download link and data-rel value matches releases.json,
+  * no page carries the location fields of a signing certificate, or text that is not English.
 
 Usage: python3 tools/check_site.py   (from the repository root)
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import sys
@@ -129,6 +132,24 @@ def main() -> int:
                 continue
             if not os.path.exists(target):
                 problems.append(f"{rel}: broken reference {ref!r} -> {os.path.relpath(target, ROOT)}")
+
+    # versions: a page may only offer the file that releases.json names
+    with open(os.path.join(ROOT, "releases.json"), encoding="utf-8") as fh:
+        releases = json.load(fh)
+    good = {f"https://github.com/CoreJBH/{r['repo']}/releases/download/{r['tag']}/{r['file']}" for r in releases.values()}
+    for path in pages + [os.path.join(ROOT, "assets", "js", "site.js"), os.path.join(ROOT, "README.md")]:
+        rel = os.path.relpath(path, ROOT)
+        text = open(path, encoding="utf-8").read()
+        for url in re.findall(r"https://github\.com/CoreJBH/[^\"'\s<>]+\.apk", text):
+            if url not in good:
+                problems.append(f"{rel}: {url} is not in releases.json")
+        for app, key, value in re.findall(r'data-rel="(\w+)\.(tag|file|sha256)">([^<]*)<', text):
+            if releases[app][key] != value:
+                problems.append(f"{rel}: {app} {key} is {value}, releases.json has {releases[app][key]}")
+        if re.search(r"\b(?:L|ST)=\w", text):
+            problems.append(f"{rel}: a certificate location field")
+        if re.search(r"[\u3131-\u318e\uac00-\ud7a3]", text):
+            problems.append(f"{rel}: Korean text")
 
     # a hosted asset must never be referenced from CSS either
     css = os.path.join(ROOT, "assets", "css", "site.css")
