@@ -10,7 +10,7 @@
       var text = (el.textContent || "").trim();
       var done = function () {
         var old = btn.textContent;
-        btn.textContent = "copied";
+        btn.textContent = "Copied";
         window.setTimeout(function () { btn.textContent = old; }, 1500);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -35,6 +35,18 @@
     else window.addEventListener("load", register);
   }
 
+  /* The globe plays only while it is on screen, and not for people who prefer less motion. */
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!still && "IntersectionObserver" in window) {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
+        else e.target.pause();
+      });
+    }, { rootMargin: "200px" });
+    document.querySelectorAll("video[data-play]").forEach(function (v) { seen.observe(v); });
+  }
+
   function legacy(text, done) {
     var ta = document.createElement("textarea");
     ta.value = text;
@@ -48,12 +60,10 @@
   }
 })();
 
-/* ShadowCore easter egg — five quick taps on the header brand, the hero
-   tesseract or the flagship mark (or the word "shadow" typed on a keyboard)
-   turn the page into ShadowCore. The card, its project tile and its footer
-   link do not exist in the page: they are built here, inside the mode, and
-   taken away again when it closes. Nothing is stored and nothing is fetched,
-   so a reload leaves the home page as six tools with no sign of the seventh. */
+/* ShadowCore easter egg: five quick taps on the header brand, the hero tesseract
+   or the PocketCore mark (or the word "shadow" typed on a keyboard) turn the page
+   into ShadowCore. Its card, project tile and footer link are built here and
+   removed when the mode closes. Nothing is stored and nothing is fetched. */
 (function () {
   "use strict";
 
@@ -64,69 +74,44 @@
   var TAPS = 5;          // taps in a burst
   var TAP_GAP = 700;     // ms allowed between two taps of the same burst
   var titleDefault = projectsTitle.textContent;
-  var titleOpen = "Seven tools, one rule";
+  var titleOpen = "Six more apps, same rule";
   var exitChip = document.querySelector(".shadow-exit");
   var marks = Array.prototype.slice.call(document.querySelectorAll("img.pc-mark[data-shadow-src]"));
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* The sixth tool, written out only when it is called for. Kept as strings so
-     that a plain load of the page carries no word, link or alt text about it. */
+  /* Kept as strings, so a plain load of the page does not mention ShadowCore. */
+  var REL = "https://github.com/CoreJBH/shadowcore/releases/download/v1.0.3/shadowcore-v1.0.3-arm64-release.apk";
   var TEASER =
     '<section class="shadow-sec" id="shadowcore" aria-labelledby="shadowcore-title">' +
       '<div class="wrap">' +
-        '<article class="shadow-card">' +
-          '<div class="shadow-head">' +
-            '<img class="shadow-icon" src="assets/img/icon-shadowcore.png?v=2026-11-29a" width="96" height="96" alt="ShadowCore app icon: a black tesseract with a glowing Monero orange core" decoding="async">' +
-            '<div class="shadow-intro">' +
-              '<h2 class="shadow-title" id="shadowcore-title">ShadowCore</h2>' +
-              '<p class="shadow-badge">V1.0.2 · MINE / PULSE / WALLET / NODE</p>' +
-            '</div>' +
+        '<article class="panel shadow-card">' +
+          '<img class="shadow-icon" src="assets/img/icon-shadowcore.png" width="76" height="76" alt="">' +
+          '<h2 class="title" id="shadowcore-title">You found ShadowCore.</h2>' +
+          '<p class="lead">The private side of CoreJBH: a Monero wallet, a miner and a node console in one app. ' +
+            'Your keys stay on the phone, and the wallet finds your coins without telling a server which ones are yours.</p>' +
+          '<ul class="facts">' +
+            '<li><b>The sender hides in a group.</b><span>CLSAG ring signatures</span></li>' +
+            '<li><b>The receiver gets a one-time address.</b><span>stealth addresses</span></li>' +
+            '<li><b>The amount is sealed.</b><span>RingCT with Bulletproofs+</span></li>' +
+          '</ul>' +
+          '<div class="actions">' +
+            '<a class="btn btn-primary" href="shadowcore/">Learn more</a>' +
+            '<a class="btn btn-ghost" href="' + REL + '" rel="noopener">Download v1.0.3</a>' +
           '</div>' +
-          '<p class="shadow-lead">The dark twin of PocketCore. Monero CPU solo/P2Pool mining (RandomX), live network ' +
-            'pulse, a local wallet whose keys stay on the device, and remote monerod control — zero Google Play, ' +
-            'zero telemetry, GitHub &amp; Obtainium only.</p>' +
-          '<div class="shadow-cols">' +
-            '<div>' +
-              '<h3>What it ships</h3>' +
-              '<ul class="checks shadow-list">' +
-                '<li><b>MINE</b> — the XMRig 6.27.0 RandomX engine in the APK, on the phone&rsquo;s own cores: solo against a monerod you run, or P2Pool.</li>' +
-                '<li><b>PULSE</b> — the Monero network as your node sees it: height, difficulty, hash rate, mempool.</li>' +
-                '<li><b>WALLET</b> — a monero_c wallet with a 25-word seed, subaddresses and a fee quoted before you send; keys never leave the phone.</li>' +
-                '<li><b>NODE</b> — drive a monerod that already runs: sync, peers, block and transaction lookup, Tor.</li>' +
-                '<li><b>POOL TLS</b> — the pool&rsquo;s certificate is pinned by its DER SHA-256 and checked inside the engine before login.</li>' +
-              '</ul>' +
-            '</div>' +
-            '<div>' +
-              '<h3>The links between them</h3>' +
-              '<ul class="checks shadow-list">' +
-                '<li><b>NODE &rarr; WALLET</b> — the wallet syncs through NODE&rsquo;s daemon, TLS setting and Orbot proxy.</li>' +
-                '<li><b>WALLET &rarr; MINE</b> — the pool pays the wallet&rsquo;s primary address while the link is AUTO.</li>' +
-                '<li><b>Each link can be cut</b> — a typed payout address or a wallet-only node overrides it, and the screen says so.</li>' +
-              '</ul>' +
-            '</div>' +
-          '</div>' +
-          '<div class="actions" style="margin-top:26px">' +
-            '<a class="btn btn-primary" href="shadowcore/">Open the ShadowCore page</a>' +
-            '<a class="btn btn-ghost" href="https://github.com/CoreJBH/shadowcore/releases/download/v1.0.2/shadowcore-v1.0.2-arm64-release.apk" rel="noopener">Download APK · v1.0.2</a>' +
-          '</div>' +
-          '<p class="shadow-foot">Mining, the chain, the wallet and the node, with the pool&rsquo;s certificate pinned ' +
-            'before the first share. Source on GitHub, updates through Obtainium.</p>' +
         '</article>' +
       '</div>' +
     '</section>';
 
   var TILE =
-    '<article class="card proj reveal">' +
-      '<div class="top">' +
-        '<img src="assets/img/icon-shadowcore.png?v=2026-11-29a" width="42" height="42" alt="" decoding="async">' +
-        '<a class="pname" href="shadowcore/">ShadowCore</a>' +
-      '</div>' +
-      '<p class="desc">The dark twin of PocketCore. A Monero workbench: XMRig RandomX mining on the phone, the chain&rsquo;s live pulse, a local wallet whose keys stay on the device, and a remote monerod console over Tor.</p>' +
-      '<span class="meta">XMRig · monero_c · Kotlin · arm64</span>' +
+    '<article class="card proj" style="--c:#ff6a1a">' +
+      '<img src="assets/img/icon-shadowcore.png" width="68" height="68" alt="">' +
+      '<div><a class="pname" href="shadowcore/">ShadowCore</a>' +
+      '<h3>Keep a payment to yourself.</h3>' +
+      '<p class="desc">A Monero wallet, miner and node console. The wallet scans the chain itself and keeps its keys on the phone.</p>' +
+      '<span class="tech">CLSAG · RingCT · RandomX</span></div>' +
       '<div class="card-links">' +
-        '<span class="ver">v1.0.2</span>' +
-        '<a href="shadowcore/">The page</a>' +
-        '<a href="https://github.com/CoreJBH/shadowcore/releases/download/v1.0.2/shadowcore-v1.0.2-arm64-release.apk" rel="noopener">APK <span aria-hidden="true">&#8599;</span></a>' +
+        '<a class="btn btn-primary" href="shadowcore/" aria-label="Learn more about ShadowCore">Learn more</a>' +
+        '<a class="btn btn-ghost" href="' + REL + '" rel="noopener">v1.0.3</a>' +
       '</div>' +
     '</article>';
 
@@ -134,7 +119,7 @@
 
   function build() {
     var hero = document.querySelector("main > .hero");
-    var grid = document.querySelector("#projects .grid");
+    var grid = document.querySelector("#projects .apps");
     var footLinks = document.querySelector(".foot-links");
     if (!hero || !grid || !footLinks) return;
 
@@ -150,7 +135,7 @@
 
     mount.footLink = document.createElement("a");
     mount.footLink.href = "shadowcore/";
-    mount.footLink.innerHTML = '<span class="nm">ShadowCore</span>';
+    mount.footLink.textContent = "ShadowCore";
     footLinks.insertBefore(mount.footLink, footLinks.children[1] || null);
 
     projectsTitle.textContent = titleOpen;
@@ -273,4 +258,62 @@
   document.addEventListener("keydown", function (ev) {
     if (ev.key === "Escape" && isOn()) setMode(false);
   });
+})();
+
+/* Block 1, checked on the visitor's own machine: the 80-byte header is put together
+   from its fields and hashed twice with SHA-256, exactly as a node does it. */
+(function () {
+  "use strict";
+
+  var box = document.querySelector("[data-check]");
+  var subtle = window.crypto && window.crypto.subtle;
+  if (!box || !subtle) return;
+
+  var FIELDS =
+    "01000000" +                                                         // version
+    "6fe28c0ab6f1b372c1a6a246ae63f74f931e8365e15a089c68d6190000000000" + // previous block
+    "982051fd1e4ba744bbbe680e1fee14677ba1a3c3540bf7b1cdb606e857233e0e" + // Merkle root
+    "61bc6649" +                                                         // time
+    "ffff001d";                                                          // target, short form
+  var TARGET = "00000000ffff" + new Array(53).join("0");
+  var NONCE = 2573394689;
+  var changed = false;
+  var nonceEl = box.querySelector("[data-nonce]");
+  var hashEl = box.querySelector("[data-hash]");
+  var verdict = box.querySelector("[data-verdict]");
+  var button = box.querySelector("[data-flip]");
+
+  function header(nonce) {
+    var bytes = new Uint8Array(80);
+    for (var i = 0; i < 76; i++) bytes[i] = parseInt(FIELDS.substr(i * 2, 2), 16);
+    new DataView(bytes.buffer).setUint32(76, nonce, true);
+    return bytes;
+  }
+
+  function check() {
+    var nonce = NONCE + (changed ? 1 : 0);
+    return subtle.digest("SHA-256", header(nonce)).then(function (once) {
+      return subtle.digest("SHA-256", once);
+    }).then(function (twice) {
+      var hash = Array.prototype.map.call(new Uint8Array(twice), function (b) {
+        return ("0" + b.toString(16)).slice(-2);
+      }).reverse().join("");
+      var real = hash < TARGET;
+      var zeros = hash.match(/^0*/)[0];
+      var strong = document.createElement("b");
+      strong.textContent = zeros;
+      hashEl.textContent = hash.slice(zeros.length);
+      hashEl.insertBefore(strong, hashEl.firstChild);
+      nonceEl.textContent = nonce;
+      box.classList.toggle("bad", !real);
+      verdict.textContent = real
+        ? "Low enough. The work is real."
+        : "Too high. Every node would reject this block.";
+      button.textContent = changed ? "Put it back" : "Change the counter by one";
+      button.hidden = false;
+    });
+  }
+
+  button.addEventListener("click", function () { changed = !changed; check(); });
+  check().catch(function () { button.hidden = true; });
 })();

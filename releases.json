@@ -1,0 +1,58 @@
+{
+  "pocketcore": {
+    "repo": "pocketcore",
+    "tag": "v1.5.3",
+    "file": "pocketcore-v1.5.3-vc39.apk",
+    "size": 9000525,
+    "sha256": "a9b6ab9b4aa1fa17c701bb16c6c2077f5d69a332e6c6e8608686c4ff5cda2fd9",
+    "published": "2026-12-25"
+  },
+  "zerowallet": {
+    "repo": "zerowallet",
+    "tag": "v1.3.2",
+    "file": "zerowallet-v1.3.2-vc27.apk",
+    "size": 47664470,
+    "sha256": "424cb366c69a24e09336ada4c3907d9ad57cc4c0a372833cff24fc25a634de8d",
+    "published": "2026-12-25"
+  },
+  "transact": {
+    "repo": "transact",
+    "tag": "v0.7.4",
+    "file": "transact-v0.7.4-vc27.apk",
+    "size": 239230,
+    "sha256": "9553a5d1b038ec47b12518d4a01045825e4f34828c86294a1cd99b1da3c3b225",
+    "published": "2026-12-25"
+  },
+  "nodepulse": {
+    "repo": "nodepulse",
+    "tag": "v1.2.2",
+    "file": "nodepulse-v1.2.2-vc18.apk",
+    "size": 904188,
+    "sha256": "1bdc6f36ce60b9d5192eb468806e4b22bc6e236185f0b9dddc1deaab0adafd1a",
+    "published": "2026-12-06"
+  },
+  "hashes": {
+    "repo": "hashes",
+    "tag": "v1.0.3",
+    "file": "hashes-v1.0.3-arm64-release.apk",
+    "size": 2724102,
+    "sha256": "2148ca73e3736d827a442f0d8fae183bf59104dcc3a8680a2423ac4c20d7fc6c",
+    "published": "2026-12-25"
+  },
+  "coradian": {
+    "repo": "coradian",
+    "tag": "v1.1.17",
+    "file": "coradian-v1.1.17.apk",
+    "size": 17137000,
+    "sha256": "49be607c7de4858fa3ddbf91a7874f9251b35f05e3da81a2c7bf2221582f169b",
+    "published": "2026-12-27"
+  },
+  "shadowcore": {
+    "repo": "shadowcore",
+    "tag": "v1.0.3",
+    "file": "shadowcore-v1.0.3-arm64-release.apk",
+    "size": 34412730,
+    "sha256": "2349c544e58e276ba9853f78ee37366aa02567523122dd0f7fe308f00e576627",
+    "published": "2026-12-25"
+  }
+}

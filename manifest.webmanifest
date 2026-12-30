@@ -1,7 +1,7 @@
 {
-  "name": "CoreJBH — Verify, don't trust",
+  "name": "CoreJBH: verify, don't trust",
   "short_name": "CoreJBH",
-  "description": "Independent Bitcoin and cryptography engineering: PocketCore, ZeroWallet, TransAct and NodePulse. No accounts, no telemetry, no server you have to trust.",
+  "description": "Bitcoin and privacy apps for Android that do the cryptography on your own phone. Open source, no accounts, no tracking.",
   "lang": "en",
   "dir": "ltr",
   "id": "/",

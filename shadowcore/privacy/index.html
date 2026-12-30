@@ -3,22 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ShadowCore Privacy Policy — no account, no analytics, keys on the phone</title>
-<meta name="description" content="ShadowCore keeps the session, the wallet and its keys on the phone: no account, no analytics, no crash reporting, no server of the developer's. The only traffic is the node, the pool and the price source you chose.">
+<title>ShadowCore privacy policy</title>
+<meta name="description" content="ShadowCore keeps the wallet, its keys and the mining session on your phone.">
 <meta name="author" content="CoreJBH">
 <meta name="theme-color" content="#090A0E">
 <meta name="color-scheme" content="dark">
-<meta property="og:type" content="article">
-<meta property="og:title" content="ShadowCore Privacy Policy">
-<meta property="og:description" content="No account, no analytics, no server of the developer's. The connections are the node, the pool and the price source you chose.">
+<meta name="application-name" content="CoreJBH">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoreJBH">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CoreJBH">
+<meta property="og:title" content="ShadowCore privacy policy">
+<meta property="og:description" content="ShadowCore keeps the wallet, its keys and the mining session on your phone.">
 <meta property="og:url" content="https://corejbh.github.io/shadowcore/privacy/">
+<meta property="og:image" content="https://corejbh.github.io/assets/img/og-shadowcore.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://corejbh.github.io/shadowcore/privacy/">
-<link rel="icon" href="../../assets/img/icon-shadowcore-32.png?v=2026-11-30a" sizes="32x32" type="image/png">
-<link rel="icon" href="../../assets/img/icon-shadowcore-192.png?v=2026-11-30a" sizes="192x192" type="image/png">
-<link rel="icon" href="../../assets/img/icon-shadowcore.png?v=2026-11-30a" sizes="512x512" type="image/png">
-<link rel="apple-touch-icon" href="../../assets/img/icon-shadowcore-180.png?v=2026-11-30a" sizes="180x180">
-<link rel="manifest" href="../manifest.webmanifest?v=2026-11-30a">
-<link rel="stylesheet" href="../../assets/css/site.css?v=2026-12-25a">
+<link rel="icon" href="../../assets/img/icon-shadowcore-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../../assets/img/icon-shadowcore-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/icon-shadowcore-180.png" sizes="180x180">
+<link rel="manifest" href="/shadowcore/manifest.webmanifest">
+<link rel="stylesheet" href="../../assets/css/site.css?v=2026-12-30b">
 </head>
 <body class="theme-shadowcore">
 <a class="skip" href="#main">Skip to content</a>
@@ -26,22 +31,21 @@
 <header class="site-head">
   <div class="wrap">
     <a class="brand" href="../../" aria-label="CoreJBH home">
-      <img class="brand-mark" src="../../assets/img/mark-shadowcore.svg?v=2026-11-30a" width="30" height="30" alt="" decoding="async">
+      <img class="brand-mark pc-mark" src="../../assets/img/mark-shadowcore.svg" width="28" height="28" alt="">
       <span class="word">CORE<span class="dot">JBH</span></span>
     </a>
     <nav class="site-nav" aria-label="Main">
-      <a href="../../shadowcore/"><span class="nm">ShadowCore</span></a>
-      <a href="../">App page</a>
-      <a class="gh" href="https://github.com/CoreJBH/shadowcore/blob/main/docs/security.md" rel="noopener">Security doc &#8599;</a>
+      <a href="../">ShadowCore</a>
+      <a class="gh" href="https://github.com/CoreJBH/shadowcore" rel="noopener">GitHub &#8599;</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
-  <div class="wrap doc">
-    <p class="eyebrow">Legal · <span class="nm">ShadowCore</span></p>
-    <h1>Privacy Policy</h1>
-    <p class="updated">App: <span class="nm">ShadowCore</span> — Monero workbench for Android · Package <code>com.corejbh.shadowcore</code> · Developer CoreJBH · Effective 29 November 2026 · last updated 11 December 2026 · covers v1.0.2</p>
+
+  <div class="doc">
+    <h1>ShadowCore privacy&nbsp;policy</h1>
+    <p class="updated">Package <code>com.corejbh.shadowcore</code> · Developer CoreJBH · Effective 29 November 2026 · Last updated 30 December 2026</p>
 
     <h2>The short version</h2>
     <p>ShadowCore keeps the mining session, the wallet and its keys on the phone. It has <strong>no account, no
@@ -79,12 +83,10 @@
     <p>The vault is <code>DataStore</code> with AES-256-GCM ciphertext whose key is sealed by an Android Keystore
       key, so the file cannot be decrypted off the device. <code>allowBackup=false</code> and the app's data
       extraction rules keep the whole folder — keys file included — out of cloud backup and device transfer.</p>
-    <p>If the Keystore invalidates its key (a lock-screen change can), old values become unreadable. The app reports
-      them as not set rather than inventing a value, and you re-enter them.</p>
+    <p>If the Keystore invalidates its key (a lock-screen change can), old values become unreadable. The app shows them as not set, and you enter them again.</p>
 
-    <h2>Wallet keys and the price of convenience</h2>
-    <p>The wallet file's password is kept so the WALLET tab opens without a prompt. That means an unlocked phone is
-      enough provenance to spend: treat the wallet like the phone and lock the screen. Because the encrypted wallet
+    <h2>Opening the wallet without a password</h2>
+    <p>The wallet file's password is kept so the WALLET tab opens without a prompt. Anyone who can use your unlocked phone can spend, so use a screen lock. Because the encrypted wallet
       file is excluded from backup, the 25-word seed is the only way to recover the wallet after a reinstall —
       write it down.</p>
 
@@ -93,7 +95,7 @@
       <code>*.onion</code>. A LAN node is reached over TLS on 18089 and never falls back to plaintext; the same
       allowlist is enforced a second time in code. A <code>.onion</code> node goes through Orbot's SOCKS5 proxy with
       remote DNS, so the host name reaches Tor and not the network around you.</p>
-    <p>Pool TLS is pinned, not trusted: a <code>stratum+ssl://</code> pool is verified against the certificate's own
+    <p>A <code>stratum+ssl://</code> pool is verified against the certificate's own
       DER SHA-256, compared inside the engine during the handshake. A certificate that differs closes the connection
       before login, so the wallet address is not sent to an impostor. The pin is captured by <code>FETCH CERT</code>,
       one read-only handshake with the address you typed, and saved only after you confirm that address; a plaintext
@@ -114,8 +116,7 @@
 
     <h2>Removing your data</h2>
     <p>Uninstalling the app, or clearing its storage in Android settings, deletes the wallet file, the vault and the
-      settings. Nothing is kept anywhere else, because there is nowhere else — but a wallet restored from a seed
-      still exists on the chain, so keep the seed if you may want the funds again.</p>
+      settings. Nothing is kept anywhere else. Your coins stay on the chain, so keep the seed if you want to reach them again.</p>
 
     <h2>Contact</h2>
     <p>The source, the issue tracker and the security notes live at
@@ -123,33 +124,31 @@
       technical version of this page is
       <a href="https://github.com/CoreJBH/shadowcore/blob/main/docs/security.md" rel="noopener">docs/security.md</a>.</p>
 
-    <p class="back"><a href="../">← ShadowCore</a></p>
+
   </div>
+
 </main>
 
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-grid">
-      <div class="foot-brand">
-        <img class="brand-mark" src="../../assets/img/mark-shadowcore.svg?v=2026-11-30a" width="30" height="30" alt="" decoding="async">
-        <div>
-          <div class="word">CORE<span class="dot" style="color:var(--cyan)">JBH</span></div>
-          <p class="tagline">ShadowCore · verify, don't trust.</p>
-        </div>
-      </div>
-      <nav class="foot-links" aria-label="Footer">
-        <a href="../../">CoreJBH</a>
-        <a href="../">ShadowCore</a>
-        <a href="https://github.com/CoreJBH/shadowcore" rel="noopener">Source</a>
+      <a class="brand" href="../../" aria-label="CoreJBH home"><span class="word">CORE<span class="dot">JBH</span></span></a>
+      <nav class="foot-links" aria-label="Apps">
+        <a href="../../pocketcore/">PocketCore</a>
+        <a href="../../zerowallet/">ZeroWallet</a>
+        <a href="../../transact/">TransAct</a>
+        <a href="../../nodepulse/">NodePulse</a>
+        <a href="../../hashes/">Hashes</a>
+        <a href="../../coradian/">Coradian</a>
+      </nav>
+      <nav class="foot-links foot-more" aria-label="More">
+        <a href="https://github.com/CoreJBH/shadowcore/issues" rel="noopener">Report a problem</a>
       </nav>
     </div>
-    <div class="foot-note">
-      <span>ShadowCore v1.0.2 · privacy policy</span>
-      <span>this page loads nothing from another host · no cookies · no analytics</span>
-    </div>
+    <p class="foot-note">ShadowCore is open source. This site sets no cookies, runs no analytics and loads nothing from another host.</p>
   </div>
 </footer>
 
-<script src="../../assets/js/site.js?v=2026-12-11a" defer></script>
+<script src="../../assets/js/site.js?v=2026-12-30b" defer></script>
 </body>
 </html>

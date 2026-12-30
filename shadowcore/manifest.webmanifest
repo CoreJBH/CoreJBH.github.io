@@ -1,7 +1,7 @@
 {
-  "name": "ShadowCore — a Monero workbench",
+  "name": "ShadowCore",
   "short_name": "ShadowCore",
-  "description": "RandomX on the phone's own cores, the chain's live pulse, a local wallet whose keys never leave the device, and a remote monerod console.",
+  "description": "A Monero wallet, miner and node console for Android.",
   "start_url": "/shadowcore/",
   "scope": "/shadowcore/",
   "display": "standalone",
