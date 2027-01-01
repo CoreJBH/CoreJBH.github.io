@@ -45,13 +45,29 @@
 
   <div class="doc">
     <h1>PocketCore Archive privacy&nbsp;policy</h1>
-    <p class="updated">Package <code>com.corejbh.pocketcorelite</code> · Developer CoreJBH · Effective 1 January 2027</p>
+    <p class="updated">Package <code>com.corejbh.pocketcorelite</code> · Developer CoreJBH · Effective 1 January 2027 · Applies to version 0.3.0 and later</p>
 
     <h2>The short version</h2>
-    <p>PocketCore Archive stores the public Bitcoin blockchain in a place you choose. It sends <strong>nothing to
-      the developer</strong>. There is no account with us, no analytics, no crash reporting and no advertising. If you
-      choose Google Drive, the app can use only the files it created there itself, and it uses them only to keep
-      your archive.</p>
+    <p>PocketCore Archive runs a Bitcoin node on your phone and stores the public Bitcoin blockchain in a place you
+      choose. It sends <strong>nothing to the developer</strong>. There is no account with us, no analytics, no crash
+      reporting and no advertising. The node connects to other computers in the Bitcoin network, and they can see your
+      IP address. If you choose Google Drive, the app can use only the files it created there itself, and it uses them
+      only to keep your archive.</p>
+
+    <h2>The Bitcoin network</h2>
+    <p>When you press START, the app runs Bitcoin Core on your phone. Nothing in this section happens before that.</p>
+    <ul>
+      <li><strong>Who it connects to.</strong> Other Bitcoin nodes, run by people and companies we do not know. To find
+        the first ones, it asks DNS servers named in Bitcoin Core. Other nodes may also connect to yours if your
+        network lets them.</li>
+      <li><strong>What they see.</strong> Your IP address, that you run a Bitcoin node with the name
+        POCKETCOREARCHIVE, and which blocks and transactions your node asks for or passes on.</li>
+      <li><strong>Transactions you send.</strong> If you send a transaction in EXPLORE, the node passes it to other
+        nodes, and it becomes public. The app does not create or sign transactions.</li>
+      <li><strong>Tor.</strong> If you use the Orbot app, you can send the node's connections through Tor in SETTINGS.
+        Other nodes then do not see your IP address.</li>
+    </ul>
+    <p>STOP ends these connections.</p>
 
     <h2>Google Drive</h2>
     <p>Google Drive is optional. Nothing in this section happens unless you choose it.</p>
@@ -63,8 +79,10 @@
         create and delete only the files that this app creates. It cannot see your other files, and it does not ask for
         your contacts, mail, photos or profile.</li>
       <li><strong>What it writes.</strong> One folder whose name begins with <code>pocketcore-archive</code>, with files
-        of Bitcoin blocks in a compact form. They are public blockchain data and hold nothing about you. The test
-        button writes a few more files there and deletes them when it is done.</li>
+        of Bitcoin blocks in a compact form and a list of them. Once, the app also saves the state of its node there:
+        the list of unspent coins, the newest blocks and its own lists of the archive. All of this is made from public
+        blockchain data. A small file holds a random number that the app made up, so that two phones know which of them
+        adds to the archive. It says nothing about you or your phone. The test button writes a few more files there and deletes them when it is done.</li>
       <li><strong>What it reads.</strong> Those same files, their names and sizes, and how much space is left in your
         Drive.</li>
       <li><strong>Who receives it.</strong> Your phone and Google, over HTTPS. There is no server of ours in between,
@@ -91,6 +109,10 @@
     <ul>
       <li>the chosen place: a folder's address, or the email address of the chosen Google account,</li>
       <li>a list of the archive files with their checksums, and archive files that have not been moved yet,</li>
+      <li>the data of the Bitcoin node: blocks, unspent coins, the addresses of other nodes and a log,</li>
+      <li>a wallet descriptor, if you enter one to look up its balance. It holds public keys, is encrypted with a key
+        from Android's key store, and never leaves the phone. You can clear it in the app,</li>
+      <li>a random number that tells your phones apart,</li>
       <li>your settings in the app.</li>
     </ul>
     <p>All of it is in the app's private storage. It is excluded from Android's cloud backup and from the transfer to a
@@ -109,10 +131,13 @@
     <table>
       <thead><tr><th>Permission</th><th>Why</th></tr></thead>
       <tbody>
-        <tr><td><code>INTERNET</code></td><td>reach Google Drive, if you choose it</td></tr>
+        <tr><td><code>INTERNET</code></td><td>reach the Bitcoin network after you press START, and Google Drive if you choose it</td></tr>
+        <tr><td><code>ACCESS_NETWORK_STATE</code></td><td>wait for Wi-Fi</td></tr>
+        <tr><td><code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_SPECIAL_USE</code> and <code>WAKE_LOCK</code></td><td>keep the node running while the screen is off</td></tr>
+        <tr><td><code>POST_NOTIFICATIONS</code></td><td>show that the node is running</td></tr>
       </tbody>
     </table>
-    <p>This version contains no Bitcoin node and makes no other connection.</p>
+    <p>The app makes no other connection.</p>
 
     <h2>Deleting your data</h2>
     <ul>
