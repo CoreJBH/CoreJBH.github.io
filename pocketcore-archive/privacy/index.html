@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PocketCore Archive privacy policy</title>
+<meta name="description" content="How PocketCore Archive handles your data. Nothing is sent to the developer.">
+<meta name="author" content="CoreJBH">
+<meta name="theme-color" content="#030B27">
+<meta name="color-scheme" content="dark">
+<meta name="application-name" content="CoreJBH">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CoreJBH">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CoreJBH">
+<meta property="og:title" content="PocketCore Archive privacy policy">
+<meta property="og:description" content="How PocketCore Archive handles your data. Nothing is sent to the developer.">
+<meta property="og:url" content="https://corejbh.github.io/pocketcore-archive/privacy/">
+<meta property="og:image" content="https://corejbh.github.io/assets/img/og-pocketcore.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://corejbh.github.io/pocketcore-archive/privacy/">
+<link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="../../assets/img/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest?v=2026-11-22g">
+<link rel="stylesheet" href="../../assets/css/site.css?v=2026-12-30e">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../../" aria-label="CoreJBH home">
+      <img class="brand-mark pc-mark" src="../../assets/img/tesseract-mark.png" width="28" height="28" alt="">
+      <span class="word">CORE<span class="dot">JBH</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../../pocketcore/">PocketCore</a>
+      <a class="gh" href="https://github.com/CoreJBH/pocketcore-lite" rel="noopener">GitHub &#8599;</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="doc">
+    <h1>PocketCore Archive privacy&nbsp;policy</h1>
+    <p class="updated">Package <code>com.corejbh.pocketcorelite</code> · Developer CoreJBH · Effective 1 January 2027</p>
+
+    <h2>The short version</h2>
+    <p>PocketCore Archive stores the public Bitcoin blockchain in a place you choose. It sends <strong>nothing to
+      the developer</strong>. There is no account with us, no analytics, no crash reporting and no advertising. If you
+      choose Google Drive, the app can use only the files it created there itself, and it uses them only to keep
+      your archive.</p>
+
+    <h2>Google Drive</h2>
+    <p>Google Drive is optional. Nothing in this section happens unless you choose it.</p>
+    <ul>
+      <li><strong>Which account.</strong> Android shows you its list of Google accounts. The app learns the email
+        address of the one you pick and no other. It is kept on your phone, so that the app knows which account holds
+        the archive, and is shown to you in the app.</li>
+      <li><strong>Which permission.</strong> The app asks for one Google permission, <code>drive.file</code>: see, edit,
+        create and delete only the files that this app creates. It cannot see your other files, and it does not ask for
+        your contacts, mail, photos or profile.</li>
+      <li><strong>What it writes.</strong> One folder whose name begins with <code>pocketcore-archive</code>, with files
+        of Bitcoin blocks in a compact form. They are public blockchain data and hold nothing about you. The test
+        button writes a few more files there and deletes them when it is done.</li>
+      <li><strong>What it reads.</strong> Those same files, their names and sizes, and how much space is left in your
+        Drive.</li>
+      <li><strong>Who receives it.</strong> Your phone and Google, over HTTPS. There is no server of ours in between,
+        and no one at CoreJBH can see your Drive, your email address or your files.</li>
+      <li><strong>How access is kept.</strong> The app never sees your Google password. Google Play services on your
+        phone holds the permission and gives the app short-lived access tokens. The app keeps them in memory only.
+        While an upload is unfinished, the app keeps its upload address in its private storage, so that it can
+        continue.</li>
+    </ul>
+    <p>PocketCore Archive's use and transfer of information received from Google APIs adheres to the
+      <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services User Data Policy</a>,
+      including the Limited Use requirements. Data from Google is used only to keep and read your archive. It is not
+      sold, not used for advertising, not used to train AI models, not transferred to anyone else and not read by
+      people.</p>
+    <p>Google handles the sign-in and stores the files. What Google does with them is described in
+      <a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a>.</p>
+
+    <h2>Folders and USB disks</h2>
+    <p>If you choose a folder or a disk, you pick it in Android's own folder picker. The app can use that folder and
+      nothing outside it. It looks for its own archive folder there and leaves your other files alone. It has no
+      general permission to read your storage.</p>
+
+    <h2>What is stored on your phone</h2>
+    <ul>
+      <li>the chosen place: a folder's address, or the email address of the chosen Google account,</li>
+      <li>a list of the archive files with their checksums, and archive files that have not been moved yet,</li>
+      <li>your settings in the app.</li>
+    </ul>
+    <p>All of it is in the app's private storage. It is excluded from Android's cloud backup and from the transfer to a
+      new phone.</p>
+
+    <h2>What the app does not collect</h2>
+    <ul>
+      <li><strong>No analytics, telemetry or crash reports.</strong></li>
+      <li><strong>No advertising and no tracking.</strong> The one library from another company is Google's own, for the
+        permission described above.</li>
+      <li><strong>No wallet and no keys.</strong> The app does not create, store or accept private keys or seed
+        phrases.</li>
+    </ul>
+
+    <h2>Permissions and why they are needed</h2>
+    <table>
+      <thead><tr><th>Permission</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><code>INTERNET</code></td><td>reach Google Drive, if you choose it</td></tr>
+      </tbody>
+    </table>
+    <p>This version contains no Bitcoin node and makes no other connection.</p>
+
+    <h2>Deleting your data</h2>
+    <ul>
+      <li><strong>Files in Google Drive:</strong> delete the folder that begins with <code>pocketcore-archive</code> in
+        Google Drive. When you move the archive to another place, the app also offers to delete the old copy.</li>
+      <li><strong>The permission:</strong> remove PocketCore Archive in your Google Account, under the apps that are
+        connected to it. The app then has no access any more.</li>
+      <li><strong>Everything on the phone:</strong> uninstall the app. Files in Google Drive, in folders and on disks
+        stay until you delete them.</li>
+    </ul>
+    <p>The developer holds none of your data, so there is nothing to ask us to delete.</p>
+
+    <h2>Children</h2>
+    <p>PocketCore Archive is a technical tool. It is not directed at children, and we collect no data from anyone.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If the app starts to handle data differently, this page is updated before that version is released, with a new
+      effective date above.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this policy or the app: open an issue at
+      <a href="https://github.com/CoreJBH/pocketcore-lite/issues" rel="noopener">github.com/CoreJBH/pocketcore-lite/issues</a>.</p>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <a class="foot-brand" href="../../" aria-label="CoreJBH home">
+        <img class="brand-mark" src="../../assets/img/tesseract-mark.png" width="32" height="32" alt="">
+        <span><span class="word">CORE<span class="dot">JBH</span></span><span class="tagline">PocketCore · verify, don&#8217;t trust.</span></span>
+      </a>
+      <nav class="foot-links" aria-label="Apps">
+        <a href="../../pocketcore/">PocketCore</a>
+        <a href="../../zerowallet/">ZeroWallet</a>
+        <a href="../../transact/">TransAct</a>
+        <a href="../../nodepulse/">NodePulse</a>
+        <a href="../../hashes/">Hashes</a>
+        <a href="../../coradian/">Coradian</a>
+      </nav>
+      <nav class="foot-links foot-more" aria-label="More">
+        <a href="https://github.com/CoreJBH/pocketcore-lite/issues" rel="noopener">Report a problem</a>
+      </nav>
+    </div>
+    <p class="foot-note">PocketCore Archive is open source. This site sets no cookies, runs no analytics and loads nothing from another host.</p>
+  </div>
+</footer>
+
+<script src="../../assets/js/site.js?v=2026-12-30e" defer></script>
+</body>
+</html>

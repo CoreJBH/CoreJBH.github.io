@@ -15,6 +15,7 @@ analytics and loads nothing from another host.
 | `/zerowallet/` | ZeroWallet |
 | `/transact/` | TransAct (`/cleanswap/` redirects here) |
 | `/nodepulse/` | NodePulse |
+| `/pocketcore-archive/privacy/` | Privacy policy of PocketCore Archive |
 | `/hashes/`, `/hashes/privacy/` | Hashes and its privacy policy |
 | `/coradian/` | Coradian |
 | `/shadowcore/`, `/shadowcore/privacy/` | ShadowCore and its privacy policy |
